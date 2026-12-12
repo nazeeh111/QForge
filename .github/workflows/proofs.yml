@@ -61,8 +61,7 @@ jobs:
         if: matrix.part == 'real'
         run: |
           set -o pipefail
-          cd proof-real
-          LEAN_NUM_THREADS=1 /usr/bin/time -v lake env leanchecker -v QForge.Semantics Enclosures Examples AtanChord AtanEndpoints AtanCertificate CheckedAtan Recoding AtanArithmetic LocalGates Resolution WireLogic WireSound WireLegal WireRipple WireAdd WireFold WireTree WireDigits WireLeaf WireLookup WireRegisters WireLayout WireMultiply WireAccumulate WireProduct WireBasis WireEnds WireTable WireCertified WireBranch WireCoherent WireSpec 2>&1 | tee ../work/recheck.log
+          /usr/bin/time -v python3 -I -S scripts/replay_modules.py 2>&1 | tee work/recheck.log
       - name: Summarize evidence
         if: always()
         run: |

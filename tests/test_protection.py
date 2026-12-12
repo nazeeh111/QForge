@@ -66,6 +66,26 @@ class Protection(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "unreviewed"):
                 audit_segmented(folder)
 
+    def test_end_to_end_pin(self):
+        with TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+            root = Path(tmp)
+            for name in ("proofs", "proof-real", "examples"):
+                shutil.copytree(ROOT / name, root / name, ignore=shutil.ignore_patterns(".lake"))
+            for file, source, target in (
+                ("WireSpec", "∀ b : ℕ, b < 33554432", "∀ b : ℕ, b < 1"),
+                ("WireBranch", "spin (r && (q x && q y))", "spin false"),
+                ("WireResources", "16472", "16473"),
+                ("WireCoherent", "Branch.Evolves circuit", "Branch.Evolves []"),
+            ):
+                with self.subTest(file=file):
+                    path = root / f"proof-real/{file}.lean"
+                    original = path.read_text()
+                    self.assertIn(source, original)
+                    path.write_text(original.replace(source, target, 1))
+                    with self.assertRaisesRegex(ValueError, "pin mismatch"):
+                        pinned_sources(root)
+                    path.write_text(original)
+
     def test_changed_guard_and_coordinated_rewrite(self):
         pinned_sources(ROOT)
         with TemporaryDirectory(ignore_cleanup_errors=True) as tmp:

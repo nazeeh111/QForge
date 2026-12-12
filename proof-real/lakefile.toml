@@ -21,6 +21,7 @@ roots = [
   "WireFold", "WireTree", "WireDigits", "WireLeaf", "WireLookup",
   "WireRegisters", "WireLayout", "WireMultiply", "WireAccumulate", "WireProduct",
   "WireBasis", "WireEnds", "WireTable", "WireCertified", "WireBranch",
-  "WireCoherent", "WireSpec",
+  "WireCoherent", "WireChannel", "WireFees", "WireShape", "WireCharges",
+  "WireRows", "WireResources", "WireSpec",
 ]
 moreLeanArgs = ["-s", "65536"]

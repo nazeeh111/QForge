@@ -112,6 +112,19 @@ separately.
   compares all 59,600 instructions with the evaluated Lean definition. Run
   it after a successful build of the real library.
 
+[The channel proof](../proof-real/WireChannel.lean) checks that the images
+of two distinct allowed inputs and accumulators cannot collide. It derives
+the probability of each record for a normalized vector on finite support
+and the density matrix after summing over the classical record.
+
+[The resource theorem](../proof-real/WireResources.lean) states the exact
+16,472 T gates and 2,132 measurements for this same circuit. It combines
+the kernel counts for the arithmetic blocks with a recurrence for the
+lookup tree. Each non-root interior node contributes one clean AND and
+one erase. The recurrence and the pruning test are checked against the
+actual coefficient rows. Primitive depth and feedforward still come from
+the checked expansion on disk.
+
 The numerical library builds the same source for the core gate definitions
 with its own pinned toolchain. The two tools exchange source, never compiled
 objects. Neither proof parses raw OpenQASM. The serializer, evaluation for
