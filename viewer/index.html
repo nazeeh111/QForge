@@ -1585,7 +1585,7 @@ function note() {
       state.width +
       " measurements and " +
       String(Number(state.width) * 2) +
-      " dependent gates. The frozen proposals were rescored after converting excess erases into unitary inverses."
+      " dependent gates. After rescoring the frozen proposals, joint search wins three cases and loses three. The six unitary cases also split evenly."
     );
   if (
     state.page === "circuit" &&
@@ -1594,12 +1594,12 @@ function note() {
   )
     return "With the same arithmetic layout, each unitary inverse replaces one measurement and two dependent corrections at a cost of four additional T gates. The latency model below only covers the adaptive export.";
   if (state.page === "compare")
-    return "Each tunable method has 48 proposals. The released fallback is fixed. Over 12 held-out cases, joint search used fewer T gates than the tuned template in 8, tied in 1 and used more in 3. The stress tests are separate.";
+    return "Each tunable method has 48 proposals. The released fallback is fixed. Over 12 held-out cases, joint search used fewer T gates than the tuned template in 8, tied in 1 and used more in 3. Total operations break the tie for the template. The resulting score is 8–4.";
   if (state.page === "limits")
     return "Each workspace budget allows up to 168 proposals. Counts include allocated wires even when a stage leaves them idle. A failed search means the tested plans ran out.";
   if (state.func === "asin")
     return "Both exports implement the same pinned 19,705 instructions. The T-qubit product stays at 369,800. Counts include measurements and every conditional operation on the longest branch.";
-  return "Fixed variants use 13 offset bits and the same coefficient precision. Joint search considers 48 proposals. The 25-bit development experiments are excluded from the held-out comparison.";
+  return "Compared with the folded residual, recoding lowers the T count by 41.82% with identical increments, workspace and control counts. The unfolded and folded versions differ by one grid unit on 2,463 negative inputs. These are development experiments.";
 }
 function resourceView() {
   const high = state.page === "circuit",
@@ -1762,7 +1762,7 @@ function logView() {
       ? "Only a checked winner enters the comparison. Earlier estimates are candidate scores. CPU seconds exclude the optional library import."
       : state.report === "controls"
         ? "30 rechecked exports. Each method uses exactly one measurement and two dependent gates per bit of word width. Search time here is the cost of reconstructing and rescoring existing proposals."
-        : "For arcsin at tolerance 1/1,000 the released table failed at input code −8 and all tuned proposals failed accuracy screening. With one clean qubit the two successful arctan methods each used 6,076 T gates.";
+        : "At five bits no output can meet the arcsin endpoint tolerance of 1/1,000. The checker rejected the released table at code −8. With one clean qubit the two successful arctan methods each used 6,076 T gates.";
   $("results").innerHTML =
     '<div class="kpis">' +
     kpis.join("") +

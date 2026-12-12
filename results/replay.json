@@ -1,0 +1,149 @@
+{
+  "revision": "c4ce3b1f4440f6bd1bc178d89f641e2b0b9127d8",
+  "proof_run": "https://github.com/nazeeh111/QForge/actions/runs/48945299063",
+  "core": {
+    "job": 150539579976,
+    "lean": "4.36.0",
+    "build": {
+      "wall_clock": "0:27.48",
+      "peak_kib": 4419628,
+      "exit_code": 0
+    },
+    "dependencies": {},
+    "axioms": {
+      "QForge.sound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QForge.coherent": [
+        "Quot.sound",
+        "propext"
+      ],
+      "QForge.erase_branch": [],
+      "QForge.Checked_3bc737b18c25ff2d004c.correct": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QForge.Checked_3bc737b18c25ff2d004c.superposition": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QForge.Checked_3bc737b18c25ff2d004c.resources": [
+        "propext"
+      ],
+      "QForge.Checked_0eb0386dde69b8f74211.correct": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QForge.Checked_0eb0386dde69b8f74211.superposition": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QForge.Checked_0eb0386dde69b8f74211.resources": [
+        "propext"
+      ]
+    },
+    "kernel_replay": {
+      "wall_clock": "3:26.99",
+      "peak_kib": 982524,
+      "exit_code": 0
+    }
+  },
+  "real": {
+    "job": 150539579746,
+    "lean": "4.33.1",
+    "build": {
+      "wall_clock": "0:21.19",
+      "peak_kib": 2880940,
+      "exit_code": 0
+    },
+    "replay": {
+      "wall_clock": "1:12.27",
+      "peak_kib": 2469800,
+      "exit_code": 0
+    },
+    "dependencies": {
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+      "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+      "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+      "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+      "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+      "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+      "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+      "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f"
+    },
+    "axioms": {
+      "Enclosures.atan_grid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Enclosures.asin_grid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CheckedAtan.signed_grid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CheckedAtan.signed_arithmetic": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CheckedAtan.word_correct": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CheckedAtan.layout_ok": [],
+      "AtanChord.signed_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Recoding.cancel": [
+        "Quot.sound",
+        "propext"
+      ],
+      "Recoding.restore": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Recoding.residual": [
+        "Quot.sound",
+        "propext"
+      ],
+      "Recoding.reflect": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "modules_replayed": [
+      "AtanArithmetic",
+      "Recoding",
+      "CheckedAtan",
+      "AtanCertificate",
+      "AtanEndpoints",
+      "AtanChord",
+      "Examples",
+      "Enclosures"
+    ]
+  },
+  "evidence_run": "https://github.com/nazeeh111/QForge/actions/runs/48945295455",
+  "archives_and_viewer": [
+    "heldout {'checked': 62, 'exhausted': 8} e839c9357626c72283ee9aa9419bddff3168ef09aac0ab70f8179545f6e7324d",
+    "matched {'checked': 30} d7890aa26961de3a5f3f40dcb2597e090a1ee8060118c7b0099e4cc8ca694535",
+    "segmented {'checked': 12} 5816a95fc98408f46d32c96f72964887c2322ee6900da4c5804a6ec3afa2faae",
+    "Offline viewer verified at seven widths, including keyboard-focusable selection, tables, hashes, measurement model, latency, stress cases and CSV export."
+  ]
+}

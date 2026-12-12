@@ -61,6 +61,16 @@ Mathlib cache in `proof-real` to rebuild and audit the named theorems.
   These are algebraic identities. The link to the individual gates uses the
   external decision diagram checker.
 
+[Local gate columns](../proof-real/LocalGates.lean) interprets the integer
+coefficient evaluator in the complex numbers and proves the actual normalized
+X, CX, Toffoli, relative-phase pair and clean AND columns. It also checks
+the Hadamard measurement amplitude, conditional sign and reset. Run
+`python3 -I -S scripts/check_gates.py` to match the frozen dictionary to the
+published body bytes, including both arcsine AND expansions. The phase-path
+and quadratic blocks of released arcsine still use the external verifier.
+[Resolution](../proof-real/Resolution.lean) proves a genuine impossibility
+result for the five-bit endpoint stress test, independent of the compiler.
+
 The [protected release workflow](../reference/prove.sh) checks a separate
 upstream library and its own official challenge, dependencies and toolchain.
 No proof file imports the unsolved challenge as a premise.

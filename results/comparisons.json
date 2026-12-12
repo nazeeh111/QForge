@@ -1,0 +1,53 @@
+{
+  "heldout": {
+    "primary_t": {
+      "win": 8,
+      "tie": 1,
+      "loss": 3
+    },
+    "primary_score": {
+      "win": 8,
+      "tie": 0,
+      "loss": 4
+    },
+    "adaptive_t": {
+      "win": 5,
+      "tie": 1,
+      "loss": 0
+    },
+    "fixed_controls_t": {
+      "win": 3,
+      "tie": 0,
+      "loss": 3
+    },
+    "fixed_and_unitary": {
+      "win": 6,
+      "tie": 0,
+      "loss": 6
+    },
+    "primary_delta": 495,
+    "fixed_and_unitary_delta": 479,
+    "fixed_and_unitary_atan7_delta": 384,
+    "fixed_equal_to_unitary_minus_4k": 29
+  },
+  "arcsine": {
+    "proof_records": 1064,
+    "contiguous_parameter_runs": 440,
+    "unique_groups": 440
+  },
+  "arctangent": {
+    "negative_codes": 8388608,
+    "changed": 2463,
+    "max_change_in_code_units": 1,
+    "example": {
+      "input": -3252224,
+      "unfolded": -3102561,
+      "folded": -3102562
+    },
+    "same_folded_coefficients": true,
+    "matched_t_counts": [
+      28312,
+      16472
+    ]
+  }
+}

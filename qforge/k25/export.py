@@ -359,9 +359,13 @@ def plan(ops, opt):
 
 
 def write(ops, path, opt):
+    write_blocks(plan(ops, opt), path)
+
+
+def write_blocks(parts, path):
     with path.open("w", encoding="ascii", newline="\n") as f:
         f.write('OPENQASM 3.0;\ninclude "stdgates.inc";\nqubit[100] q;\nbit[1] m;\n')
-        for i, block, lowered in plan(ops, opt):
+        for i, block, lowered in parts:
             f.write(f"// {i} {len(block)}\n")
             for kind, *indices in lowered:
                 suffix = ";"

@@ -7,12 +7,13 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from . import check
+from . import __version__, check
 from .compiler import Exhausted, compile_to
 
 
 def main(argv=None):
     p = argparse.ArgumentParser(prog="qforge")
+    p.add_argument("--version", action="version", version=f"QForge {__version__}")
     commands = p.add_subparsers(dest="command", required=True)
     c = commands.add_parser("compile", help="synthesize and verify a new bundle")
     c.add_argument("spec", type=Path)

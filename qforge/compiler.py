@@ -17,6 +17,7 @@ class Exhausted(ValueError):
 
 
 def values(s):
+    inputs = check.specification(s)
     k = s["bits"]
     scale = 1 << (k - 2)
     f = s["function"]
@@ -37,7 +38,7 @@ def values(s):
         def evaluate(u):
             return fun(u / scale)
 
-    return {u: evaluate(u) * scale for u in check.specification(s)}
+    return {u: evaluate(u) * scale for u in inputs}
 
 
 def fit(s, targets, p, drop, slope, bias, polarity=0):

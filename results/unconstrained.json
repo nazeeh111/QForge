@@ -1,0 +1,72 @@
+{
+  "reason": "T-depth regression",
+  "baseline_t_depth": 3042,
+  "preserve_literal_on_ties": {
+    "qasm_sha256": "3f2b112c1cfa7db7350ab5d3e54d3b80cebdc3b3fda8197e670ff5f4e4841fb6",
+    "logical_qubits": 100,
+    "t": 3698,
+    "depth": 39885,
+    "t_depth": 3057,
+    "gates": 52419,
+    "counts": {
+      "cx": 30162,
+      "h": 2468,
+      "tdg": 1849,
+      "t": 1849,
+      "s": 776,
+      "measure": 834,
+      "if_cz": 8038,
+      "if_x": 834,
+      "if_z": 1060,
+      "z": 35,
+      "cz": 474,
+      "sdg": 41,
+      "x": 1571,
+      "if_cx": 2428
+    },
+    "measurements": 834,
+    "feedforward": 12360,
+    "decisions": 834,
+    "by_macro": {
+      "affine": 17666,
+      "and": 8536,
+      "unand": 2864,
+      "unquad": 11164,
+      "hg": 12189
+    }
+  },
+  "reroute_on_ties": {
+    "qasm_sha256": "34ef08f8edf1d735733d1b642fe865bb4316c52df63c3d3c8749ab65efd1db80",
+    "logical_qubits": 100,
+    "t": 3698,
+    "depth": 39886,
+    "t_depth": 3058,
+    "gates": 52419,
+    "counts": {
+      "cx": 30162,
+      "h": 2468,
+      "tdg": 1849,
+      "t": 1849,
+      "s": 776,
+      "measure": 834,
+      "if_cz": 8038,
+      "if_x": 834,
+      "if_z": 1060,
+      "z": 35,
+      "cz": 474,
+      "sdg": 41,
+      "x": 1571,
+      "if_cx": 2428
+    },
+    "measurements": 834,
+    "feedforward": 12360,
+    "decisions": 834,
+    "by_macro": {
+      "affine": 17666,
+      "and": 8536,
+      "unand": 2864,
+      "unquad": 11164,
+      "hg": 12189
+    }
+  }
+}

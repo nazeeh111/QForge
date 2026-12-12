@@ -16,6 +16,8 @@ from qforge.lean import source
 # and 25-bit sources are separately locked here. Trust this checker from an
 # independent checkout. A certificate never supplies the accepted pins.
 PINNED = {
+    "proof-real/Resolution.lean": "da0913026b5eec48002d6845aa69c7c81e67bcf1e4df78e1db6fc7a92b0bada9",
+    "proof-real/LocalGates.lean": "6b6b2a7f61442a1b900dcb9ace6d000a10d748ef48da6b5ce6df0204e48f8b00",
     "proof-real/AtanArithmetic.lean": "e645dcae4f1fb83cdd66dbbf1cb0182d49a9170dec845b3958d4aedc8e3ea687",
     "examples/atan25.json": "9c693e92bbb8bbd8fc788662a63801cd7e64839de97c265affbe185a850e7f3a",
     "examples/asin25.json": "a7483d9ad3c415a88b7c3fa0437194e173e07e3d66fec9fce430ec3c28d5f5a6",
@@ -29,7 +31,7 @@ PINNED = {
     "proof-real/Enclosures.lean": "19157c8a6621b48ec69f049788819d612f38db15cb95b90fd0ac0abf6ef64612",
     "proof-real/Examples.lean": "2c93701307271f0908eb7d3cf03ff42d09f6166d60d81e31ea74028f268f02ed",
     "proof-real/lake-manifest.json": "d62f9500474bb2eae7ed31500f6ba2a8c55567544a308effed203bb5290c54a8",
-    "proof-real/lakefile.toml": "267a3d48adbb4b444c24ee1f6314b5c62ce9bf0e880f2f0f386ec493404f00a0",
+    "proof-real/lakefile.toml": "ddc0757da55cdc4aeef5791ffdbb4baf85a568308b896107b9d0de054c9376bf",
     "proof-real/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
     "proofs/QForge.lean": "9b6a6c3f6bbb0babb6c9283c8b7a5bf634f01370202a5baf01eb5586a517f133",
     "proofs/QForge/Asin.lean": "fce8755a2de58fe4e3c8f9a1bf8739bd6888f2c4e6cbb977dc43339c61a4fa2c",
@@ -74,6 +76,7 @@ def locked_sources():
             raise ValueError("byte mismatch: " + name)
     subprocess.run([sys.executable, ROOT / "scripts/real_cases.py", "--check"], check=True)
     audit_segmented(ROOT / "certificates/atan25")
+    subprocess.run([sys.executable, "-I", "-S", ROOT / "scripts/check_gates.py"], check=True)
     for path in (
         sorted((ROOT / "proofs").glob("QForge*.lean"))
         + sorted((ROOT / "proofs/QForge").glob("*.lean"))
@@ -89,13 +92,24 @@ def locked_sources():
 
 def audit(what):
     if what == "real":
-        modules = ["Examples", "CheckedAtan", "Recoding", "AtanArithmetic"]
+        modules = [
+            "Examples",
+            "CheckedAtan",
+            "Recoding",
+            "AtanArithmetic",
+            "LocalGates",
+            "Resolution",
+        ]
         names = [
             "Enclosures.atan_grid",
             "Enclosures.asin_grid",
             "CheckedAtan.signed_grid",
             "CheckedAtan.signed_arithmetic",
             "CheckedAtan.word_correct",
+            "LocalGates.phases",
+            "LocalGates.exact_columns",
+            "LocalGates.erase",
+            "Resolution.no_five_bit_asin",
             "CheckedAtan.layout_ok",
             "AtanChord.signed_bound",
             "Recoding.cancel",

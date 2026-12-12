@@ -32,7 +32,10 @@ canonical JSON. Keep that external copy independent of the compiler output.
 Supply rationals as quoted fractions or decimal strings, or use JSON integers.
 A raw JSON decimal, duplicate key, unknown field or Boolean in an integer
 field is rejected. For example, `["0","1","-1/2"]` specifies x − x²/2.
-See [examples](../examples) for runnable inputs.
+The [polynomial example](../examples/polynomial.json) compiles
+x − x³/6 + x⁵/120 on a narrower domain. Its certificate bounds the
+specified polynomial itself. The [43-wire request](../examples/atan25-compact.json)
+reproduces the smaller split arctangent layout in the workspace sweep.
 
 ## Supported compilation routes
 

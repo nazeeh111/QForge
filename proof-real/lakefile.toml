@@ -9,5 +9,5 @@ rev = "v4.33.1"
 
 [[lean_lib]]
 name = "Examples"
-roots = ["Enclosures", "Examples", "AtanChord", "AtanEndpoints", "AtanCertificate", "CheckedAtan", "Recoding", "AtanArithmetic"]
+roots = ["Enclosures", "Examples", "AtanChord", "AtanEndpoints", "AtanCertificate", "CheckedAtan", "Recoding", "AtanArithmetic", "LocalGates", "Resolution"]
 moreLeanArgs = ["-s", "65536"]

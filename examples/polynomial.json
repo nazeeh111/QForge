@@ -1,0 +1,11 @@
+{
+  "function": "poly",
+  "coefficients": ["0", "1", "0", "-1/6", "0", "1/120"],
+  "domain": ["-3/4", "7/8"],
+  "bits": 6,
+  "tolerance": "1/32",
+  "workspace": 12,
+  "model": "unitary",
+  "objective": "gates",
+  "budget": 32
+}

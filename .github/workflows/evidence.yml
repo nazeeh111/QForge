@@ -19,6 +19,9 @@ jobs:
             python3 -I -S scripts/verify_runs.py matched
             python3 -I -S scripts/verify_runs.py segmented
             python3 -m benchmarks.latency --compare results/latency.json >work/latency.json
+            python3 -I -S scripts/verify_claims.py --compare results/comparisons.json
+            python3 -m benchmarks.unconstrained --compare results/unconstrained.json
+            python3 scripts/registers.py --check
             python3 scripts/viewer.py --check
             python3 scripts/paper_data.py --check
           } 2>&1 | tee work/evidence.log

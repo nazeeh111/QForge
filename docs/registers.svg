@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 414" role="img" aria-labelledby="title desc">
+<title id="title">Register reuse in the checked 25-bit arctangent</title>
+<desc id="desc">Each cell gives the number of distinct wires touched in one register during one stage. One hundred qubits and 16,472 T gates.</desc>
+<rect width="1120" height="414" fill="#fbf7f8" rx="12"/>
+<g font-family="DM Sans, Inter, -apple-system, Arial, sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="28" y="39" text-anchor="start" font-size="23" font-weight="650" fill="#151b28">Register reuse in 25-bit arctangent</text>
+<text x="1092" y="38" text-anchor="end" font-size="17" font-weight="600" fill="#6b1d3e">100 logical qubits   ·   16,472 T gates</text>
+<text x="28" y="70" text-anchor="start" font-size="16" font-weight="400" fill="#525966">Each cell counts distinct wires touched during that stage. Darker cells use more of the register.</text>
+<text x="28" y="111" text-anchor="start" font-size="16" font-weight="500" fill="#495261">Register</text>
+<text x="153" y="111" text-anchor="middle" font-size="16" font-weight="500" fill="#495261">Size</text>
+<text x="28" y="149" text-anchor="start" font-size="17" font-weight="600" fill="#232936">Output</text>
+<text x="153" y="149" text-anchor="middle" font-size="17" font-weight="500" fill="#535967">25</text>
+<text x="28" y="191" text-anchor="start" font-size="17" font-weight="600" fill="#232936">Input</text>
+<text x="153" y="191" text-anchor="middle" font-size="17" font-weight="500" fill="#535967">25</text>
+<text x="28" y="233" text-anchor="start" font-size="17" font-weight="600" fill="#232936">Product</text>
+<text x="153" y="233" text-anchor="middle" font-size="17" font-weight="500" fill="#535967">36</text>
+<text x="28" y="275" text-anchor="start" font-size="17" font-weight="600" fill="#232936">Slope</text>
+<text x="153" y="275" text-anchor="middle" font-size="17" font-weight="500" fill="#535967">13</text>
+<text x="28" y="317" text-anchor="start" font-size="17" font-weight="600" fill="#232936">Carry</text>
+<text x="153" y="317" text-anchor="middle" font-size="17" font-weight="500" fill="#535967">1</text>
+<path d="M28 340H1092" fill="none" stroke="#decfd4"/>
+<text x="28" y="378" text-anchor="start" font-size="17" font-weight="650" fill="#6b1d3e">T + T†</text>
+<text x="250" y="111" text-anchor="middle" font-size="16" font-weight="550" fill="#263240">Fold</text>
+<rect x="197" y="125" width="106" height="36" fill="#eeb6cd" rx="5"/>
+<text x="250" y="149" text-anchor="middle" font-size="17" font-weight="600" fill="#601a39">25</text>
+<rect x="197" y="167" width="106" height="36" fill="#eeb6cd" rx="5"/>
+<text x="250" y="191" text-anchor="middle" font-size="17" font-weight="600" fill="#601a39">25</text>
+<rect x="197" y="209" width="106" height="36" fill="#f3ccdb" rx="5"/>
+<text x="250" y="233" text-anchor="middle" font-size="17" font-weight="600" fill="#601a39">23</text>
+<rect x="197" y="251" width="106" height="36" fill="#f2edef" rx="5"/>
+<text x="250" y="275" text-anchor="middle" font-size="17" font-weight="600" fill="#686373">–</text>
+<rect x="197" y="293" width="106" height="36" fill="#f2edef" rx="5"/>
+<text x="250" y="317" text-anchor="middle" font-size="17" font-weight="600" fill="#686373">–</text>
+<text x="250" y="378" text-anchor="middle" font-size="18" font-weight="650" fill="#6b1d3e">92</text>
+<text x="362" y="111" text-anchor="middle" font-size="16" font-weight="550" fill="#263240">Load</text>
+<rect x="309" y="125" width="106" height="36" fill="#f2edef" rx="5"/>
+<text x="362" y="149" text-anchor="middle" font-size="17" font-weight="600" fill="#686373">–</text>
+<rect x="309" y="167" width="106" height="36" fill="#f5dce6" rx="5"/>
+<text x="362" y="191" text-anchor="middle" font-size="17" font-weight="600" fill="#601a39">11</text>
+<rect x="309" y="209" width="106" height="36" fill="#eeb6cd" rx="5"/>
+<text x="362" y="233" text-anchor="middle" font-size="17" font-weight="600" fill="#601a39">35</text>
+<rect x="309" y="251" width="106" height="36" fill="#eeb6cd" rx="5"/>
+<text x="362" y="275" text-anchor="middle" font-size="17" font-weight="600" fill="#601a39">13</text>
+<rect x="309" y="293" width="106" height="36" fill="#f2edef" rx="5"/>
+<text x="362" y="317" text-anchor="middle" font-size="17" font-weight="600" fill="#686373">–</text>
+<text x="362" y="378" text-anchor="middle" font-size="18" font-weight="650" fill="#6b1d3e">4,124</text>
+<text x="474" y="111" text-anchor="middle" font-size="16" font-weight="550" fill="#263240">Multiply</text>
+<rect x="421" y="125" width="106" height="36" fill="#eeb6cd" rx="5"/>
+<text x="474" y="149" text-anchor="middle" font-size="17" font-weight="600" fill="#601a39">25</text>
+<rect x="421" y="167" width="106" height="36" fill="#f3ccdb" rx="5"/>
+<text x="474" y="191" text-anchor="middle" font-size="17" font-weight="600" fill="#601a39">13</text>
+<rect x="421" y="209" width="106" height="36" fill="#eeb6cd" rx="5"/>
+<text x="474" y="233" text-anchor="middle" font-size="17" font-weight="600" fill="#601a39">36</text>
+<rect x="421" y="251" width="106" height="36" fill="#eeb6cd" rx="5"/>
+<text x="474" y="275" text-anchor="middle" font-size="17" font-weight="600" fill="#601a39">13</text>
+<rect x="421" y="293" width="106" height="36" fill="#eeb6cd" rx="5"/>
+<text x="474" y="317" text-anchor="middle" font-size="17" font-weight="600" fill="#601a39">1</text>
+<text x="474" y="378" text-anchor="middle" font-size="18" font-weight="650" fill="#6b1d3e">3,856</text>
+<text x="586" y="111" text-anchor="middle" font-size="16" font-weight="550" fill="#263240">Accumulate</text>
+<rect x="533" y="125" width="106" height="36" fill="#eeb6cd" rx="5"/>
+<text x="586" y="149" text-anchor="middle" font-size="17" font-weight="600" fill="#601a39">25</text>
+<rect x="533" y="167" width="106" height="36" fill="#fbebf1" rx="5"/>
+<text x="586" y="191" text-anchor="middle" font-size="17" font-weight="600" fill="#601a39">2</text>
+<rect x="533" y="209" width="106" height="36" fill="#f3ccdb" rx="5"/>
+<text x="586" y="233" text-anchor="middle" font-size="17" font-weight="600" fill="#601a39">22</text>
+<rect x="533" y="251" width="106" height="36" fill="#f2edef" rx="5"/>
+<text x="586" y="275" text-anchor="middle" font-size="17" font-weight="600" fill="#686373">–</text>
+<rect x="533" y="293" width="106" height="36" fill="#eeb6cd" rx="5"/>
+<text x="586" y="317" text-anchor="middle" font-size="17" font-weight="600" fill="#601a39">1</text>
+<text x="586" y="378" text-anchor="middle" font-size="18" font-weight="650" fill="#6b1d3e">232</text>
+<text x="698" y="111" text-anchor="middle" font-size="16" font-weight="550" fill="#263240">Reverse</text>
+<rect x="645" y="125" width="106" height="36" fill="#eeb6cd" rx="5"/>
+<text x="698" y="149" text-anchor="middle" font-size="17" font-weight="600" fill="#601a39">25</text>
+<rect x="645" y="167" width="106" height="36" fill="#f3ccdb" rx="5"/>
+<text x="698" y="191" text-anchor="middle" font-size="17" font-weight="600" fill="#601a39">13</text>
+<rect x="645" y="209" width="106" height="36" fill="#eeb6cd" rx="5"/>
+<text x="698" y="233" text-anchor="middle" font-size="17" font-weight="600" fill="#601a39">36</text>
+<rect x="645" y="251" width="106" height="36" fill="#eeb6cd" rx="5"/>
+<text x="698" y="275" text-anchor="middle" font-size="17" font-weight="600" fill="#601a39">13</text>
+<rect x="645" y="293" width="106" height="36" fill="#eeb6cd" rx="5"/>
+<text x="698" y="317" text-anchor="middle" font-size="17" font-weight="600" fill="#601a39">1</text>
+<text x="698" y="378" text-anchor="middle" font-size="18" font-weight="650" fill="#6b1d3e">3,856</text>
+<text x="810" y="111" text-anchor="middle" font-size="16" font-weight="550" fill="#263240">Erase</text>
+<rect x="757" y="125" width="106" height="36" fill="#f2edef" rx="5"/>
+<text x="810" y="149" text-anchor="middle" font-size="17" font-weight="600" fill="#686373">–</text>
+<rect x="757" y="167" width="106" height="36" fill="#f5dce6" rx="5"/>
+<text x="810" y="191" text-anchor="middle" font-size="17" font-weight="600" fill="#601a39">11</text>
+<rect x="757" y="209" width="106" height="36" fill="#eeb6cd" rx="5"/>
+<text x="810" y="233" text-anchor="middle" font-size="17" font-weight="600" fill="#601a39">35</text>
+<rect x="757" y="251" width="106" height="36" fill="#eeb6cd" rx="5"/>
+<text x="810" y="275" text-anchor="middle" font-size="17" font-weight="600" fill="#601a39">13</text>
+<rect x="757" y="293" width="106" height="36" fill="#f2edef" rx="5"/>
+<text x="810" y="317" text-anchor="middle" font-size="17" font-weight="600" fill="#686373">–</text>
+<text x="810" y="378" text-anchor="middle" font-size="18" font-weight="650" fill="#6b1d3e">4,124</text>
+<text x="922" y="111" text-anchor="middle" font-size="16" font-weight="550" fill="#263240">Add input</text>
+<rect x="869" y="125" width="106" height="36" fill="#eeb6cd" rx="5"/>
+<text x="922" y="149" text-anchor="middle" font-size="17" font-weight="600" fill="#601a39">25</text>
+<rect x="869" y="167" width="106" height="36" fill="#eeb6cd" rx="5"/>
+<text x="922" y="191" text-anchor="middle" font-size="17" font-weight="600" fill="#601a39">24</text>
+<rect x="869" y="209" width="106" height="36" fill="#f3ccdb" rx="5"/>
+<text x="922" y="233" text-anchor="middle" font-size="17" font-weight="600" fill="#601a39">24</text>
+<rect x="869" y="251" width="106" height="36" fill="#f2edef" rx="5"/>
+<text x="922" y="275" text-anchor="middle" font-size="17" font-weight="600" fill="#686373">–</text>
+<rect x="869" y="293" width="106" height="36" fill="#f2edef" rx="5"/>
+<text x="922" y="317" text-anchor="middle" font-size="17" font-weight="600" fill="#686373">–</text>
+<text x="922" y="378" text-anchor="middle" font-size="18" font-weight="650" fill="#6b1d3e">96</text>
+<text x="1034" y="111" text-anchor="middle" font-size="16" font-weight="550" fill="#263240">Unfold</text>
+<rect x="981" y="125" width="106" height="36" fill="#eeb6cd" rx="5"/>
+<text x="1034" y="149" text-anchor="middle" font-size="17" font-weight="600" fill="#601a39">25</text>
+<rect x="981" y="167" width="106" height="36" fill="#eeb6cd" rx="5"/>
+<text x="1034" y="191" text-anchor="middle" font-size="17" font-weight="600" fill="#601a39">25</text>
+<rect x="981" y="209" width="106" height="36" fill="#f3ccdb" rx="5"/>
+<text x="1034" y="233" text-anchor="middle" font-size="17" font-weight="600" fill="#601a39">23</text>
+<rect x="981" y="251" width="106" height="36" fill="#f2edef" rx="5"/>
+<text x="1034" y="275" text-anchor="middle" font-size="17" font-weight="600" fill="#686373">–</text>
+<rect x="981" y="293" width="106" height="36" fill="#f2edef" rx="5"/>
+<text x="1034" y="317" text-anchor="middle" font-size="17" font-weight="600" fill="#686373">–</text>
+<text x="1034" y="378" text-anchor="middle" font-size="18" font-weight="650" fill="#6b1d3e">92</text>
+</g>
+</svg>

@@ -8,10 +8,19 @@ from tempfile import TemporaryDirectory
 
 from qforge import check
 from qforge.lean import source
+from scripts.check_gates import LIBRARY, dictionary, generated
 from scripts.verify_proofs import ROOT, audit_segmented, pinned_sources
 
 
 class Protection(unittest.TestCase):
+    def test_lean_dictionary_phase_is_bound_to_bytes(self):
+        raw = LIBRARY.read_text()
+        folder = ROOT / "certificates/atan"
+        self.assertEqual(generated(dictionary(raw), folder)["r0"], 25)
+        flipped = raw.replace("| .r0 => [.phase 2 6,", "| .r0 => [.phase 2 2,", 1)
+        with self.assertRaisesRegex(ValueError, "disagrees with the Lean dictionary"):
+            generated(dictionary(flipped), folder)
+
     def test_alternate_decomposition_cost(self):
         with TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
             d = Path(tmp) / "trial"

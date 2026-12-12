@@ -93,3 +93,29 @@ state after one period. A tick of one microsecond is illustrative. The larger
 of the dependency length and the state supply requirement is a model lower
 bound. No routing, code distance, distillation failure rate, storage overhead
 or device calibration is included.
+
+## Audit comparisons and negative results
+
+```sh
+python3 -I -S scripts/verify_claims.py --compare results/comparisons.json
+python3 -m benchmarks.unconstrained --compare results/unconstrained.json
+```
+
+The first command derives paired scores, recalculates the SelectSwap
+T counts, enumerates the signed rounding changes between the folded and
+unfolded approximations, and groups the released 1,064 verification
+records into 440 contiguous coefficient runs. The second command rebuilds
+the unconstrained parity tours with both choices of tie order and checks
+each export. Those tours save operations and regress on T-depth. The
+selected circuit enforces a T-depth limit.
+
+This two-bank SelectSwap adaptation always expands the table and adder to
+full width. In adaptive mode its T count at width k is
+`4 * (2**k + 3*k - 5)` for every feasible proposal. Unitary mode doubles that
+count. Tuning can change Clifford costs and depth, but cannot improve this
+T expression. This is a limitation of the implemented comparator.
+
+The stronger arctangent ablation compares the folded residual before
+and after recoding. Its coefficients, control counts, allowed domain,
+tolerance and workspace agree. The split comparison only holds the request
+fixed. Its negative-grid rounding differs on 2,463 codes.
