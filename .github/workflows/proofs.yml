@@ -76,7 +76,7 @@ jobs:
                   continue
               lines=f.read_text(errors='replace').splitlines()
               keys=('replaying ','LOCKED','DEPENDENCIES','Maximum resident','Elapsed (wall','Exit status','accepts the solution','error:')
-              selected=list(dict.fromkeys(s for s in lines if any(k in s for k in keys) or 'LEAN_ARCTANGENT' in s))
+              selected=list(dict.fromkeys(s for s in lines if any(k in s for k in keys) or 'LEAN_ARCTANGENT' in s or 'LEAN_PRIMITIVES' in s))
               for i in range(0,len(selected),18):
                   annotate(name if i==0 else f'{name}-{i//18+1}', '\n'.join(selected[i:i+18]))
               if any('error:' in s for s in lines):

@@ -10,7 +10,7 @@ rev = "v4.33.1"
 [[lean_lib]]
 name = "SharedGateSemantics"
 srcDir = "../proofs"
-roots = ["QForge.Semantics"]
+roots = ["QForge.Semantics", "QForge.Asin", "QForge.Atan"]
 
 [[lean_lib]]
 name = "Examples"
@@ -23,5 +23,8 @@ roots = [
   "WireBasis", "WireEnds", "WireTable", "WireCertified", "WireBranch",
   "WireCoherent", "WireChannel", "WireFees", "WireShape", "WireCharges",
   "WireRows", "WireResources", "WireSpec",
+  "Primitive", "Ports", "PrimitiveLift", "Expand",
+  "PrimitiveLinear", "PrimitiveStats", "PrimitiveOracle", "WireLength",
+  "WireTotals", "PrimitiveSizes", "SmallPhysical", "PrimitiveNorm", "SmallNorm",
 ]
 moreLeanArgs = ["-s", "65536"]

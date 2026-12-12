@@ -44,8 +44,22 @@ PINNED = {
     "proof-real/WireRows.lean": "cb4bd424ce749b3337005c9abac10ba1854228587d55f22b503073a8c0952028",
     "proof-real/WireResources.lean": "eb1f0c062cc81e86bd31061103575e01df15df6e0473bb6243f1afe1d1ba78af",
     "proof-real/WireSpec.lean": "7580b0bf9b57bf1a6036aa597147eaceeed2aad45c91caddd47d526c23a79763",
+    "proof-real/Primitive.lean": "25a279071d8efb832279dbc997d270813b9ab4834b1dfe10310a27f45e1ea953",
+    "proof-real/Ports.lean": "0a8fb5133afef05bd24eb33aaf81dc1a3ce292035be83d312a00d66972d2d5a0",
+    "proof-real/PrimitiveLift.lean": "04bb4a443aab17cb2e07a80e005d4455a02028e60cd19a604e3858763f1b00e3",
+    "proof-real/Expand.lean": "933dadcb1e379e536cfeb07f51ae86fc9e2cce7492efdb3001a2e95046c42c75",
+    "proof-real/PrimitiveLinear.lean": "b18cd39c0196d8143e14aee6caa45eee81140357a83b065efcbd7bc3cc0fc0a6",
+    "proof-real/PrimitiveStats.lean": "ed7d4e0d3ae308a722fc5e2342874bfd8f92730f23302aba22b437329b04dc3e",
+    "proof-real/PrimitiveOracle.lean": "3ec7ffe6647e20817f36de022f6c48ffc2ee0d4450c73513ed3ee4ffa82a2f10",
+    "proof-real/WireLength.lean": "a8fcfc6b4e2123834a425ed19d8b26a599cf6b0675336cab34b5a196c7684b66",
+    "proof-real/WireTotals.lean": "ca9b380502d914a9839c0d85ad4562db1f504d0c0cba177d1b536a289a231f04",
+    "proof-real/PrimitiveSizes.lean": "0d01050f70082f90c4936f24e9ee3bd3dda63fde173d85f794142bf689077e16",
+    "proof-real/SmallNorm.lean": "14ba95194e04308046a61582e6e4f4a436eb6011c6d7335821a0a2d9a15744a1",
+    "proof-real/PrimitiveNorm.lean": "9f8a70fe6733b79a86843651308ad765b32ea5583b3b582a2e4f68db6731de72",
+    "proof-real/SmallPhysical.lean": "90923f34ecfc2cda287f7293ace29adcd48b97225a0637f199034343fee7706a",
+    "proof-real/ExportPrimitives.lean": "ce36c3ce5daa4c630a1317aef0f2ab0595d195d171ad79002fe14c96de77e00e",
     "proof-real/ExportAtan.lean": "6cc4aca14ff4d7605340b7faa90cf72759b390f4887c242779dd6f57ff8a2b1f",
-    "proof-real/lakefile.toml": "1fa27a0a623fc5302a0855baac42d488d8b5c390e5ac313b72d940ab2f8a465f",
+    "proof-real/lakefile.toml": "af83411623bac0ee6b615fcb4a1ad3eb1a1f3d727d59db29046b6c33dde8eb39",
     "proof-real/Resolution.lean": "da0913026b5eec48002d6845aa69c7c81e67bcf1e4df78e1db6fc7a92b0bada9",
     "proof-real/LocalGates.lean": "6b6b2a7f61442a1b900dcb9ace6d000a10d748ef48da6b5ce6df0204e48f8b00",
     "proof-real/AtanArithmetic.lean": "e645dcae4f1fb83cdd66dbbf1cb0182d49a9170dec845b3958d4aedc8e3ea687",
@@ -131,6 +145,10 @@ def audit(what):
             "WireSpec",
             "WireChannel",
             "WireResources",
+            "PrimitiveSizes",
+            "SmallPhysical",
+            "PrimitiveNorm",
+            "SmallNorm",
         ]
         names = [
             "Enclosures.atan_grid",
@@ -157,6 +175,31 @@ def audit(what):
             "WideAtan.table_cost",
             "WideAtan.arithmetic_cost",
             "WideAtan.resources",
+            "Physical.erase_step",
+            "Physical.Ports.fold_slice",
+            "Physical.Ports.lift_three",
+            "Physical.column",
+            "Physical.execute_sum",
+            "Physical.all_valid",
+            "Physical.charges",
+            "WideAtan.primitive_valid",
+            "WideAtan.primitive_arctangent",
+            "WideAtan.primitive_on_basis",
+            "WideAtan.primitive_superposition",
+            "WideAtan.primitive_trace",
+            "WideAtan.primitive_charges",
+            "WideAtan.program_sizes",
+            "WideAtan.primitive_resources",
+            "Physical.verified_column",
+            "Physical.verified_wave",
+            "Physical.verified_trace",
+            "Physical.small_lengths",
+            "WideAtan.primitive_mass",
+            "WideAtan.primitive_normalized",
+            "Physical.verified_mass",
+            "Physical.verified_normalized",
+            "Physical.small_asin",
+            "Physical.small_atan",
             "CheckedAtan.word_correct",
             "LocalGates.phases",
             "LocalGates.exact_columns",
@@ -190,6 +233,9 @@ def audit(what):
     if what == "real":
         subprocess.run(
             [sys.executable, "-I", "-S", ROOT / "scripts/check_wide_lean.py"], check=True
+        )
+        subprocess.run(
+            [sys.executable, "-I", "-S", ROOT / "scripts/check_primitive_lean.py"], check=True
         )
     for package in check.load(folder / "lake-manifest.json")["packages"]:
         checkout = folder / ".lake/packages" / package["name"]

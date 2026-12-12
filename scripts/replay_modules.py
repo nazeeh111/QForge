@@ -15,11 +15,15 @@ def modules():
     sources = {p.stem for p in (ROOT / "proof-real").glob("*.lean")}
     if reviewed != sources:
         raise ValueError(f"real-library source set changed: {sorted(reviewed ^ sources)}")
-    # The serializer is run by check_wide_lean.py. It has no proof obligations.
-    reviewed.remove("ExportAtan")
-    if "proofs/QForge/Semantics.lean" not in PINNED:
-        raise ValueError("shared semantics missing")
-    return ["QForge.Semantics", *sorted(reviewed)]
+    # Run both pure text emitters separately. Neither supplies a proof.
+    for serializer in ("ExportAtan", "ExportPrimitives"):
+        reviewed.remove(serializer)
+    shared = ["QForge.Semantics", "QForge.Asin", "QForge.Atan"]
+    for name in shared:
+        key = "proofs/" + name.replace(".", "/") + ".lean"
+        if key not in PINNED:
+            raise ValueError("shared library root missing: " + name)
+    return shared + sorted(reviewed)
 
 
 def main():

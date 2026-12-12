@@ -76,6 +76,15 @@ class Protection(unittest.TestCase):
                 ("WireBranch", "spin (r && (q x && q y))", "spin false"),
                 ("WireResources", "16472", "16473"),
                 ("WireCoherent", "Branch.Evolves circuit", "Branch.Evolves []"),
+                ("Primitive", "spin (m && (q x && q y))", "spin false"),
+                ("Ports", "j.testBit 1", "j.testBit 0"),
+                ("Expand", ".ifCZ a b", ".ifCZ b t"),
+                ("PrimitiveOracle", "execute program r m", "execute [] r m"),
+                ("PrimitiveSizes", "109162", "109163"),
+                ("ExportPrimitives", "WideAtan.program", "[]"),
+                ("SmallPhysical", "16 ≤ x", "1 ≤ x"),
+                ("PrimitiveNorm", "∑' d : Bits", "∑' d : ℕ"),
+                ("SmallNorm", "execute (primitives gs)", "execute []"),
             ):
                 with self.subTest(file=file):
                     path = root / f"proof-real/{file}.lean"
