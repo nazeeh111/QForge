@@ -1,0 +1,12 @@
+/work/
+/.venv/
+/.stackplus-review/
+**/.lake/
+__pycache__/
+*.py[cod]
+*.egg-info/
+/build/
+/dist/
+.DS_Store
+.pytest_cache/
+.env*

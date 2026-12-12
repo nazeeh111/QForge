@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qforge-arithmetic"
+version = "0.1.0"
+description = "Checkable synthesis of signed fixed-point quantum add-oracles"
+requires-python = ">=3.10"
+readme = "README.md"
+license = {file = "LICENSE"}
+dependencies = []
+
+[project.urls]
+Source = "https://github.com/nazeeh111/QForge"
+
+[project.scripts]
+qforge = "qforge.cli:main"
+qforge-check = "qforge.check:main"
+
+[tool.setuptools]
+packages = ["qforge"]

@@ -1,0 +1,10 @@
+{
+  "function": "atan",
+  "domain": ["-1", "1"],
+  "bits": 6,
+  "tolerance": "3/64",
+  "workspace": 10,
+  "model": "unitary",
+  "budget": 48,
+  "objective": "t"
+}
