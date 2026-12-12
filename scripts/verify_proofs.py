@@ -16,6 +16,30 @@ from qforge.lean import source
 # and 25-bit sources are separately locked here. Trust this checker from an
 # independent checkout. A certificate never supplies the accepted pins.
 PINNED = {
+    "proof-real/WireLogic.lean": "22b3dc5ed1fdf7d14f0bb4a5d15db38fddfdc2fbc1b5faab73c9d419e103c291",
+    "proof-real/WireSound.lean": "b289784d206d0906e1edc1d59e41741f2e75e5d921751ecf074c8e536d9ec71b",
+    "proof-real/WireLegal.lean": "70eaa2d998e5cf10b5f68aecfeb86b0e1eaa6693f087a766b5891d7c372cd4bb",
+    "proof-real/WireRipple.lean": "7f4837c82a66182e65bc753d411611e425f20a7eeda3b787d53fad42a930e0ad",
+    "proof-real/WireAdd.lean": "24d121fc2214d9d1f9c92b6fc6a2f8ef0ce31511581f4a26cfdef42b1e894dde",
+    "proof-real/WireFold.lean": "56f87b8fa51872287729bb1baecd77e9a65b9d5ff63d9399927baa1901d0a9ce",
+    "proof-real/WireTree.lean": "5193dfc3ee78232de3c0f4e439bf9597fd1f7c22603e2fd65529bd4b2e49f887",
+    "proof-real/WireDigits.lean": "4028430f9d50b1b8112954a38cbf7e068c31f622e22debfa5d7f356b0250bdc2",
+    "proof-real/WireLeaf.lean": "0ac123e61e4f0f29171d432d64382dc1c24a47f9bcddcecd24137374a38c0d13",
+    "proof-real/WireLookup.lean": "664fe3858271fd88106de4ecd9ceaf3c706a584829fab8393cacafb2cc77f8d7",
+    "proof-real/WireRegisters.lean": "cad96d6e348ae6700edbf8ec1b006c1a5276ac414098fc20f075bf9a4bfcadb4",
+    "proof-real/WireLayout.lean": "b8399cb34a07bafaf8a1ecbafffc82e9fc3661e5bf5cf6c39883cdfb9e10434f",
+    "proof-real/WireMultiply.lean": "0da1436e3d6e80770812204c6c2e44185a53285fa8f9875110e38733eb7217cb",
+    "proof-real/WireAccumulate.lean": "52946613cdd938ebfe9bf3113389becc10ea08f3293cadc808343a1b78ab4802",
+    "proof-real/WireProduct.lean": "701992b3c7f8efb9d006cf4f17a3c26e572cd276ea3b27b72a9b55989f81ff80",
+    "proof-real/WireBasis.lean": "0b386f6b8dbba6b78d1f5c85daf3595612fd3145edcdfad0d796c7753a5feaa1",
+    "proof-real/WireEnds.lean": "3a7d3e211f54d565b9454b8aebfcd4540d035fa1777a2c7cfea1b1413519f28a",
+    "proof-real/WireTable.lean": "04476024ba50c92175948d2f04ab51717f45adfef63b761260948ff876d5ffd2",
+    "proof-real/WireCertified.lean": "7acebd25cc05dfc2ff88a79118aee29f390cf050f0ce719bbdf7c361b9f52156",
+    "proof-real/WireBranch.lean": "c7555e23e22bd1aefd13f2e708d92a27002d2616b1cf81b73616424f3bd52aa1",
+    "proof-real/WireCoherent.lean": "18296d09afb4c6142c50de761b471269bb002ce53c500ecefb7475fcb7474e1a",
+    "proof-real/WireSpec.lean": "7580b0bf9b57bf1a6036aa597147eaceeed2aad45c91caddd47d526c23a79763",
+    "proof-real/ExportAtan.lean": "6cc4aca14ff4d7605340b7faa90cf72759b390f4887c242779dd6f57ff8a2b1f",
+    "proof-real/lakefile.toml": "10f4530047b38c8652d45ed72aa63d5185f424887e8e7bb1fd6742b76316c914",
     "proof-real/Resolution.lean": "da0913026b5eec48002d6845aa69c7c81e67bcf1e4df78e1db6fc7a92b0bada9",
     "proof-real/LocalGates.lean": "6b6b2a7f61442a1b900dcb9ace6d000a10d748ef48da6b5ce6df0204e48f8b00",
     "proof-real/AtanArithmetic.lean": "e645dcae4f1fb83cdd66dbbf1cb0182d49a9170dec845b3958d4aedc8e3ea687",
@@ -31,7 +55,6 @@ PINNED = {
     "proof-real/Enclosures.lean": "19157c8a6621b48ec69f049788819d612f38db15cb95b90fd0ac0abf6ef64612",
     "proof-real/Examples.lean": "2c93701307271f0908eb7d3cf03ff42d09f6166d60d81e31ea74028f268f02ed",
     "proof-real/lake-manifest.json": "d62f9500474bb2eae7ed31500f6ba2a8c55567544a308effed203bb5290c54a8",
-    "proof-real/lakefile.toml": "ddc0757da55cdc4aeef5791ffdbb4baf85a568308b896107b9d0de054c9376bf",
     "proof-real/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
     "proofs/QForge.lean": "9b6a6c3f6bbb0babb6c9283c8b7a5bf634f01370202a5baf01eb5586a517f133",
     "proofs/QForge/Asin.lean": "fce8755a2de58fe4e3c8f9a1bf8739bd6888f2c4e6cbb977dc43339c61a4fa2c",
@@ -99,12 +122,27 @@ def audit(what):
             "AtanArithmetic",
             "LocalGates",
             "Resolution",
+            "WireSpec",
         ]
         names = [
             "Enclosures.atan_grid",
             "Enclosures.asin_grid",
             "CheckedAtan.signed_grid",
             "CheckedAtan.signed_arithmetic",
+            "Wires.Flow.sound",
+            "Wires.Flow.legal",
+            "Wires.ripple_ok",
+            "Wires.visit_ok",
+            "WideAtan.both_lookups",
+            "WideAtan.multiply_ok",
+            "WideAtan.middle_ok",
+            "WideAtan.mirror_ok",
+            "WideAtan.circuit_correct",
+            "WideAtan.decoded_error",
+            "Branch.record",
+            "WideAtan.coherent",
+            "WideAtan.record_probability",
+            "WideAtan.implements_arctangent",
             "CheckedAtan.word_correct",
             "LocalGates.phases",
             "LocalGates.exact_columns",
@@ -135,6 +173,10 @@ def audit(what):
     )
     subprocess.run(["lake", "--rehash", "build"], cwd=folder, check=True)
     pinned_sources(ROOT)
+    if what == "real":
+        subprocess.run(
+            [sys.executable, "-I", "-S", ROOT / "scripts/check_wide_lean.py"], check=True
+        )
     for package in check.load(folder / "lake-manifest.json")["packages"]:
         checkout = folder / ".lake/packages" / package["name"]
         head = subprocess.check_output(

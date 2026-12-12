@@ -8,6 +8,19 @@ scope = "leanprover-community"
 rev = "v4.33.1"
 
 [[lean_lib]]
+name = "SharedGateSemantics"
+srcDir = "../proofs"
+roots = ["QForge.Semantics"]
+
+[[lean_lib]]
 name = "Examples"
-roots = ["Enclosures", "Examples", "AtanChord", "AtanEndpoints", "AtanCertificate", "CheckedAtan", "Recoding", "AtanArithmetic", "LocalGates", "Resolution"]
+roots = [
+  "Enclosures", "Examples", "AtanChord", "AtanEndpoints", "AtanCertificate",
+  "CheckedAtan", "Recoding", "AtanArithmetic", "LocalGates", "Resolution",
+  "WireLogic", "WireSound", "WireLegal", "WireRipple", "WireAdd",
+  "WireFold", "WireTree", "WireDigits", "WireLeaf", "WireLookup",
+  "WireRegisters", "WireLayout", "WireMultiply", "WireAccumulate", "WireProduct",
+  "WireBasis", "WireEnds", "WireTable", "WireCertified", "WireBranch",
+  "WireCoherent", "WireSpec",
+]
 moreLeanArgs = ["-s", "65536"]

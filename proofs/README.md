@@ -58,8 +58,8 @@ Mathlib cache in `proof-real` to rebuild and audit the named theorems.
   1/8,000,000 bound. The independent checker reports a tighter rational bound.
 * [Recoding](../proof-real/Recoding.lean) checks borrowed-word cancellation,
   sign extension and complementing the output to subtract a magnitude.
-  These are algebraic identities. The link to the individual gates uses the
-  external decision diagram checker.
+  The physical gate proof uses these identities. The decision diagram
+  checker tests the actual submitted program independently.
 
 [Local gate columns](../proof-real/LocalGates.lean) interprets the integer
 coefficient evaluator in the complex numbers and proves the actual normalized
@@ -80,7 +80,39 @@ checks every reachable row's signed range, proves the exact addition for
 each valid input and arbitrary 25-bit accumulator, and shows that the
 product register returns to its loaded value before the inverse lookup.
 It models both halves of the borrowed word explicitly. The return pass
-reads the changed accumulator. Connecting these word-level stages to the
-actual gate list remains the job of the external checker. The release
-audit requires both the pinned numerical file and a full replay of that
-same bundle. A scalar-only check cannot replace this audit.
+reads the changed accumulator. The release audit requires both the
+pinned numerical file and a full replay of that same bundle. A scalar-only
+check cannot replace this audit.
+
+## The 25-bit circuit proof
+
+Start at [the interface theorem](../proof-real/WireSpec.lean). It supplies
+one signed integer increment per input, valid for every accumulator and
+every outcome record. The [superposition theorem](../proof-real/WireCoherent.lean)
+identifies the unnormalized amplitudes at every destination. It includes
+an arbitrary reference system. The following parts can be inspected
+separately.
+
+* [The labelled wire rules](../proof-real/WireLogic.lean) describe partial
+  gates, signed composition, a frame for untouched wires and inversion.
+  [Soundness](../proof-real/WireSound.lean) connects each derivation to the
+  same signed evaluator as the small-grid proofs.
+* [The exact gate expansion](../proof-real/WireBranch.lean) uses complex
+  columns or a projected Hadamard with feedforward. The amplitude for each
+  record is a positive power of the inverse square root of two, independent
+  of the data. Its squared norm is 2 raised to minus the measurement count.
+* [The layout](../proof-real/WireLayout.lean) combines the actual lookup
+  and arithmetic gate lists. The [lookup proof](../proof-real/WireLookup.lean)
+  handles both directions and an inactive subtree with arbitrary target data.
+  The [multiplier proof](../proof-real/WireMultiply.lean) includes all
+  signed digits and three corrections. [The composition](../proof-real/WireProduct.lean)
+  uses different borrowed words in the forward and inverse proofs.
+* [The output theorem](../proof-real/WireCertified.lean) verifies the gate
+  action and the signed range of the decoded result. [The binder](../scripts/check_wide_lean.py)
+  compares all 59,600 instructions with the evaluated Lean definition. Run
+  it after a successful build of the real library.
+
+The numerical library builds the same source for the core gate definitions
+with its own pinned toolchain. The two tools exchange source, never compiled
+objects. Neither proof parses raw OpenQASM. The serializer, evaluation for
+the stream comparison and the instruction-to-file mapping remain external.

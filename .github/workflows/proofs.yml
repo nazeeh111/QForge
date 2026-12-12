@@ -62,7 +62,7 @@ jobs:
         run: |
           set -o pipefail
           cd proof-real
-          LEAN_NUM_THREADS=1 /usr/bin/time -v lake env leanchecker -v Enclosures Examples AtanChord AtanEndpoints AtanCertificate CheckedAtan Recoding AtanArithmetic LocalGates Resolution 2>&1 | tee ../work/recheck.log
+          LEAN_NUM_THREADS=1 /usr/bin/time -v lake env leanchecker -v QForge.Semantics Enclosures Examples AtanChord AtanEndpoints AtanCertificate CheckedAtan Recoding AtanArithmetic LocalGates Resolution WireLogic WireSound WireLegal WireRipple WireAdd WireFold WireTree WireDigits WireLeaf WireLookup WireRegisters WireLayout WireMultiply WireAccumulate WireProduct WireBasis WireEnds WireTable WireCertified WireBranch WireCoherent WireSpec 2>&1 | tee ../work/recheck.log
       - name: Summarize evidence
         if: always()
         run: |
@@ -77,6 +77,9 @@ jobs:
                   continue
               lines=f.read_text(errors='replace').splitlines()
               keys=('replaying ','LOCKED','DEPENDENCIES','Maximum resident','Elapsed (wall','Exit status','accepts the solution','error:')
-              selected=[s for s in lines if any(k in s for k in keys)]
-              annotate(name,'\n'.join(selected[-33:]+lines[-3:])[-3000:])
+              selected=list(dict.fromkeys(s for s in lines if any(k in s for k in keys) or 'LEAN_ARCTANGENT' in s))
+              for i in range(0,len(selected),18):
+                  annotate(name if i==0 else f'{name}-{i//18+1}', '\n'.join(selected[i:i+18]))
+              if any('error:' in s for s in lines):
+                  annotate(name+'-diagnostic','\n'.join(lines[-14:])[-2200:],'error')
           PY

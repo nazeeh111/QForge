@@ -9,6 +9,7 @@ from tempfile import TemporaryDirectory
 from qforge import check
 from qforge.lean import source
 from scripts.check_gates import LIBRARY, dictionary, generated
+from scripts.check_wide_lean import binding
 from scripts.verify_proofs import ROOT, audit_segmented, pinned_sources
 
 
@@ -20,6 +21,18 @@ class Protection(unittest.TestCase):
         flipped = raw.replace("| .r0 => [.phase 2 6,", "| .r0 => [.phase 2 2,", 1)
         with self.assertRaisesRegex(ValueError, "disagrees with the Lean dictionary"):
             generated(dictionary(flipped), folder)
+
+    def test_exact_lean_instruction_order(self):
+        wire = (ROOT / "certificates/atan25/circuit.json").read_bytes()
+        ir = check.load(ROOT / "certificates/atan25/circuit.json")
+        stream = "".join(" ".join(map(str, op)) + "\n" for op in ir["ops"]).encode("ascii")
+        self.assertEqual(binding(stream, wire)["gates"], 59600)
+        # Replacing a relative-phase gate by its inverse leaves its Boolean
+        # action and T count unchanged, but changes the circuit's phase.
+        with self.assertRaisesRegex(ValueError, "gate stream"):
+            binding(stream.replace(b"r0 ", b"r1 ", 1), wire)
+        with self.assertRaisesRegex(ValueError, "gate stream"):
+            binding(stream + b"x 12\n", wire)
 
     def test_alternate_decomposition_cost(self):
         with TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
