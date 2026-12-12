@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite the exact revision used in your experiment."
+title: "QForge"
+type: software
+authors:
+  - name: "QForge contributors"
+repository-code: "https://github.com/nazeeh111/QForge"
+version: 0.1.0
+license:
+  - MIT
+  - Apache-2.0
+  - OFL-1.1
+keywords:
+  - quantum arithmetic
+  - reversible circuits
+  - translation validation
+  - Lean

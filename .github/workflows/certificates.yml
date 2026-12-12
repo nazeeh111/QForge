@@ -39,6 +39,7 @@ jobs:
           set -euo pipefail
           python -m pip install "qiskit==2.6.3" "qiskit-qasm3-import==0.6.0" "openqasm3==1.0.2" "antlr4-python3-runtime==4.13.2" 2>&1 | tee work/import-install.log
           python -m pip list --format=freeze | grep -Ei '^(qiskit|openqasm3|antlr4)' | tee work/qasm.log
+          python -m unittest discover -s tests -p test_qasm_import.py -v 2>&1 | tee -a work/qasm.log
           python scripts/qasm.py --all 2>&1 | tee -a work/qasm.log
           echo "::notice title=Qiskit::$(tr '\n' ' ' < work/qasm.log)"
       - name: Summarize failures

@@ -1,0 +1,836 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=23mm,top=22mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Checked quantum add-oracles for fixed-point arcsine and arctangent},
+  pdfauthor={},pdfsubject={Reversible arithmetic and translation validation}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\TT}{N_{\mathrm{T}}}
+\newcommand{\asin}{\operatorname{arcsin}}
+\newcommand{\atan}{\operatorname{arctan}}
+\newcommand{\CX}{\mathrm{CX}}
+\newcommand{\CZ}{\mathrm{CZ}}
+\newcommand{\err}{\varepsilon}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\texttt{arXiv:#1}}}
+\newcommand{\tcaption}[2]{\par\smallskip\noindent{\small\textbf{Table #1.} #2\par}\medskip}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\smallhead}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.12}
+\raggedbottom
+\input{tables}
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries Checked quantum add-oracles for fixed-point\\[4pt]
+      arcsine and arctangent\par}
+\end{center}
+\begin{abstract}
+Quantum function evaluation must control numerical error while preserving
+relative phase on an unknown accumulator. We reproduce the 25-bit arcsine
+construction of Shirobokov et al.\ against its protected Lean specification.
+The checked instruction stream has 3,698 \(T\) or \(T^\dagger\) gates on
+100 logical qubits. Affine simplification, parity routing and correction
+rewrites reduce the operation count from 58,122 to 49,584 at the same
+non-Clifford cost.
+For 25-bit arctangent at \(1.25\times10^{-7}\) radians, recoding a
+multiplier with borrowed padding lowers the \(T\) count from 28,312 to
+16,472. Both circuits add identical increments and use 100 qubits, 2,132
+measurements and 4,264 conditional gates. For the latter circuit Lean
+proves the coherent action of all 59,600 instructions, including every
+measurement record, for all 16,777,217 valid inputs and every accumulator.
+An independent verifier checks stage equivalence and the exported primitives.
+Over twelve smaller held-out specifications, joint search beats a tuned
+direct template eight times, ties once and loses three times on \(T\) count.
+The template wins the tie on total operations. When measurement and
+feedforward counts are also fixed, each method wins six of twelve comparisons.
+A post-hoc template that always subtracts the identity matches every
+\(T\) count achieved by the broader search on these tasks.
+\end{abstract}
+
+\section{Which cost changed?}
+A fixed-point circuit can give the correct classical answer on every tested
+input and still be unusable inside a coherent computation. A relative-phase
+Toffoli can introduce an input-dependent minus sign. A measurement can reveal
+a bit of the input. A borrowed wire can return with the right value on the
+zero state and fail when it belongs to a superposition. Resource claims have a
+similar dependency on context. Replacing measured erasure by its unitary
+counterpart changes both the \(T\) count and the classical control path.
+
+We separate three questions. Does the increment approximate the requested
+real function? Does the circuit add that increment coherently, for any
+accumulator? What does a particular expansion of that circuit cost? The
+compiler answers them with a numerical certificate, a reversible instruction
+stream and a restricted OpenQASM~3 export. Verification starts with the
+original specification supplied separately. The search procedure and its
+floating-point proposals are outside the acceptance criterion.
+
+Our point of departure is the formally checked arcsine program of
+Shirobokov et al.~\cite{release}. Their Appendix~F, Table~S2, also lists a
+4,152-\(T\) construction in a restricted simulation model and a lower-bound
+estimate of 440,576 \(T\) gates and 245 qubits for an adaptation of
+H\"aner et al.~\cite{haner}. The latter uses an accuracy around \(10^{-6}\)
+and omits parts of the surrounding computation. We do not use this ratio as a
+matched speedup. We compare two translations of the \emph{same} released
+program. For arctangent we compare our own arithmetic layouts. Finally, the
+held-out experiment compares executable constructions at a common interface.
+The input precision, domain, tolerance, clean workspace
+limit and gate model are fixed within each comparison.
+
+\smallhead{Where the savings arise}
+The released arcsine already exploits odd symmetry and separates the
+identity term~\cite[Appendix~F.4]{release}. We preserve its nonuniform
+approximation, important near the singular endpoints, and optimize its
+realization. For arctangent, bounded curvature permits a uniform magnitude
+grid. Removing the identity makes the residual and slope small enough to
+coexist with a reusable carry. We then use a signed-digit multiplier that
+borrows the accumulator again \emph{after} the addition. Section~6 isolates
+the resulting savings. Residual encoding alone can increase the \(T\) count.
+
+\newpage
+\section{Contract and acceptance}
+A word of width \(k\) has scale \(S=2^{k-2}\) and modulus \(N=2^k=4S\).
+We write \([v]_s=v\) for \(v<N/2\) and \(v-N\) otherwise, with the
+argument first reduced modulo \(N\). The data wires, numbered from zero
+and little endian within each register, hold the accumulator \(b\) followed
+by the input \(x\). For \(w\) clean wires, the required action is
+\begin{equation}\label{eq:oracle}
+ U_z\ket{b,x,0^w}=\ket{(b+z(x))\bmod N,x,0^w},\qquad
+ \left|\frac{[z(x)]_s}{S}-f\left(\frac{[x]_s}{S}\right)\right|\leq\err .
+\end{equation}
+The inequality applies to representable points in the specified domain
+and to the increment \emph{before} modular accumulation. The map is a
+permutation for any total completion of the table. No accuracy claim applies
+to unused codes. The principal cases have \(k=25\), \(w\leq50\),
+\([x]_s\in[-S,S]\), and \(\err=1/8{,}000{,}000\) radians.
+
+\smallhead{A coherent branch criterion}
+Let the initial state be \(\sum_{b,x}\ket{b,x,0^w}\ket{\phi_{bx}}\), where
+the last factors may be arbitrary reference states. A signed permutation
+step updates the word and a sign bit. If the guard succeeds on every
+reachable word, the final sign is zero, and every final wire agrees with
+(\ref{eq:oracle}), linear extension gives the desired output on this state.
+For an erased Boolean value \(t=f_0(q)\), an \(H\) and measurement with
+outcome \(m\) contribute
+\[
+ 2^{-1/2}(-1)^{m t}.
+\]
+A correction \((-1)^{m f_0(q)}\) removes the sign and \(X^m\) resets the
+target. Thus for every record \(r\) of \(M\) such measurements, its
+unnormalized branch is \(K_r=2^{-M/2}U_z\) on the clean subspace.
+The record distribution is input independent. Tracing it out leaves the
+same coherent channel, even for inputs entangled with a reference.
+
+\smallhead{Exact synthesis}
+An ordinary Toffoli costs seven \(T\) gates in the chosen dictionary.
+Each gate in the relative-phase pair costs four \(T\) gates and flips \(c\) by \(ab\) with exponents
+\(abc\) and \(ab(1-c)\) of \(-1\), respectively. We accumulate the sign
+in execution order. A clean temporary AND requires \(c=0\) on entry and
+its measured erase requires \(c=ab\)~\cite{gidney}. Small local unitary
+blocks are checked column by column in Lean and independently in
+\((\sqrt{2})^{-h}\mathbb{Z}[\omega]\), with \(\omega=e^{i\pi/4}\),
+\(\omega^4=-1\) and \(h\) the number of Hadamards. This notation denotes
+a common denominator. Clearing it gives four integer coefficients. On acceptance the logical synthesis error relative to \(U_z\)
+is zero. Equation~(\ref{eq:oracle}) bounds the scalar increment error. No coherent
+distance to a continuous real-valued oracle is defined here.
+
+\smallhead{Accounting}
+We count \(X,Z,H,S,S^\dagger,T,T^\dagger,\CX,\CZ\), each measurement and
+each executed conditional primitive as one operation. \(T^\dagger\) costs
+one \(T\). We use the all-corrections branch. A gate finishes one layer after
+the latest predecessor on its wires. Measurements and dependent operations
+also touch a shared classical bit. Weighting only \(T,T^\dagger\) by one
+on the same graph gives \(T\)-depth. Width includes all declared quantum
+wires. The single-bit convention serializes reuse even
+when two corrections would otherwise commute. Connectivity is unrestricted.
+
+\smallhead{One wraparound example}
+For the 25-bit arctangent, input code \(3{,}252{,}224\) has magnitude
+increment \(3{,}102{,}562\). Starting from \(b=2^{25}-1\), the output
+is \(3{,}102{,}561\). Negating the input gives \(30{,}451{,}869\)
+instead. An error test on the decoded final accumulator would give a
+misleading result in both cases. The numerical verifier always uses the
+increment table in (\ref{eq:oracle}).
+
+\newpage
+\section{Rechecking the released arcsine}
+We pinned the \code{discoveries} revision \code{a88de8ff65d7}~\cite{source}
+and its Lean 4.35.0 dependency graph. The protected challenge reserves
+three definitions and fixes two theorem statements. We built the solution
+without using the challenge's unsolved declarations as hypotheses. The
+official comparator exported both environments and ran the Lean kernel.
+The correctness theorem quantifies over disjoint register placements and
+establishes exact clean realization of an admissible table. The cost theorem
+excludes primitive Toffoli gates and proves
+\(\TT(2k+w)\leq369{,}800\) at the designated precision.
+
+A second check established \(w=50\) and the exact macro sum
+\(\TT=4\cdot776+594=3{,}698\). The compiled primitive theorem is an
+upper bound. We separately counted exactly 3,698 in both normalized
+exports. The underlying execution lemma covers every accumulator, returns
+the input and all 50 clean wires, establishes the intermediate guards and
+sets the final phase bit to zero. A full Lean export of the 19,705 operations
+agreed byte for byte with a narrow parser over the pinned definitions.
+
+\subsection{Translation and rewriting}
+An affine block carries a Boolean map \(q\mapsto Aq+c\) and a phase
+\((-1)^{p(q)}\) of degree at most two. The verifier composes the actual
+instructions and compares every affine form and every phase monomial,
+including the constant and the reduction \(x_i^2=x_i\). We factor repeated
+XORs and cancel commuting involutions. In a measured quadratic erase we
+may conjugate the correction by a reversible change of variables. Replacing
+\(b\) by \(b+a\) in \(ab\) also creates a \emph{linear} term \(a\).
+The inverse change is charged, and both correction branches are checked.
+
+The 41 inner-product gadgets have a Hadamard path bit \(h\). Between the
+two Hadamards, each phase sees \(h\oplus\ell_j(q)\) for an affine form
+\(\ell_j\). Its accumulated exponent modulo eight is
+\(\sum_j \sigma_j(h\oplus\ell_j(q))\), where \(\sigma_j\in\{1,-1\}\).
+Preserving the multiset of signed forms and restoring all basis coordinates
+preserves both path amplitudes. Following parity-network synthesis~\cite{parity},
+we reorder visits by insertion, reversal and rotation and factor shared controls. A backward
+suffix schedule constrains the forward choice by the original \(T\)-depth.
+Without this constraint, two tie rules gave 52,419 operations but raised
+\(T\)-depth to 3,057 or 3,058. We rejected both.
+
+\begin{center}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Translation & Qubits & \(\TT\) & Ops & Depth & \(D_T\) & \(M\) & \(F\)\\
+\midrule
+\ReleaseRows
+\bottomrule
+\end{tabular}
+\end{center}
+\tcaption{1}{Normalized arcsine exports. \(D_T\) is \(T\)-depth, \(M\)
+counts measurements and \(F\) counts dependent primitives. The middle row
+preserves the literal measurement and correction sequence byte for byte.}
+
+We verified all eight combinations of three rewrite families. Affine
+blocks save 1,337 operations and Hadamard gadgets save 3,944. This gives
+9.09\% savings at identical controls. Rewriting corrections saves another
+3,257 for a 14.69\% reduction. We pin the literal digest to exclude padding.
+Neither operation count nor depth is asserted by the upstream theorem.
+
+\smallhead{Scope of the baseline}
+In the alphabet of Section~2 a controlled sign costs one \(\CZ\), and
+a measurement-dependent XOR costs one conditional \(\CX\). A single
+decision can control many gates. Counting decisions alone would hide
+the change in feedforward. The \(T\)-qubit product stays at 369,800.
+
+\newpage
+\section{A separate arctangent certificate}
+For the second function, put \(k=25\), \(S=2^{23}\), \(L=2^{13}\).
+First work on the magnitude \(v=\lvert[x]_s\rvert=jL+u\), with
+\(0\leq u<L\). Addresses \(0,\ldots,1023\) contain full intervals.
+Address 1024 contains only \(v=S\). The increment for nonnegative inputs is
+\begin{equation}\label{eq:z}
+ z_+(v)=\left\lfloor\frac{2^{g-p}C_j+u B_j}{2^g}\right\rfloor,
+ \qquad p=3,\quad g=14 .
+\end{equation}
+The intercept \(C_j\) includes a half-unit rounding offset.
+For negative inputs use \(-z_+(v)\). We round the slope of the chord,
+split its endpoint error equally and move the chord toward the curve by
+\(L^2/(24S)\) in output-code units before rounding the intercept.
+Floating-point arithmetic only proposes \(C_j,B_j\).
+
+\smallhead{Bounding a full interval}
+Write \(f(t)=\atan t\). On \(t\geq0\), \(-2/3\leq f''(t)\leq0\), since
+\[
+ (1+t^2)^2-3t=(t^2-1/3)^2+\tfrac83(t-9/16)^2+\tfrac{13}{288}.
+\]
+Concavity of \(f\) and convexity of \(f(t)+t^2/3\) imply that the gap
+above a chord of length \(h=1/1024\), at fraction \(\lambda\), lies in
+\([0,h^2\lambda(1-\lambda)/3]\). Let \(a\) be the line in
+(\ref{eq:z}) divided by \(S\) with the rounding offset removed. Its
+deviation from the chord is affine. It suffices to prove at both ends that
+\[
+ h^2/12-\rho \leq a-f \leq \rho,\qquad
+ \rho=\err-1/(2S).
+\]
+The interior error is then at most \(\rho\). Flooring after the half-unit
+offset costs at most \(1/(2S)\). At \(v=S\) we check just the point value.
+Oddness transfers the result to the full signed grid.
+
+\smallhead{A closed Lean calculation}
+For \(t_j=j/1024\), consecutive endpoint angles differ by
+\[
+ f(t_{j+1})-f(t_j)=\atan\delta_j,\qquad
+ \delta_j=\frac{1024}{1048576+j(j+1)}.
+\]
+Differentiation gives \(y-y^3/3\leq\atan y\leq y-y^3/3+y^5/5\)
+for \(y\geq0\). In units \(D=2^{46}\), accumulate the floors of
+\(D(\delta_j-\delta_j^3/3)\) from zero. At step \(j\) the exact scaled
+angle lies between this sum and the sum plus \(2j\), because
+\(D\delta_j^5/5<1\). The kernel checks all 1,025 reachable coefficient
+pairs using integer inequalities. The theorem quantifies over every integer
+input in \([-2^{23},2^{23}]\), including the two endpoints.
+
+\smallhead{Cross-checks}
+A separate verifier uses adjacent alternating arctangent sums of degrees
+63 and 65, with argument reduction to \([0,1/2]\), Machin's identity
+and directed rounding in units of \(2^{-80}\). It certifies
+\(1.212448\times10^{-7}\) radians rounded upward. Independently, a C++ sweep
+checked the sign of \(\sin y-t\cos y\) at both ends of each output interval
+on the increasing branch of tangent. It used an integer Taylor enclosure
+with 256 units of \(2^{-60}\) slack per function. The largest floating-point
+discrepancy observed was \(1.2030311\times10^{-7}\) at magnitude code 3,252,224.
+This estimate plays no role in acceptance.
+
+For this last calculation the angle endpoints have magnitude at most one.
+A degree-17 Taylor polynomial with integer coefficients truncated in units
+of \(2^{-60}\) incurs fewer than 18 units for coefficient rounding and 17
+for Horner products. The remaining term costs at most \(2^{60}/18!<181\)
+units. Multiplication by the signed input uses the full residual error
+allowance \(256(S+\lvert[x]_s\rvert)\) before dividing by \(S\).
+
+\newpage
+\section{A signed multiplier with borrowed padding}
+The direct representation needs a wide product register. Instead define
+\(D_j=2^g-B_j\) and remove the identity function. For the singleton use
+\(D_{1024}=0\), since its offset is zero. The signed residual numerator is
+\[
+ P=2^{g-p}(C_j-2^p jL)-uD_j,\qquad
+ z_+(v)=v+\lfloor P/2^g\rfloor .
+\]
+At the selected precision the residual fits in 36 signed bits, including
+14 fractional bits. Its extrema on the grid are \(-29{,}494{,}642{,}688\)
+and \(14{,}336\). The slope residual uses 13 bits and reaches 8,188.
+The two registers and one carry use precisely 50 clean wires. The selector
+stack occupies low product bits that are zero during loading. The circuit
+adds the sign-extended integer part to \(b\), reverses multiplication,
+erases the table and adds \(v\) with the recovered scratch space.
+
+\smallhead{One signed addition per offset bit}
+Let \(B=D_j\), \(T_0=2^{13}\), \(d=13\), \(K=2^d-1\). Extend the
+product accumulator \(A\) below its least significant bit by the top
+bit \(l\) of \(b\), forming \(A'=2A+l\). Borrow the other 24 bits of
+\(b\) as a word \(R\). For a positive translation, the \(i\)-th digit
+\(e_i\) of \(u\) contributes
+\[
+  2^i\left(T_0R+e_i B+(1-e_i)(T_0-B)\right).
+\]
+For \(e_i=0\), complementing the low slope word and using one as the
+incoming carry realizes \(T_0-B\). The ripple adder restores its source
+and carry~\cite{cuccaro}. Truncating the high part of a shifted source
+is exact modulo \(2^{37}\). Summing the shifts gives
+\((2u-K)B+T_0(KR+K-u)\). Three further additions supply
+\[
+ 2^d M-M+T_0u,\qquad M=B-T_0(R+1).
+\]
+The word \(M\) is \(B\) concatenated below the complemented padding.
+The total is \(2uB\) modulo \(2^{37}\). Inverting the translations gives
+the desired subtraction. The even increment preserves \(l\) and is
+independent of \(R\). Consequently the return pass may borrow the
+\emph{updated} accumulator. Assuming equality of the two borrowed words
+would invalidate the argument. The cancellation, signed extension and
+modular restoration identities are also checked in Lean.
+
+\smallhead{A word-level invariant}
+For the loaded word \(A_0\) and reduced product \(P\), the forward pass
+satisfies
+\[
+ (2A_0+l-2uD_j)\bmod 2^{37}
+     =2(P\bmod 2^{36})+l.
+\]
+Replacing \(l\) by the top bit of the new accumulator before the inverse
+pass gives the original product word \(A_0\bmod2^{36}\) and preserves
+the new bit. The selector can therefore erase exactly the word that was
+loaded. The closed arithmetic theorem checks this return value and the
+accumulator together, for each of the certified coefficient rows.
+
+\smallhead{Folding the sign}
+Retain the sign wire. On sign one, negate the lower \(k-1\) input bits
+modulo \(2^{k-1}\) and complement all bits of \(b\). The folded circuit
+acts on the magnitude. Undoing the two changes restores the signed input
+and gives \(\overline{\bar b+z_+}=b-z_+\pmod{2^k}\). Both transformations
+are involutions and are checked on arbitrary data with clean scratch.
+
+\smallhead{Why a split layout can win}
+One alternative adds the high intercept first, erases its lookup and loads
+only the fractional intercept and slope. Its narrow product cannot wrap,
+since a fraction below one plus \(uB_j/2^g\) is strictly below \(2^d\).
+This uses two lookups in each direction. The choice depends on both the
+number of addresses and the available carry wires.
+
+\newpage
+\section{Circuit verification and the width tradeoff}
+Verification uses stage boundaries only as proposed cuts. It reconstructs
+the allowed state of every wire on entry, checks the whole transition,
+and requires the end of the last stage to coincide with the end of the
+program. Lookup and inverse lookup are evaluated on every address in
+parallel. The verifier forbids references to the accumulator and the low
+address bits within these lookups. Both values of the retained sign are
+tested. Unused bins are constrained by the completed program. Invalid
+offsets in the singleton bin may retain its correction.
+
+For arithmetic, each unrestricted input wire gets a distinct variable in
+a reduced ordered Boolean decision diagram~\cite{bryant}. The verifier
+propagates Boolean expressions for the gates, relative sign and clean-target
+conditions. It constructs the expected addition separately, using
+\(p_i=a_i\oplus b_i\), \(s_i=p_i\oplus c_i\) and
+\(c_{i+1}=a_i b_i\oplus p_i c_i\). Equality of canonical nodes in a common
+variable order proves equality on all assignments. This includes wires
+borrowed for padding and carry. Combining the checked stages with the
+translation identities gives the clean action in (\ref{eq:oracle}).
+The submitted residual circuit has 36 arithmetic or reflection stages,
+two table stages and at most 31,915 allocated nodes including two terminals.
+This external check is independent of the Lean derivation below.
+
+\begin{center}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Layout & \(\TT\) & Ops & Depth & \(D_T\) & \(M\) & \(F\) & Check (s)\\
+\midrule
+\LayoutRows
+\bottomrule
+\end{tabular}
+\end{center}
+\tcaption{2}{Arctangent at 100 qubits, \(d,p,g=(13,3,14)\) and the same
+certified bound. The first six rows allow measurement. Both recoded
+rows also fold the sign. The last row removes measurement. The final
+column measures wall time for the on-disk checker on a shared host.}
+
+Before recoding, the folded residual uses more \(T\) gates than the folded
+split. Recoding the residual saves 41.82\% at identical increments and width.
+The same 6,396 measurement and conditional instructions occur in the same
+order on the same operands. Replacing measured erasure then costs \(4\cdot2{,}132=8{,}528\)
+extra \(T\) gates. Against the first row the adaptive saving is 61.27\% at fixed
+tolerance and width, but \(M\) falls from 8,224 to 2,132. Folding also
+changes 2,463 negative increments by one unit. At code \(-3{,}252{,}224\)
+the split version adds \(-3{,}102{,}561\), the folded one \(-3{,}102{,}562\).
+
+\begin{center}
+\small\setlength{\tabcolsep}{7pt}
+\begin{tabular}{rrlcrrrr}
+\toprule
+Clean & Total & Layout & \(d,p,g\) & \(\TT\) & Ops & Depth & \(M\)\\
+\midrule
+\WidthRows
+\bottomrule
+\end{tabular}
+\end{center}
+\tcaption{3}{Workspace sweep at fixed tolerance, with 168 proposals per width
+and 840 in total. The two narrowest circuits use shorter intervals and
+achieve a tighter bound. Going from 50 to 64 clean qubits saves 184 \(T\) gates.}
+
+Of 48 default proposals, 17 fail on space and eight on accuracy.
+A heuristic ranks the remaining 23. The tables use checked expansions.
+
+\newpage
+\subsection{From numbered wires to a coherent oracle}
+An independent formal construction starts with the 1,025 checked coefficient
+pairs. It generates instructions with fixed logical wire labels.
+Evaluating this definition produces the same 59,600 instructions in the
+same order as the compiler. We prove its action compositionally. No
+decision-diagram result is an assumption of the proof.
+
+\smallhead{A frame rule}
+Let \(\Gamma\) be a multiset of pairs \((i,u)\) recording a wire label
+and its Boolean value. Write \(\Gamma\xrightarrow{P,e}\Delta\) when
+the program \(P\) carries these bits to \(\Delta\) with sign change
+\((-1)^e\). Let \(+\) denote multiset sum. Two rules are
+\[
+ \frac{\Gamma\xrightarrow{P,e}\Delta}
+      {\Gamma+R\xrightarrow{P,e}\Delta+R}
+ \qquad
+ \frac{\Gamma\xrightarrow{P,e}\Delta\quad\Delta\xrightarrow{Q,f}\Theta}
+      {\Gamma\xrightarrow{P Q,e\oplus f}\Theta}.
+\]
+A separate theorem proves that the domain of labels never changes.
+Starting from 100 distinct labels, every gate has distinct operands in
+range. Soundness gives the actual sequential wire values, the exact sign
+and every clean-target guard. The frame \(R\) can contain arbitrary
+unknown bits. Reassociating a sum never inserts a physical swap.
+
+For a little-endian list \(I\) of labels let \(R_I(z)\) record the low
+\(\lvert I\rvert\) bits of the integer \(z\). For concatenation \(IJ\),
+\[
+ R_{IJ}(z+2^{\lvert I\rvert}a)
+   =R_I(z)+R_J(\lfloor z/2^{\lvert I\rvert}\rfloor+a).
+\]
+This identity handles truncated shifted additions, including negative
+integers. At each ripple level the majority gate maps \((u,v,w)\) to
+\((c,v\oplus u,w\oplus u)\), where
+\(c=u\oplus((v\oplus u)(w\oplus u))\). The recursive call preserves \(c\).
+Thus the adjoint in the unmajority sees the right triple to cancel the
+relative phase. The argument also permits a nonzero initial carry.
+
+\smallhead{Lookup and return}
+The lookup induction must permit an inactive subtree to see an arbitrary
+target left by a previous subtree. The active case covers either zero on
+entry and the row on exit, or the reverse transition in the same gate order.
+The low ten product wires store the selectors. The next wire stays idle.
+The remaining 25 product wires and 13 slope wires receive the row. The
+multiplier proof restores that row after adding the signed product to \(b\).
+It applies the inverse to the new accumulator and discharges the second
+lookup's input condition. The last addition and reflection use clean scratch.
+
+\smallhead{Outcome records}
+A second induction interprets each numbered gate through its exact local
+complex columns. For an erase it projects the Hadamard onto the next
+outcome, applies the conditional sign and accounts for the reset. With
+\(M=2{,}132\), every record gives the same multiplier
+\((1/\sqrt{2})^M\), with squared norm \(2^{-M}\). The amplitude theorem
+holds at every destination for arbitrary finite superpositions and every
+component of an untouched reference system. Distinct allowed pairs have
+distinct output words, since the input is preserved and the addition is a
+permutation. List each supported input pair and reference coordinate once.
+For a normalized state the squared amplitudes on this image sum to
+\(2^{-M}\) and all others vanish. If
+\(v\) is the ideal output vector, tracing over the record gives, entrywise,
+\[
+ \sum_{r\in\{0,1\}^M} (2^{-M/2}v_i)
+             \overline{(2^{-M/2}v_j)}=v_i\overline{v_j}.
+\]
+The kernel checks injectivity, normalization on a finite support and this
+sum. The decoded increment lies in the signed range, so numerical accuracy
+and coherent evolution concern the same program.
+
+\smallhead{Counting without expanding the full truth table}
+Among 2,048 rows the first two pairs and the unused tail admit pruning. There are 1,032 internal selection nodes after
+pruning. The root uses the address bit directly. Every other internal
+node contributes one clean AND and one erase. Thus the two traversals
+cost \(2\cdot4\cdot1{,}031=8{,}248\) \(T\) gates. The two multiplier
+passes contribute \(2\cdot3{,}856\), signed accumulation 232, the two
+reflections \(2\cdot92\), and the final addition 96. The sum is 16,472.
+The kernel checks the cost recurrence and these macro counts.
+
+\newpage
+\section{Held-out comparison design}
+The smaller-grid backend supports three through ten bits. Besides inverse
+sine and tangent, it accepts sine, cosine, square root and user-specified
+rational polynomials of degree at most 16 on supported subdomains. For
+a signed input code \(a\) it proposes increments of the form
+\[
+ z(a) = s a + 2^p c_{\lfloor (a\bmod N)/2^d\rfloor}
+ \pmod{N},\qquad s\in\{-1,0,1\}.
+\]
+Here \(p\) counts discarded low coefficient bits and \(d\) counts discarded
+address bits. Each bin intersects the error windows of all its valid inputs
+with the signed representability range. The search varies rounding,
+including choices favoring trailing zeros or agreement with a partially
+constructed Boolean polynomial. Unconstrained addresses can be completed
+by zero or by triangular interpolation over \(\mathbb{F}_2\).
+Changing address polarity or order alters the resulting shared products.
+Prefix products can share scratch. Carry chains can reuse lookup space.
+A serial construction uses borrowed controls under a tight workspace cap.
+
+\smallhead{Protocol}
+The implementation and split were recorded before drawing the tolerances
+at revision \code{6aa18b2ac146}~\cite{protocol}. The seed is the full
+commit identifier. For each function and width, the low two bits of the
+first byte of a SHA-256 digest select one of \(5,6,7,9\) eighths of a
+last-place unit. Development widths were four and six. Held-out widths
+are five, seven and eight, with both gate models and \(3k\) additional
+clean wires. The two model choices for one function and width share their
+tolerance. We treat each pair as dependent observations. Two additional
+five-bit stress cases are excluded from the primary score.
+
+\smallhead{Comparators}
+The fixed fallback translates the released zero-split table adder with
+a nearest-grid table and zero off-domain. Arctangent substitutes a new
+table. This is an adaptation of the generic fallback, distinct from the
+specialized 25-bit arcsine circuit. The SelectSwap variant adapts the
+blocking idea of Low et al.~\cite{low} to two clean banks, using the
+released swap and ripple structure. Unary lookup follows Babbush et
+al.~\cite{babbush}. Our two-bank adaptation expands grouped entries to
+\(2^k\) words, visits the full tree and adds all \(k\) bits. Thus its
+adaptive \(\TT=4(2^k+3k-5)\) is fixed, and doubles for unitary execution.
+Tuning can change Clifford count and depth. The Qualtran comparator builds QROM
+and Add operations in the library~\cite{qualtran}, checks each loaded word,
+decomposes through Cirq, normalizes bit order and maps the arithmetic
+leaves to the same gate dictionary. Disjoint calls reuse ancilla labels.
+The tuned template varies the direct-table design with \(s=0\). Joint
+search spends part of that same budget on nonzero slopes.
+
+\smallhead{Matched conditions}
+Each tunable method receives 48 distinct configuration proposals per case.
+The released fallback gets its one fixed proposal. Accuracy and workspace
+failures consume slots. The common selection order minimizes \(T\) count,
+then total operations, width and depth. The checker tries ranked plans
+until one passes. Unchecked estimates are excluded from winner counts.
+Unitary cases forbid measurement and feedforward. Adaptive cases use the
+same available primitives and serial classical bit, recording actual
+measurement and control counts. Matching the allowed gate model does not
+force equal numbers of adaptive operations. The budget matches proposal
+counts across tuned methods. CPU time is measured separately.
+
+\smallhead{Selection and evidence}
+Every winning table passes rational enclosure tests on its entire valid
+grid. The archives include gate lists, assembly, decision logs and digests.
+A failed search retains the trial log. Its budget says nothing about
+unvisited layouts.
+
+\newpage
+\section{What the held-out cases show}
+\begin{center}
+\small\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{lrccrrrrrrrrr}
+\toprule
+ & & & & \multicolumn{5}{c}{\(T\) count by construction} & \multicolumn{4}{c}{Joint search}\\
+\cmidrule(lr){5-9}\cmidrule(lr){10-13}
+ \(f\) & \(k\) & \(\err S\) & Mode & Fallback & Swap & Qual. & Tmpl. & Joint & \(Q\) & Ops & Depth & \(M\)\\
+\midrule
+\ComparisonRows
+\bottomrule
+\end{tabular}
+\end{center}
+\tcaption{4}{All primary cases. U denotes unitary execution and A permits
+measurement. Swap, Qual.\ and Tmpl.\ denote SelectSwap, Qualtran and the
+tuned template. \(Q\) includes both data words. Each measured erase has
+two dependent gates. All 60 winning circuits were rechecked.}
+
+Joint search uses fewer \(T\) gates than the fixed fallback, the two-bank
+implementation and the Qualtran adaptation in all twelve cases. Against
+the template it has eight wins, one tie and three losses on \(T\) count.
+In seven-bit adaptive arcsine both cost 408 \(T\) gates. The template wins
+the tie with 1,682 versus 1,751 operations, giving an overall score of
+eight wins and four losses. It also needs fewer qubits (25 versus 26),
+layers (1,276 versus 1,350) and measurements (44 versus 58).
+In eight-bit adaptive arcsine the joint search saves 24 \(T\) gates but
+adds one qubit, 123 operations, 97 layers and 14 measurements. The fixed
+budget excludes some template proposals from the joint search.
+
+\begin{center}
+\small\setlength{\tabcolsep}{6pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+ & & & \multicolumn{2}{c}{Search, s} & \multicolumn{2}{c}{Replay, s}\\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Method & Trials & Accuracy & CPU & Wall & CPU & Wall\\
+\midrule
+\TimingRows
+\bottomrule
+\end{tabular}
+\end{center}
+\tcaption{5}{Totals over the twelve cases. Accuracy counts proposals
+screened out before certification. Search includes acceptance of the
+winner. Replay starts with cold checker caches on the saved bytes.
+Importing optional libraries took another 23.0 wall seconds.}
+
+These are observations on a shared arm64 host running Python 3.12.16.
+Contention makes wall times particularly variable. The comparison fixes
+the proposal budget and reports both CPU and wall time. A second run
+reproduced all non-timing fields, including the selected circuit digests.
+
+\smallhead{Failures}
+For five-bit arcsine at \(\err=1/1000\), a submitted fallback certificate
+failed at code \(-8\). All 192 tunable proposals failed screening.
+At \(+1\), even the nearest output \(13/8\) misses \(\pi/2\) by more
+than \(3/56\). Lean proves this obstruction for every integer increment.
+For five-bit arctangent at \(3/32\) with one clean qubit, only template
+and joint search succeeded, each at 6,076 \(T\) gates, 13,202 operations
+and depth 8,486. The other three budget failures imply no impossibility.
+
+\newpage
+\section{Fixing the number of adaptive operations}
+The adaptive rows of Table~4 allow the same gates but use different
+numbers of measurements. The five proposal sets have no common
+measurement count in any adaptive case. We therefore carried out a
+post-hoc sensitivity analysis using deterministic changes to the erasures.
+
+\smallhead{A deterministic lowering rule}
+In each adaptive program of word width \(k\), retain the first \(k\)
+measured erasures. Lower every later erasure to the four-\(T\) adjoint
+from Section~2. If the target is \(c=ab\), its sign exponent is
+\(ab(1-ab)=0\) and flipping it by \(ab\) sets it to zero. In the common
+dictionary this replaces a four-operation measured block by a twelve-operation
+unitary block. Thus for an eligible program with \(M\) measured erases,
+\[
+  M'=k,\quad F'=2k,\quad \TT'=\TT+4(M-k),\quad
+  G'=G+8(M-k),
+\]
+where \(G\) counts operations. We recompute depth because the shared
+classical dependency changes. This rule excludes the more general
+quadratic erasures of 25-bit arcsine.
+
+We checked the original trace hashes, restored the same configurations
+and reranked eligible programs. Each tuned method retains 48 proposal
+slots and the fallback one. Of 1,158 slots, 803 failed accuracy screening
+and three five-bit arctangent plans had too few erasures. We checked
+30 winners. The remaining 322 had only estimated costs.
+
+\begin{center}
+\small\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{lrrrrrrrrrrr}
+\toprule
+ & & & & \multicolumn{5}{c}{\(T\) count with fixed controls} &
+ \multicolumn{3}{c}{Joint search}\\
+\cmidrule(lr){5-9}\cmidrule(lr){10-12}
+\(f\)&\(k\)&\(M'\)&\(F'\)&Fallback&Swap&Qual.&Tmpl.&Joint&\(Q\)&Ops&Depth\\
+\midrule
+\ControlRows
+\bottomrule
+\end{tabular}
+\end{center}
+\tcaption{6}{The same six adaptive specifications with actual measurement
+and feedforward counts matched in every row. Tolerances and workspace
+limits are unchanged. The six unitary rows in Table~4 already use zero
+measurements and zero feedforward.}
+
+The five adaptive wins and a tie become three wins and three losses.
+At eight-bit arctangent, joint search used 416 \(T\) gates and 56
+measurements versus 432 and 48. With eight measurements each, reranking
+gives 600 versus 592. Across six fixed-control cases the unweighted sum
+is 2,888 versus 3,128. Combining them with the six unitary cases gives
+six wins each. Seven-bit arctangent contributes 384 of the aggregate
+479 \(T\) gates saved. In 29 of 30 cells the fixed-control winner costs
+exactly \(4k\) fewer \(T\) gates than its unitary counterpart.
+
+\smallhead{Effect of fixing the slope}
+All twelve joint winners and all six reranked winners chose \(s=+1\).
+After seeing this, we refit the direct template's 48 settings per case,
+changing only \(s=0\) to \(s=+1\). We restored all slots including prior
+failures and reapplied the control rule. All 18 \(T\) counts matched joint
+search. Sixteen instruction lists were identical. Only five-bit adaptive
+arctangent differed in score. Joint search reduced depth from 208 to 206
+and from 238 to 234 with fixed controls. This post-hoc check supports
+using the identity residual on these grids. It supplies no evidence of
+additional \(T\) savings from searching several slopes.
+
+\newpage
+\section{Independent checks and limitations}
+The bit-plane verifier for small instances packs all \(4^k\) input and
+accumulator columns into Boolean vectors. In Lean 4.36.0 we proved the
+projection of a packed row to any scalar lane, propagation through a gate
+list, and equality of destination amplitudes for arbitrary input
+coefficients. Closed six-bit examples each check 4,096 columns and use
+200 \(T\) gates. Adaptive arcsine uses 22 qubits and 30 measurements.
+Unitary arctangent uses 20 qubits. A separate Lean 4.33.1 library proves
+the \(3/64\) real tolerance at all 33 valid inputs by short sine bounds
+and angle identities. A separate state-vector interpreter~\cite{sim}
+also checked all columns and
+eight superpositions per function at three bits. Its largest column residual
+was below \(1.8\times10^{-15}\). This is a numerical cross-check.
+
+For arcsine the 1,064 proof leaves form 440 contiguous runs of common
+approximation parameters, consistent with Appendix~F.4~\cite{release}.
+An integer program checks those leaves and a separate endpoint. For each nonnegative input, outward sine bounds at
+the proposed output plus and minus a downward-rounded tolerance use
+alternating series through degrees 23 and 25. An integer bracket for
+\(\pi/2\) handles the endpoint. Oddness gives the signed grid.
+The approximate largest observed error was \(1.24991021\times10^{-7}\).
+A separate packed replay checked every valid input, one varying accumulator
+per input, every guard and the accumulated sign. The 25-bit arctangent
+replay likewise evaluated all 59,600 instructions on each valid signed
+input without stage boundaries. Neither sweep alone proves the quantifier
+over all accumulators. A machine reviewer from the same model family
+reconstructed the gate list and tested 100,320 arctangent columns. The borrowed high bit
+changed during accumulation in 28,884 of those tests.
+
+An external OpenQASM importer (Qiskit 2.6.3, importer 0.6.0) reproduced
+the register sizes and primitive histograms of all five programs. This
+is a syntax and counting check. In a
+\href{https://github.com/nazeeh111/QForge/actions/runs/48947448278}{Linux wheel run}
+the arctangent stage and assembly checks took 2.57 seconds. The separate
+C++ build and grid replay took 10.47 seconds.
+
+\smallhead{Verification cost}
+At \code{6793f87} a
+\href{https://github.com/nazeeh111/QForge/actions/runs/48947451466}{Linux release build}
+took 601.38 seconds (5,199,316 KiB peak). The comparator took 858.33
+seconds (952,660 KiB). A
+\href{https://github.com/nazeeh111/QForge/actions/runs/48954824701}{separate run at \code{08e90f5}}
+built the six-bit library in 26.98 seconds and replayed it in 208.87.
+The 39 modules covering real bounds, gates, costs and channel semantics
+built in 37.12 seconds (3,204,828 KiB peak). Replaying against their imports took
+119.08 seconds (3,260,676 KiB). We audited 35 qualified axiom reports
+in this library and nine in the six-bit library. The only permitted
+axioms were propositional extensionality, classical choice and quotient
+soundness. Single-run times exclude installation and use cached Mathlib.
+
+\smallhead{Trust boundaries}
+The protected comparator checks the upstream statements in a separate
+environment. We compare the instruction lists evaluated from Lean with
+the files consumed by the independent verifiers. The evaluators and
+serializers, operand order, OpenQASM parsing, cost schedule and released
+phase rewrites remain software assumptions. The independent arithmetic
+and numerical replays check the files directly. Hashes need a trusted
+source. An isolated error check makes no claim about a circuit.
+
+\smallhead{Review findings}
+Independent machine reviews exposed an unprotected theorem-generator
+boundary, an alternate expansion that invalidated a macro-cost claim,
+and a comparison baseline that admitted cost padding. We now pin reviewed
+sources and the literal baseline, compare primitive and macro costs before
+emitting a theorem, require unique qualified axiom reports and check the
+submitted gate files together with the wide numerical proof. These reviews
+exercise the implementation. They do not constitute human peer review.
+
+\newpage
+\section{Latency sensitivity and reproducibility}
+Gate counts alone cannot determine a fault-tolerant runtime. Consider a
+hypothetical fully connected machine with one tick per unitary primitive,
+ten for a measurement and two additional ticks to make a decision available.
+All corrections run, using a single classical register. Let \(D_w\) be the
+weighted dependency depth. Assume a single source of magic states, initially
+empty, delivering one state every \(r\) ticks with the first at \(r\).
+Each \(T\) or \(T^\dagger\) consumes one state. The optimistic lower bound
+on the modeled branch is
+\[
+ L_r=\max(D_w,r\TT).
+\]
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Circuit & \(D_w\) & \(L_4\) & \(L_{16}\) & \(L_{64}\)\\
+\midrule
+\LatencyRows
+\bottomrule
+\end{tabular}
+\end{center}
+\tcaption{7}{Hypothetical latency lower bounds in ticks. With a chosen tick
+of one microsecond, the numerical entries also give microseconds.}
+
+At \(r=16\) both arcsine translations have the same lower bound.
+The reduction in logical depth need not translate into elapsed time.
+This model omits routing, factory footprint, memory stalls, distillation
+failures, error correction, injection contention and a target failure
+probability. No physical qubit estimate or hardware speedup is inferred.
+
+\smallhead{Replication}
+The snapshot~\cite{artifact} contains the compiler, proofs, audit scripts
+and four oracle bundles with five OpenQASM programs including the literal
+baseline. The release script needs the upstream checkout~\cite{source}
+and a Linux host supporting sandboxed export. From a fresh clone,
+\code{bash scripts/clean\_check.sh} builds a wheel, regenerates arctangent,
+compares all bytes, checks its scalar certificate in isolation and replays
+the gates. The numerical check alone covers no circuit behavior.
+
+\begin{thebibliography}{10}
+\small\raggedright\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{release} S. Shirobokov et al. Discovering formally verified quantum programs
+with AI. \arxiv{2611.09822v3} (2026), Sec.~2.2 and Appendix~F.
+\bibitem{haner} T. H\"aner, M. Roetteler and K. M. Svore.
+Optimizing quantum circuits for arithmetic. \arxiv{1805.12445} (2018).
+\bibitem{gidney} C. Gidney. Halving the cost of quantum addition.
+\arxiv{1709.06648} (2017).
+\bibitem{source} Google DeepMind. \href{https://github.com/google-deepmind/formal-quantum-computation/tree/a88de8ff65d78af564b2373088ca369dc95f6547/QuantumComputationDiscoveries/Primitives/Arcsin}{Formal quantum computation, released arcsine solution}.
+Discoveries revision \code{a88de8ff65d7} (2026).
+\bibitem{parity} M. Amy, P. Azimzadeh and M. Mosca.
+On the CNOT-complexity of CNOT-PHASE circuits. \arxiv{1712.01859} (2017).
+\bibitem{cuccaro} S. A. Cuccaro, T. G. Draper, S. A. Kutin and D. P. Moulton.
+A new quantum ripple-carry addition circuit. \arxiv{quant-ph/0410184} (2004).
+\bibitem{bryant} R. E. Bryant. \href{https://www.cs.cmu.edu/~bryant/pubs.html}{Graph-based algorithms for Boolean function manipulation}.
+\emph{IEEE Trans. Comput.} C-35 (1986), 677--691.
+\bibitem{low} G. H. Low, V. Kliuchnikov and L. Schaeffer.
+Trading \(T\) gates for dirty qubits in state preparation and unitary synthesis.
+\arxiv{1812.00954} (2018).
+\bibitem{babbush} R. Babbush et al. Encoding electronic spectra in quantum circuits
+with linear \(T\) complexity. \arxiv{1805.03662} (2018).
+\bibitem{qualtran} M. P. Harrigan et al. Expressing and analyzing quantum algorithms
+with Qualtran. \arxiv{2409.04643} (2024). \href{https://github.com/quantumlib/Qualtran/tree/f559b12af459e7e97e6c6c382434431c03b903c9}{Source revision \code{f559b12af459}}.
+\bibitem{protocol} \href{https://github.com/nazeeh111/QForge/blob/6aa18b2ac146630ec86b75b867d027bf2b75522d/benchmarks/PROTOCOL.md}{Frozen evaluation protocol and case generator}, revision \code{6aa18b2ac146} (2026).
+\bibitem{sim} \href{https://github.com/nazeeh111/QLOOM/blob/26eab391c26f19b9855353087f237f325215e9d3/src/qloom/verify.py}{Independent complex-amplitude interpreter}, source revision \code{26eab391c26f} (2026).
+\bibitem{artifact} \href{https://github.com/nazeeh111/QForge/tree/09cce9408e172cf47038e06c5afa754365c6f316}{Companion compiler, proofs, certificates and replay scripts}, revision \code{09cce9408e17} (2026).
+\end{thebibliography}
+\end{document}

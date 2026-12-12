@@ -1,76 +1,159 @@
-# QForge
+# <img src="viewer/mark.svg" width="32" height="32" alt=""> QForge
 
-Compile a signed fixed-point function to a reversible quantum add-oracle and check the
-emitted OpenQASM 3, resource counts and error certificate offline. This research compiler
-supports six function families on grids of 3–10 bits, segmented arctangent
-from 11 through 25 bits and the pinned 25-bit arcsine construction released
-by Shirobokov and coauthors.
+A compiler for signed, fixed-point quantum arithmetic. Give it a function,
+domain, word width, error tolerance and clean-qubit limit. It emits a reversible
+add-oracle, OpenQASM 3, a search trace and certificates you can check without
+rerunning the optimizer.
 
-## Try arctangent
+[Compiler interface](docs/specification.md) · [Proofs and trust boundary](docs/verification.md) · [Tradeoff viewer](viewer/index.html) · [Technical paper](paper/paper.pdf) · [LaTeX source](paper/source.zip)
 
-Use Python 3.10 or later. The installed compiler and the independent checker have no
-third-party runtime dependencies. Choose a fresh output directory.
+## Compile arctangent
+
+Use Python 3.10 or newer. The compiler and the arctangent verifier have no
+third-party Python dependencies. Choose a new directory for each build.
 
 ```sh
-python3 -m pip install .
-qforge compile examples/atan.json -o build/atan
-qforge-check examples/atan.json build/atan
-python3 -I -S qforge/check.py examples/atan.json build/atan --error-only
+git clone https://github.com/nazeeh111/QForge.git
+cd QForge
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install .
 qforge compile examples/atan25.json -o build/atan25
-python3 -I -S qforge/check.py examples/atan25.json build/atan25 --error-only
-python3 -I -S scripts/atan_grid.py examples/atan25.json build/atan25 --replay
+qforge-check examples/atan25.json build/atan25
+python -I -S qforge/check.py examples/atan25.json build/atan25 --error-only
 ```
 
-The example has 33 valid signed inputs and 4,096 input–accumulator pairs. The checker
-uses the original specification, verifies the table with rational enclosures and
-checks every basis column, including workspace and relative signs. It compares
-the actual gate blocks using exact arithmetic. The numerical error bound applies
-to the decoded increment before accumulation. Modular wrap is intentional.
+The last command checks only the scalar error against the original request.
+The full check also validates the circuit, workspace, phases, exported gates
+and resource counts. Run `bash scripts/clean_check.sh` in a clone to build
+a wheel from the current commit, regenerate three examples byte for byte
+and run the independent C++17 arctangent grid and circuit replay.
 
-The search varies the approximation, residual precision, address grouping,
-lookup functions, ancilla reuse and adder. Trial scores use logical gates, including
-conditional corrections on the worst branch. A search failure proves no lower bound.
+The arithmetic contract is
+**|b, x, 0⟩ → |b + z(x) mod 2ᵏ, x, 0⟩**.
+The accumulator can be arbitrary. The error bound applies to the signed
+increment before the modular addition. Wires 0 through k−1 hold b, the next
+k hold x, and higher wires start and finish clean. The logical synthesis
+error relative to the certified integer oracle is zero.
 
-The 25-bit arctangent uses 16,472 T or T† gates on 100 qubits. The compiler
-uses signed multiplication and shared workspace. The checker evaluates every
-address and compares each arithmetic stage on arbitrary operands with reduced
-ordered binary decision diagrams. The last command above requires a C++17
-compiler with 128-bit integers. It independently checks all 16,777,217 valid
-inputs and runs the full gate list with one accumulator per input.
+## Two 25-bit results
 
-[Lean](proofs/README.md) checks both six-bit coherent maps. A separate
-[real-valued theorem](proof-real/CheckedAtan.lean) checks the 25-bit arctangent
-error on the whole signed domain. The wider gate-level proof uses the Boolean
-checker and exact local matrices. See the [hold-out protocol](benchmarks/PROTOCOL.md)
-and [results](results/heldout.json).
+Both examples cover every representable input in [−1, 1] at tolerance
+1/8,000,000 radians, with 25 input, 25 output and 50 clean qubits.
 
-## Reproduce the published case
+| Adaptive circuit | T + T† | Operations | Depth | T-depth | Measurements | Conditional gates |
+|---|---:|---:|---:|---:|---:|---:|
+| [Arcsin · literal release](certificates/asin25/baseline.qasm) | 3,698 | 58,122 | 45,247 | 3,042 | 834 | 15,617 |
+| [Arcsin · fixed controls](results/asin_ablation.json) | 3,698 | 52,841 | 39,015 | 3,036 | 834 | 15,617 |
+| [Arcsin · rewritten](certificates/asin25/certificate.json) | 3,698 | 49,584 | 35,891 | 3,036 | 834 | 12,360 |
+| [Arctan · split intercept](results/segmented.json) | 42,528 | 272,440 | 232,790 | 38,318 | 8,224 | 16,448 |
+| [Arctan · folded residual](results/segmented.json) | 28,312 | 151,386 | 137,927 | 27,252 | 2,132 | 4,264 |
+| [Arctan · recoded residual](certificates/atan25/certificate.json) | 16,472 | 109,162 | 98,389 | 15,404 | 2,132 | 4,264 |
 
-The [paper](https://arxiv.org/abs/2611.09822v3) uses Q2.23 data and tolerance
-1/8,000,000. Fetch the [pinned discoveries source](https://github.com/google-deepmind/formal-quantum-computation/tree/a88de8ff65d78af564b2373088ca369dc95f6547)
-separately. Its code has its own license. The numerical replay needs Python and a
-C++17 compiler with 128-bit integers. The full check also needs Linux, Lean
-4.35.0, Git, bubblewrap, GNU time, the Mathlib cache and substantial disk space.
+**Arcsine.** The [published result](https://arxiv.org/abs/2611.09822v3)
+was reproduced from the [pinned discoveries branch](https://github.com/google-deepmind/formal-quantum-computation/tree/a88de8ff65d78af564b2373088ca369dc95f6547).
+The [protected Lean comparison](https://github.com/nazeeh111/QForge/actions/runs/48947451466)
+passed. The export from the built solution matches our parser on all 19,705
+instructions. The 1,064 proof records use 440 groups of approximation
+parameters. Rewriting affine blocks and signed parity paths saves **5,281
+operations** with the measurement and conditional instructions byte for
+byte unchanged. Rewriting the corrections saves another 3,257, for a
+**14.69%** total reduction. The T-qubit product stays at 369,800. The
+historical estimate in Table S2 uses a looser accuracy target and omits
+some costs, so we exclude it from matched comparisons.
+
+**Arctangent.** Recoding the multiplier cuts **41.82% of T gates** from
+the folded residual circuit. Both versions compute identical increments
+and use the same workspace. The [control sequence test](tests/test_phase_witness.py)
+compares all 2,132 measurements and 4,264 conditional gates in order,
+including their operands. Against the split layout the reduction is 61.27%
+at the same tolerance and width.
+That comparison also changes the measurement count and the rounding of
+[2,463 negative inputs](results/comparisons.json) by one grid unit.
+The unitary version needs 25,000 T gates and no measurements. A [workspace sweep](results/segmented.json)
+finds 22,384 T gates with 43 clean wires and 16,288 with 64.
+
+![Number of wires each stage of the folded arctangent uses and its T cost](docs/registers.svg)
+
+The product register doubles as temporary storage during lookup and
+addition. The multiplier borrows the accumulator itself. Its inverse works
+even after the accumulator changes. [Rebuild this diagram](scripts/registers.py)
+directly from the checked instructions.
+
+## What is proved
+
+| Target | Lean checks | External checks |
+|---|---|---|
+| Released 25-bit arcsin | Protected clean coherent map and cost bound, with locked dependencies and allowed axioms | Two independent exports, signed grid, guards, phases, measurement corrections and primitive costs |
+| Generated 25-bit arctan | [All 59,600 instructions for every accumulator](proof-real/WireSpec.lean), [coherent branches](proof-real/WireCoherent.lean) and a real bound for 16,777,217 valid inputs | All lookup addresses, decision diagrams for 36 arithmetic and reflection stages, exact local gate matrices and an independent full-grid replay |
+| Six-bit asin and atan | [Coherent maps](proofs/README.md), resource theorems and real tolerance | All 4,096 input–accumulator pairs per program and both measurement outcomes where applicable |
+
+The [arctangent gate proof](proof-real/WireSpec.lean) constructs the
+circuit from the checked coefficients. It covers each allowed input, every
+accumulator and every outcome record. Each record has the same amplitude
+factor 2⁻¹⁰⁶⁶. Lean checks the [channel after discarding the record](proof-real/WireChannel.lean)
+and [counts the T gates and measurements](proof-real/WireResources.lean).
+The [export check](scripts/check_wide_lean.py) matches every
+instruction against the published circuit. The [complex columns](proof-real/LocalGates.lean)
+and [projected measurement branches](proof-real/WireBranch.lean) are checked
+in Lean. The link from the evaluated lists to file bytes, OpenQASM parsing,
+released parity-path rewrites and primitive scheduling remain external.
+Qiskit imported all five distributed programs.
+
+See the [verification guide](docs/verification.md), [clean kernel replay](results/channel.json),
+[benchmark and parser records](results/kernel.json), [implementation review](docs/review.md)
+and [manuscript review](paper/review.md).
+
+## Explore the tradeoffs
+
+Open [viewer/index.html](viewer/index.html) in a browser from the clone. The
+data and font are embedded. Choose a function, precision and measurement
+model, inspect a verified circuit's hashes and export the visible rows to CSV.
+
+Across 12 held-out specifications, joint search used fewer T gates than the
+tuned template **8 times**, tied once and lost 3 times. The template wins the tie
+on total operations, so the full score gives 8 wins and 4 losses. The adaptive subset
+had five wins and a tie. A separate analysis fixing actual measurement
+and feedforward counts split those six comparisons **3–3**. Combined with
+the six unitary cases, the matched score is **6–6**. Seven-bit arctangent
+accounts for 384 of 479 T gates saved across those twelve cases.
+
+**A simpler template matched every T count.** All selected joint plans
+used slope +1. After seeing this, we [refit the same direct-template settings](benchmarks/UNIT_SLOPE.md)
+with that slope. The [post-hoc check](results/unit_slope_scores.json)
+matched 18 of 18 T counts and 16 of 18 circuit hashes. Joint search won
+only on depth in two five-bit arctangent cases. The measurements support
+using the residual on these inputs. They show no extra T savings from
+searching multiple slopes.
+
+Eight stress-test searches exhausted their budgets, including one rejected
+certificate. [Lean proves](proof-real/Resolution.lean) that no five-bit
+output meets the 1/1,000 arcsine tolerance at +1. The separate workspace
+failures establish no impossibility result.
 
 ```sh
-git init work/fqc
-git -C work/fqc fetch --depth=1 https://github.com/google-deepmind/formal-quantum-computation.git a88de8ff65d78af564b2373088ca369dc95f6547
-git -C work/fqc checkout --detach FETCH_HEAD
-qforge compile examples/asin25.json --discoveries work/fqc -o build/asin25
-python3 -m qforge.k25.read_table work/fqc work/evidence
-python3 -m qforge.k25.grid work/fqc work/evidence
-python3 -m qforge.k25.replay work/evidence/parsed.jsonl work/evidence
-bash reference/prove.sh work/fqc work/evidence
+python -I -S scripts/verify_runs.py heldout
+python -I -S scripts/verify_runs.py matched
+python -I -S scripts/verify_runs.py segmented
+python -I -S scripts/verify_unit_slope.py --compare results/unit_slope_scores.json
+python -I -S scripts/verify_claims.py --compare results/comparisons.json
 ```
 
-The grid test checks an independent evaluation and one varying accumulator per input.
-Only a successful protected Lean check supports the universal released theorem.
-The generated small circuits use a separate verifier. See the [manual reproduction
-job](.github/workflows/reproduction.yml) for pinned inputs.
+The [frozen protocol](benchmarks/PROTOCOL.md) uses 48 proposals per tunable
+method and one for the fixed fallback. Its comparators include an adaptation
+of the generic released fallback, clean SelectSwap, actual Qualtran QROM
+and Add decompositions, and tuned template search. The [reproduction guide](benchmarks/README.md)
+covers rebuilding the data, QLOOM cross-checks and the illustrative latency
+model. The [clean Linux experiment run](https://github.com/nazeeh111/QForge/actions/runs/48957012059)
+regenerated all non-timing results and exercised the viewer.
 
-The [protected comparator](https://github.com/nazeeh111/QForge/actions/runs/48937746803)
-accepted the pinned solution. Both normalized translations use 3,698 T or T†
-gates on 100 qubits. Phase and affine rewrites reduce operations from 58,122 to
-49,584 in the shared logical model. The T-qubit product is unchanged.
+## Scope and reuse
 
-Original code is MIT licensed. See [source notices](NOTICE.md). No physical hardware performance is implied.
+The general backend covers 3–10 bits for asin, atan, sine, cosine, square root
+and rational polynomials. Segmented arctan supports 11–25 bits. The 25-bit
+arcsine route specializes the published construction. Rebuilding its exports
+requires the [separate checkout](docs/verification.md#released-arcsine).
+Its numerical replay and the independent arctangent sweep require C++17 with
+128-bit integers. No global optimality is claimed.
+
+[Contributing](CONTRIBUTING.md) · [MIT license](LICENSE) · [Upstream and font notices](NOTICE.md)

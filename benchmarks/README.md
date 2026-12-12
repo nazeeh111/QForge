@@ -140,9 +140,18 @@ version further lowers the conditional count from 15,617 to 12,360.
 ## Is a slope search necessary here?
 
 After observing that every selected joint plan used slope +1, we reran
-the [direct template with that one change](UNIT_SLOPE.md). The same 48
-settings per task were refit and certified. This is a post-hoc control on
-the original data.
+the [direct template with that one change](UNIT_SLOPE.md). We retried
+all 48 settings per case and certified the selected program. This is a
+post-hoc control on the original data.
+
+Of 576 primary proposals, 370 failed accuracy screening, 194 retained
+estimates and 12 were certified. The fixed-control pass reused 288
+adaptive slots. There were 185 accuracy failures, six plans with too few
+erasures, 91 estimates and six certified winners.
+
+Refitting also made 52 formerly screened settings eligible. Four became
+winners for five- and seven-bit arctangent across both models. Reusing
+only the configurations that passed the original screen would miss them.
 
 | Joint versus fixed +1 | Cases | T wins / ties / losses | Full-score wins / ties / losses | Identical circuits |
 |---|---:|---:|---:|---:|
@@ -152,10 +161,14 @@ the original data.
 
 The final row reuses the first two groups. Only five-bit adaptive
 arctangent differed. Joint search reduced depth from 208 to 206 under
-adaptive permission and from 238 to 234 with fixed controls. All 18 T
-counts matched. The results support subtracting the identity on these
-two functions. They provide no T-count evidence for searching multiple
-slopes over a tuned unit-slope template.
+adaptive permission and from 238 to 234 with fixed controls. The winning
+lookup orders differ, `[1,2,0]` for joint search and `[2,1,0]` for the
+fixed slope. This exchanges the order of two controls in four instructions
+without changing the primitive counts. All 18 T counts matched.
+
+The results support subtracting the identity on these two functions.
+They provide no T-count evidence for searching multiple slopes over
+a tuned unit-slope template.
 
 The [trial record](../results/unit_slope.json) includes CPU time, elapsed
 time, accuracy screens, insufficient erasures and rechecked circuit costs.
@@ -170,6 +183,7 @@ python3 -I -S scripts/verify_unit_slope.py --compare results/unit_slope_scores.j
 
 To package the rerun in a fresh file, add `--pack work/slope --archive
 work/slope.zip` to the second command. The verifier compares each proposed
-configuration with its frozen template parent, checks every eligible
-lowering cost, verifies ranks and replays all 18 selected programs. The
-proposal hashes exclude timings.
+configuration with its frozen template parent. It checks the lowering
+formulas for T gates, operations, width and control counts, verifies ranks
+from the recorded costs, and replays all 18 selected programs. Regenerate
+the proposals to recompute nonwinner depths. Proposal hashes exclude timings.
