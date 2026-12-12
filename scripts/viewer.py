@@ -19,6 +19,7 @@ def render(wide):
         "held": load("results/heldout.json"),
         "wide": load(wide),
         "matched": load("results/matched.json"),
+        "unitSlope": load("results/unit_slope.json"),
         "latency": load("results/latency.json"),
         "release": load("results/release.json"),
         "ablation": load("results/asin_ablation.json"),
@@ -43,6 +44,21 @@ def render(wide):
             raise ValueError("specification drift")
         if (row["status"] == "checked") != ("cost" in row):
             raise ValueError("incorrect status")
+    sensitivity = store["unitSlope"]["rows"]
+    if len(sensitivity) != 18:
+        raise ValueError("incomplete slope sensitivity")
+    for key, regime in (("held", "primary"), ("matched", "fixed")):
+        for row in store[key]["rows"]:
+            if row["method"] != "joint" or row["case"].startswith("stress-"):
+                continue
+            (control,) = [
+                r for r in sensitivity if r["regime"] == regime and r["case"] == row["case"]
+            ]
+            if (
+                control["spec_sha256"] != row["spec_sha256"]
+                or control["cost"]["t"] != row["cost"]["t"]
+            ):
+                raise ValueError("fixed-slope comparison changed")
     keys = {
         "MARK": (UI / "mark.svg").read_text().strip(),
         "CSS": (UI / "style.css").read_text(),

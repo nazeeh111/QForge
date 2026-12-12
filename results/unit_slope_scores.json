@@ -1,0 +1,93 @@
+{
+  "primary": {
+    "joint_vs_unit_slope": {
+      "t": {
+        "win": 0,
+        "tie": 12,
+        "loss": 0
+      },
+      "score": {
+        "win": 1,
+        "tie": 11,
+        "loss": 0
+      },
+      "t_saved": 0,
+      "same_circuit": 11
+    },
+    "unit_slope_vs_direct": {
+      "t": {
+        "win": 8,
+        "tie": 1,
+        "loss": 3
+      },
+      "score": {
+        "win": 8,
+        "tie": 0,
+        "loss": 4
+      },
+      "t_saved": 495,
+      "same_circuit": 0
+    }
+  },
+  "fixed": {
+    "joint_vs_unit_slope": {
+      "t": {
+        "win": 0,
+        "tie": 6,
+        "loss": 0
+      },
+      "score": {
+        "win": 1,
+        "tie": 5,
+        "loss": 0
+      },
+      "t_saved": 0,
+      "same_circuit": 5
+    },
+    "unit_slope_vs_direct": {
+      "t": {
+        "win": 3,
+        "tie": 0,
+        "loss": 3
+      },
+      "score": {
+        "win": 3,
+        "tie": 0,
+        "loss": 3
+      },
+      "t_saved": 240,
+      "same_circuit": 0
+    }
+  },
+  "fixed_and_unitary": {
+    "joint_vs_unit_slope": {
+      "t": {
+        "win": 0,
+        "tie": 12,
+        "loss": 0
+      },
+      "score": {
+        "win": 1,
+        "tie": 11,
+        "loss": 0
+      },
+      "t_saved": 0,
+      "same_circuit": 11
+    },
+    "unit_slope_vs_direct": {
+      "t": {
+        "win": 6,
+        "tie": 0,
+        "loss": 6
+      },
+      "score": {
+        "win": 6,
+        "tie": 0,
+        "loss": 6
+      },
+      "t_saved": 479,
+      "same_circuit": 0
+    }
+  },
+  "archive_sha256": "bda3339c131e74b8206190d3ba48d416bab9fa9a974385e1cbbfe2aef7ffb05d"
+}

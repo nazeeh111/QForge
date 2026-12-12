@@ -52,6 +52,12 @@ try {
   assert.match(await page.locator(".evidence").innerText(), /224/);
   await page.locator("#model").selectOption("fixed");
   assert.match(await page.locator(".evidence").innerText(), /332/);
+  assert.match(await page.locator("#slope-test").innerText(), /byte for byte/);
+  await page.locator("#width").selectOption("5");
+  assert.match(await page.locator("#slope-test").innerText(), /238 versus 234/);
+  await page.locator("#model").selectOption("adaptive");
+  assert.match(await page.locator("#slope-test").innerText(), /208 versus 206/);
+  await page.locator("#width").selectOption("7");
   await page.locator("#model").selectOption("unitary");
   assert.match(await page.locator(".evidence").innerText(), /360/);
   await page.locator("#metric").selectOption("measurements");

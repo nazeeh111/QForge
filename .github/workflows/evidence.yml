@@ -18,6 +18,8 @@ jobs:
             python3 -I -S scripts/verify_runs.py heldout
             python3 -I -S scripts/verify_runs.py matched
             python3 -I -S scripts/verify_runs.py segmented
+            python3 -I -S scripts/verify_unit_slope.py --compare results/unit_slope_scores.json >work/slope.json
+            echo "Rechecked 18 unit-slope cases, controls and paired scores"
             python3 -m benchmarks.latency --compare results/latency.json >work/latency.json
             python3 -I -S scripts/verify_claims.py --compare results/comparisons.json
             python3 -m benchmarks.unconstrained --compare results/unconstrained.json >work/unconstrained.json
@@ -75,6 +77,7 @@ jobs:
             python -m benchmarks.run --out work/small --compare results/heldout.json
             python -m benchmarks.matched work/small --out work/control --compare results/matched.json
             python -m benchmarks.wide --out work/wide --compare results/segmented.json
+            python -S -m benchmarks.unit_slope --out work/slope --compare results/unit_slope.json
           } 2>&1 | tee work/search.log
       - name: Report stable results or last diagnostic
         if: always()

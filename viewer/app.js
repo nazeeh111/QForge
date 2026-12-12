@@ -499,6 +499,25 @@ function latency() {
     '<p class="assumptions">One empty factory supplies one state per period. Each gate costs 1 µs, a measurement 10 µs and a decision 2 µs. Counts include every correction. This model omits routing, error correction and hardware noise.</p></section>'
   );
 }
+function slopeTest(rows) {
+  if (state.page !== "compare") return "";
+  const joint = rows.find((r) => r.method === "joint");
+  const regime = state.model === "fixed" ? "fixed" : "primary";
+  const row = DB.unitSlope.rows.find(
+    (r) => r.case === joint.case && r.regime === regime,
+  );
+  const match = row.circuit_sha256 === joint.circuit_sha256;
+  const text = match
+    ? "The selected circuit matches joint search byte for byte."
+    : "Depth is " + num(row.cost.depth) + " versus " +
+      num(joint.cost.depth) + " with joint search.";
+  return (
+    '<div class="note" id="slope-test"><strong>Post-hoc slope check.</strong> ' +
+    "After seeing the results, we refit the direct template’s 48 settings with slope +1. " +
+    "It matched all 18 T counts, including " +
+    num(row.cost.t) + " here. " + text + "</div>"
+  );
+}
 function note() {
   if (state.page === "compare" && state.model === "fixed")
     return (
@@ -606,6 +625,7 @@ function resourceView() {
     '<div class="note">' +
     esc(note()) +
     "</div>" +
+    slopeTest(rows) +
     (high ? latency() : "");
   $("provenance").textContent =
     high && state.func === "asin"

@@ -136,3 +136,40 @@ The latter reduces the total from 58,122 to 52,841 operations, depth from
 45,247 to 39,015 and T-depth from 3,042 to 3,036. All eight programs have
 100 logical qubits, 3,698 T gates and 834 measurements. The fully rewritten
 version further lowers the conditional count from 15,617 to 12,360.
+
+## Is a slope search necessary here?
+
+After observing that every selected joint plan used slope +1, we reran
+the [direct template with that one change](UNIT_SLOPE.md). The same 48
+settings per task were refit and certified. This is a post-hoc control on
+the original data.
+
+| Joint versus fixed +1 | Cases | T wins / ties / losses | Full-score wins / ties / losses | Identical circuits |
+|---|---:|---:|---:|---:|
+| Original gate permissions | 12 | 0 / 12 / 0 | 1 / 11 / 0 | 11 |
+| Exact adaptive controls | 6 | 0 / 6 / 0 | 1 / 5 / 0 | 5 |
+| Unitary and exact controls | 12 | 0 / 12 / 0 | 1 / 11 / 0 | 11 |
+
+The final row reuses the first two groups. Only five-bit adaptive
+arctangent differed. Joint search reduced depth from 208 to 206 under
+adaptive permission and from 238 to 234 with fixed controls. All 18 T
+counts matched. The results support subtracting the identity on these
+two functions. They provide no T-count evidence for searching multiple
+slopes over a tuned unit-slope template.
+
+The [trial record](../results/unit_slope.json) includes CPU time, elapsed
+time, accuracy screens, insufficient erasures and rechecked circuit costs.
+See the [paired scores](../results/unit_slope_scores.json) and
+[winning programs](../results/unit_slope.zip). Both the generator and
+replay use only the standard library.
+
+```sh
+python3 -S -m benchmarks.unit_slope --out work/slope --compare results/unit_slope.json
+python3 -I -S scripts/verify_unit_slope.py --compare results/unit_slope_scores.json
+```
+
+To package the rerun in a fresh file, add `--pack work/slope --archive
+work/slope.zip` to the second command. The verifier compares each proposed
+configuration with its frozen template parent, checks every eligible
+lowering cost, verifies ranks and replays all 18 selected programs. The
+proposal hashes exclude timings.
