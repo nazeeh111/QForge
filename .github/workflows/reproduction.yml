@@ -4,7 +4,7 @@ permissions:
   contents: read
 jobs:
   arcsin:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-22.04
     timeout-minutes: 240
     env:
       LEAN_NUM_THREADS: '3'
@@ -14,6 +14,11 @@ jobs:
           persist-credentials: false
       - name: Pinned Lean, challenge and solution
         run: |
+          if ! command -v bwrap; then sudo apt-get update && sudo apt-get install -y bubblewrap; fi
+          bwrap --ro-bind / / --unshare-user --unshare-net -- true || {
+            echo "::error::The runner cannot create the user namespace required by lake comparator"
+            exit 1
+          }
           mkdir -p work/evidence
           cd work
           git init fqc
@@ -23,7 +28,6 @@ jobs:
           echo '7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d  lean.tar.zst' | sha256sum -c -
           tar --zstd -xf lean.tar.zst
           echo "$PWD/lean-4.35.0-linux/bin" >> "$GITHUB_PATH"
-          if ! command -v bwrap; then sudo apt-get update && sudo apt-get install -y bubblewrap; fi
           df -h .
       - name: Exhaust signed grid, replay guards and signs
         run: |
