@@ -26,5 +26,8 @@ roots = [
   "Primitive", "Ports", "PrimitiveLift", "Expand",
   "PrimitiveLinear", "PrimitiveStats", "PrimitiveOracle", "WireLength",
   "WireTotals", "PrimitiveSizes", "SmallPhysical", "PrimitiveNorm", "SmallNorm",
+  "ParityTruth", "ParitySamples", "ParityCircuit", "ParityCheck", "ParityFaults",
+  "ParityCodes", "ParityData", "ParityKernel", "ParityCost", "ParitySummary",
+  "ParityAction", "ParityRelease",
 ]
 moreLeanArgs = ["-s", "65536"]

@@ -15,8 +15,8 @@ def modules():
     sources = {p.stem for p in (ROOT / "proof-real").glob("*.lean")}
     if reviewed != sources:
         raise ValueError(f"real-library source set changed: {sorted(reviewed ^ sources)}")
-    # Run both pure text emitters separately. Neither supplies a proof.
-    for serializer in ("ExportAtan", "ExportPrimitives"):
+    # Run the three text emitters separately. None supplies a proof.
+    for serializer in ("ExportAtan", "ExportPrimitives", "ExportRewrites"):
         reviewed.remove(serializer)
     shared = ["QForge.Semantics", "QForge.Asin", "QForge.Atan"]
     for name in shared:

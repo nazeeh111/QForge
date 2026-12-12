@@ -85,6 +85,13 @@ class Protection(unittest.TestCase):
                 ("SmallPhysical", "16 ≤ x", "1 ≤ x"),
                 ("PrimitiveNorm", "∑' d : Bits", "∑' d : ℕ"),
                 ("SmallNorm", "execute (primitives gs)", "execute []"),
+                ("ParityTruth", "Fin 100", "Fin 99"),
+                ("ParityAction", "visit (root^7)", "visit (root^1)"),
+                ("ParityCheck", "samePhases s.neg t.neg", "true"),
+                ("ParityData", "0x3f1f", "0x3f1e"),
+                ("ParityKernel", "part0.all accept", "part1.all accept"),
+                ("ParityRelease", "Item.right context", "Item.left context"),
+                ("ExportRewrites", "i.controlled i.right", "i.controlled i.left"),
             ):
                 with self.subTest(file=file):
                     path = root / f"proof-real/{file}.lean"

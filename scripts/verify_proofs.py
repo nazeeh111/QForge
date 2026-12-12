@@ -59,7 +59,20 @@ PINNED = {
     "proof-real/SmallPhysical.lean": "90923f34ecfc2cda287f7293ace29adcd48b97225a0637f199034343fee7706a",
     "proof-real/ExportPrimitives.lean": "ce36c3ce5daa4c630a1317aef0f2ab0595d195d171ad79002fe14c96de77e00e",
     "proof-real/ExportAtan.lean": "6cc4aca14ff4d7605340b7faa90cf72759b390f4887c242779dd6f57ff8a2b1f",
-    "proof-real/lakefile.toml": "af83411623bac0ee6b615fcb4a1ad3eb1a1f3d727d59db29046b6c33dde8eb39",
+    "proof-real/ParityTruth.lean": "330e90f2eac041c705edf484bce1fbd2b92d95a98ac4d211aaf5e18b1d556200",
+    "proof-real/ParitySamples.lean": "2c46a0c6a1cd8c30444116edeb8ed05844d9d48f396e2e3272f152001b663b07",
+    "proof-real/ParityCircuit.lean": "947f78419a73265b18bef77fc0fa10bae3df74c7c69c189245447b8ad43501e9",
+    "proof-real/ParityCheck.lean": "152d0289830796ea792860a9f0e05a386deef52f9c44d05d03c9af7f0ebcf65f",
+    "proof-real/ParityFaults.lean": "0c436e33d37bc3a4dc45278a077b41e3ab37838bc4612c1d45b1199ed0acc006",
+    "proof-real/ParityCodes.lean": "e89dae250c79544c0aeb87f0fc7c027b01a7c0469a7a7416f672c004ae2d3cda",
+    "proof-real/ParityData.lean": "46f724982b1e379a473c5eba363ba9b35be9e455f3c47b696b8152f6c35a3c51",
+    "proof-real/ParityKernel.lean": "d27b39d3356fb7afb1a2ac5ed9687586c8714918434b3b78a1ca0444ad90cd60",
+    "proof-real/ParityCost.lean": "d230af1ad92138839d26b7f18121fea41ae9b44b1a1b4fd26ba7849fa28492bf",
+    "proof-real/ParitySummary.lean": "36a410f81bb3a24ce99573a3acafa0fd6416c9e91e04aa2235c7330563c9d6e1",
+    "proof-real/ParityAction.lean": "a5f1bd0f54e1090b75564d435df8e902fe09080c49d42c63aa4222fb3002e1ab",
+    "proof-real/ParityRelease.lean": "0d3b0f9b210c6b1235cd2128eedb76d67e1111f5bfa6fbd3ddceb7c457f4a60d",
+    "proof-real/ExportRewrites.lean": "6f3d285e303f73e1d0e083fc794dc596f8bcd2e6faf87283db17e3523a551f93",
+    "proof-real/lakefile.toml": "e57e49fd42604bae465fcac1ccc92e16f1963b3434a89c9b6ef3ff2eb498c287",
     "proof-real/Resolution.lean": "da0913026b5eec48002d6845aa69c7c81e67bcf1e4df78e1db6fc7a92b0bada9",
     "proof-real/LocalGates.lean": "6b6b2a7f61442a1b900dcb9ace6d000a10d748ef48da6b5ce6df0204e48f8b00",
     "proof-real/AtanArithmetic.lean": "e645dcae4f1fb83cdd66dbbf1cb0182d49a9170dec845b3958d4aedc8e3ea687",
@@ -119,6 +132,9 @@ def locked_sources():
             raise ValueError("byte mismatch: " + name)
     subprocess.run([sys.executable, ROOT / "scripts/real_cases.py", "--check"], check=True)
     audit_segmented(ROOT / "certificates/atan25")
+    subprocess.run(
+        [sys.executable, "-I", "-S", ROOT / "scripts/check_rewrites.py", "--source"], check=True
+    )
     subprocess.run([sys.executable, "-I", "-S", ROOT / "scripts/check_gates.py"], check=True)
     for path in (
         sorted((ROOT / "proofs").glob("QForge*.lean"))
@@ -149,8 +165,22 @@ def audit(what):
             "SmallPhysical",
             "PrimitiveNorm",
             "SmallNorm",
+            "ParityRelease",
+            "ParityFaults",
         ]
         names = [
+            "Parity.determine",
+            "Parity.recover",
+            "Parity.corresponds",
+            "Parity.equivalent",
+            "Parity.exact_action",
+            "Parity.composition",
+            "Parity.probes",
+            "Parity.checked",
+            "Parity.change_count",
+            "Parity.interval_counts",
+            "Parity.release_equivalence",
+            "Parity.release_phase_counts",
             "Enclosures.atan_grid",
             "Enclosures.asin_grid",
             "CheckedAtan.signed_grid",
@@ -236,6 +266,9 @@ def audit(what):
         )
         subprocess.run(
             [sys.executable, "-I", "-S", ROOT / "scripts/check_primitive_lean.py"], check=True
+        )
+        subprocess.run(
+            [sys.executable, "-I", "-S", ROOT / "scripts/check_rewrites.py"], check=True
         )
     for package in check.load(folder / "lake-manifest.json")["packages"]:
         checkout = folder / ".lake/packages" / package["name"]
