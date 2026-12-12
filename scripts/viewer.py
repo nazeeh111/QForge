@@ -21,9 +21,17 @@ def render(wide):
         "matched": load("results/matched.json"),
         "latency": load("results/latency.json"),
         "release": load("results/release.json"),
+        "ablation": load("results/asin_ablation.json"),
         "asin": load("certificates/asin25/spec.json"),
         "asinSpec": load("certificates/asin25/certificate.json")["spec_sha256"],
     }
+    ab = store["ablation"]
+    frozen = store["release"]["translations"]
+    for a, b in (("literal", "baseline"), ("affine+parity+correction", "optimized")):
+        if ab[a]["qasm_sha256"] != frozen[b]["qasm_sha256"]:
+            raise ValueError("arcsine endpoint mismatch")
+    if ab["literal"]["control_sha256"] != ab["affine+parity"]["control_sha256"]:
+        raise ValueError("arcsine controls differ")
     if len(store["held"]["rows"]) != 70:
         raise ValueError("incomplete held-out report")
     if len(store["matched"]["rows"]) != 30 or len(store["wide"]["rows"]) != 12:

@@ -116,6 +116,29 @@ def tables():
         )
     if len(layouts) != 7 or len(workspace) != 5:
         raise ValueError("incomplete high-precision experiment")
+    ablation = report("asin_ablation")
+    release = []
+    for key, title in (
+        ("literal", "Literal"),
+        ("affine+parity", "Fixed controls"),
+        ("affine+parity+correction", "Rewritten"),
+    ):
+        r = ablation[key]
+        release.append(
+            [title]
+            + [
+                r[k]
+                for k in (
+                    "logical_qubits",
+                    "t",
+                    "gates",
+                    "depth",
+                    "t_depth",
+                    "measurements",
+                    "feedforward",
+                )
+            ]
+        )
     timing = report("latency")
     estimates = [
         [name, r["weighted_depth"], *[r["lower_bound_ticks"][str(k)] for k in [4, 16, 64]]]
@@ -124,7 +147,8 @@ def tables():
         )
     ]
     return (
-        table_command("LayoutRows", layouts)
+        table_command("ReleaseRows", release)
+        + table_command("LayoutRows", layouts)
         + table_command("WidthRows", workspace)
         + table_command("ComparisonRows", comparison)
         + table_command("TimingRows", time)

@@ -39,6 +39,7 @@ const names = {
   joint: "Joint search",
   baseline: "Literal export",
   optimized: "Rewritten export",
+  fixed: "Fixed controls",
   split: "Split intercept",
   residual: "Full residual",
   "fold-split": "Folded split",
@@ -193,13 +194,17 @@ function comparison() {
         label: r.spec.workspace + " clean wires",
       }));
   if (state.func === "asin") {
-    const x = DB.release.translations;
-    return ["baseline", "optimized"].map((m) => ({
+    const x = {
+      baseline: DB.ablation.literal,
+      fixed: DB.ablation["affine+parity"],
+      optimized: DB.ablation["affine+parity+correction"],
+    };
+    return ["baseline", "fixed", "optimized"].map((m) => ({
       case: "asin-25-adaptive",
       method: m,
       cost: x[m],
       qasm_sha256: x[m].qasm_sha256,
-      circuit_sha256: x.ops_sha256,
+      circuit_sha256: DB.release.translations.ops_sha256,
       status: "checked",
       error_bound: "1/8000000",
       spec_sha256: DB.asinSpec,
@@ -431,6 +436,7 @@ function inspector(r) {
     ["Specification", r.spec_sha256],
     ["Circuit", r.circuit_sha256],
     ["OpenQASM", r.qasm_sha256],
+    ["Control sequence", rs.control_sha256],
     ["Trial log", r.trace_sha256],
   ];
   return (
@@ -513,7 +519,7 @@ function note() {
   if (state.page === "limits")
     return "Each workspace budget allows up to 168 proposals. Counts include allocated wires even when a stage leaves them idle. A failed search means the tested plans ran out.";
   if (state.func === "asin")
-    return "Both exports implement the same pinned 19,705 instructions. The T-qubit product stays at 369,800. Counts include measurements and every conditional operation on the longest branch.";
+    return "All three variants implement the same 19,705 instructions. Keeping controls fixed saves 5,281 operations with identical measurements and conditional gates. Rewriting the corrections saves another 3,257. The latency model below covers the two distributed exports.";
   return "Compared with the folded residual, recoding lowers the T count by 41.82% with identical increments, workspace and control counts. The unfolded and folded versions differ by one grid unit on 2,463 negative inputs. These are development experiments.";
 }
 function resourceView() {

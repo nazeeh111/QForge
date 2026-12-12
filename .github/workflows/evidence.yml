@@ -20,7 +20,9 @@ jobs:
             python3 -I -S scripts/verify_runs.py segmented
             python3 -m benchmarks.latency --compare results/latency.json >work/latency.json
             python3 -I -S scripts/verify_claims.py --compare results/comparisons.json
-            python3 -m benchmarks.unconstrained --compare results/unconstrained.json
+            python3 -m benchmarks.unconstrained --compare results/unconstrained.json >work/unconstrained.json
+            python3 -m benchmarks.asin_ablation --compare results/asin_ablation.json >work/asin_ablation.json
+            echo "Verified both negative routes and all eight arcsine combinations"
             python3 scripts/registers.py --check
             python3 scripts/viewer.py --check
             python3 scripts/paper_data.py --check

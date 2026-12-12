@@ -119,3 +119,20 @@ The stronger arctangent ablation compares the folded residual before
 and after recoding. Its coefficients, control counts, allowed domain,
 tolerance and workspace agree. The split comparison only holds the request
 fixed. Its negative-grid rounding differs on 2,463 codes.
+
+## Arcsine with identical controls
+
+```sh
+python3 -m benchmarks.asin_ablation --compare results/asin_ablation.json --out work/ablation
+```
+
+This reassembles all eight combinations of affine, parity and conditional
+correction rewrites from the frozen pair of exports. It first checks their
+digests and macro boundaries. Each reconstructed program must pass the
+independent expansion checker. The comparison also hashes the ordered
+subsequence of every measurement and conditional primitive with its
+operands. The baseline and `affine+parity` use the exact same sequence.
+The latter reduces the total from 58,122 to 52,841 operations, depth from
+45,247 to 39,015 and T-depth from 3,042 to 3,036. All eight programs have
+100 logical qubits, 3,698 T gates and 834 measurements. The fully rewritten
+version further lowers the conditional count from 15,617 to 12,360.

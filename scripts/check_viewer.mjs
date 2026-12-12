@@ -72,6 +72,15 @@ try {
   await page.locator("[data-page=circuit]").click();
   await page.locator("#func").selectOption("asin");
   assert.match(await page.locator(".evidence").innerText(), /3,698/);
+  assert.equal(await page.locator("button[data-row=fixed]").count(), 1);
+  await page.locator("button[data-row=fixed]").click();
+  assert.match(await page.locator(".evidence").innerText(), /15,617/);
+  await page.locator("summary").click();
+  const fixed = await page.locator(".hashes code").last().innerText();
+  assert.match(fixed, /^[a-f0-9]{64}$/);
+  await page.locator("button[data-row=baseline]").click();
+  await page.locator("summary").click();
+  assert.equal(await page.locator(".hashes code").last().innerText(), fixed);
   await page.locator("#period").selectOption("4");
   assert.match(await page.locator(".matrix").innerText(), /43,963/);
   await page.locator("#func").selectOption("atan");
