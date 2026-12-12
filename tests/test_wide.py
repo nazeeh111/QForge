@@ -137,6 +137,10 @@ class Segments(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "no certified"):
             linear.search(self.example | dict(workspace=1))
         s = check.load(ROOT / "examples/asin25.json")
+        checker.specification(s | dict(domain=[-1, 1]))
+        widecheck.specification(self.s | dict(domain=["-2/2", "1.0"]))
+        with self.assertRaises(check.Rejected):
+            widecheck.specification(self.s | dict(domain=[-1, True]))
         for edits in [
             dict(bits=24),
             dict(workspace=49),

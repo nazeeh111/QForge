@@ -32,3 +32,64 @@ git -C work/qloom fetch --depth 1 https://github.com/nazeeh111/QLOOM.git 26eab39
 git -C work/qloom checkout --detach FETCH_HEAD
 PYTHONPATH="$PWD/work/qloom/src:$PYTHONPATH" python -m benchmarks.crosscheck
 ```
+
+## Check the saved runs offline
+
+Each zip is an inventory of certificate bundles and trial logs. No third-party
+package or network connection is needed. The large replay can take several
+minutes. Start from the repository root.
+
+```sh
+python3 -I -S scripts/verify_runs.py heldout
+python3 -I -S scripts/verify_runs.py matched
+python3 -I -S scripts/verify_runs.py segmented
+python3 -m benchmarks.latency --compare results/latency.json
+python3 scripts/viewer.py --check
+python3 scripts/paper_data.py --check
+```
+
+The archive checker reconstructs the external specifications, checks file
+inventories, digests, selected candidates, the arithmetic, all gates and the
+reported costs. A rejection log proves that the bounded procedure reported
+failure. To check the unsuccessful proposals themselves, reproduce the search.
+
+## Match measurement and feedforward counts
+
+The original adaptive comparison permits the same primitives but uses different
+numbers of measurements. A separate, post-hoc sensitivity analysis requires
+exactly `bits` measurements and `2 * bits` dependent primitives. Run after
+the held-out search, in the same environment.
+
+```sh
+python -m benchmarks.matched work/holdout --out work/control --compare results/matched.json
+```
+
+The trace digest must agree with the frozen study. Rebuild eligible proposals
+and check their original costs. Keep the first k measured erases and use the
+four-T relative-phase adjoint for each additional erase. On a known product
+the adjoint has sign exponent ab(1 − ab) = 0. A proposal with fewer than k
+erasable products is ineligible. Rank again and check each accepted circuit
+including all signs. This spends no additional search slots. It does spend
+additional compilation and verification time. These six cases reuse the same
+inputs and should never be counted as new held-out cases.
+
+## Reproduce the arctangent layouts
+
+```sh
+python3 -m benchmarks.wide --out work/layouts --compare results/segmented.json
+```
+
+Five fixed ablations hold coefficient precision and the 50-wire budget
+constant. The default and unitary searches each allow 48 proposals. A
+separate five-point workspace sweep allows 168 proposals at every point.
+The selected widths in the trace are allocated wires. These are development
+experiments. The sweep's two narrowest designs use smaller approximation
+intervals, so compare at the shared requested tolerance.
+
+For the latency calculation, the primitive DAG is rebuilt from OpenQASM and
+compared with the certificate. Measurements take ten ticks plus two for the
+decision, a gate takes one, and the empty factory releases its first magic
+state after one period. A tick of one microsecond is illustrative. The larger
+of the dependency length and the state supply requirement is a model lower
+bound. No routing, code distance, distillation failure rate, storage overhead
+or device calibration is included.

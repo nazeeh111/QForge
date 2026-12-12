@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 
 from qforge import check
 from qforge.lean import source
-from scripts.verify_proofs import ROOT, pinned_sources
+from scripts.verify_proofs import ROOT, audit_segmented, pinned_sources
 
 
 class Protection(unittest.TestCase):
@@ -29,6 +29,20 @@ class Protection(unittest.TestCase):
             self.assertEqual(check.check(d, s)["resources"]["t"], 202)
             with self.assertRaisesRegex(check.Rejected, "macro cost"):
                 source(s, d)
+
+    def test_scalar_only_cannot_pass_release_audit(self):
+        with TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+            folder = Path(tmp)
+            for name in ("certificate.json", "spec.json"):
+                shutil.copyfile(ROOT / "certificates/atan25" / name, folder / name)
+            with self.assertRaises(FileNotFoundError):
+                audit_segmented(folder)
+            cert = check.load(folder / "certificate.json")
+            cert["circuit_sha256"] = "0" * 64
+            cert["recoded"] = False
+            (folder / "certificate.json").write_bytes(check.canonical(cert))
+            with self.assertRaisesRegex(ValueError, "unreviewed"):
+                audit_segmented(folder)
 
     def test_changed_guard_and_coordinated_rewrite(self):
         pinned_sources(ROOT)

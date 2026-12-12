@@ -37,7 +37,7 @@ def specification(s):
     v.need(type(s["bits"]) is int and s["bits"] == 25, "released width must be 25")
     v.need(type(s["workspace"]) is int and 50 <= s["workspace"] <= 128, "requires 50 clean qubits")
     v.need(type(s["budget"]) is int and 1 <= s["budget"] <= 4096, "budget")
-    v.need(s["domain"] == ["-1", "1"], "released domain must be [-1,1]")
+    v.need(v.full_domain(s["domain"]), "released domain must be [-1,1]")
     v.need(s["objective"] in ("t", "gates", "space"), "objective")
     v.need(Fraction(ERROR) <= v.frac(s["tolerance"]) <= 2, "released tolerance")
 

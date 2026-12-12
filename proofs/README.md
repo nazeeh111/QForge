@@ -64,3 +64,13 @@ Mathlib cache in `proof-real` to rebuild and audit the named theorems.
 The [protected release workflow](../reference/prove.sh) checks a separate
 upstream library and its own official challenge, dependencies and toolchain.
 No proof file imports the unsolved challenge as a premise.
+
+[The folded arithmetic theorem](../proof-real/AtanArithmetic.lean)
+checks every reachable row's signed range, proves the exact addition for
+each valid input and arbitrary 25-bit accumulator, and shows that the
+product register returns to its loaded value before the inverse lookup.
+It models both halves of the borrowed word explicitly. The return pass
+reads the changed accumulator. Connecting these word-level stages to the
+actual gate list remains the job of the external checker. The release
+audit requires both the pinned numerical file and a full replay of that
+same bundle. A scalar-only check cannot replace this audit.

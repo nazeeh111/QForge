@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import subprocess
 import sys
 from collections import Counter
 from pathlib import Path
@@ -30,7 +31,14 @@ def main(argv=None):
     except Exhausted as e:
         print(e, dict(Counter(t["status"] for t in e.attempts)), file=sys.stderr)
         return 2
-    except (OSError, ArithmeticError, ValueError, TypeError) as e:
+    except (
+        OSError,
+        subprocess.SubprocessError,
+        ArithmeticError,
+        ValueError,
+        TypeError,
+        RecursionError,
+    ) as e:
         print(f"cannot compile: {e}", file=sys.stderr)
         return 1
     print(json.dumps(result, indent=2))

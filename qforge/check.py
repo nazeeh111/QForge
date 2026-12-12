@@ -7,6 +7,7 @@ or code from the certificate is imported. Every accepted scalar is a rational.
 import argparse
 import json
 import re
+import subprocess
 import sys
 import time
 from collections import Counter
@@ -61,6 +62,12 @@ def frac(x):
         "invalid rational",
     )
     return F(x)
+
+
+def full_domain(domain):
+    return (
+        type(domain) is list and len(domain) == 2 and frac(domain[0]) == -1 and frac(domain[1]) == 1
+    )
 
 
 def signed(x, k):
@@ -445,7 +452,16 @@ def main(argv=None):
     a = p.parse_args(argv)
     try:
         print(json.dumps(check(a.directory, load(a.spec), error_only=a.error_only), indent=2))
-    except (OSError, ValueError, TypeError, KeyError, IndexError, ArithmeticError) as e:
+    except (
+        OSError,
+        subprocess.SubprocessError,
+        ValueError,
+        TypeError,
+        KeyError,
+        IndexError,
+        ArithmeticError,
+        RecursionError,
+    ) as e:
         print(f"REJECTED {e}", file=sys.stderr)
         return 1
     return 0

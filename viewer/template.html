@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Explore the certified arithmetic circuits, logical resource counts and failure cases. All measurements and typefaces are available offline.">
+  <title>Tradeoffs · QForge</title>
+  <style>
+    @font-face {font-family:"DM Sans";src:url("data:font/ttf;base64,@@FONT@@") format("truetype");font-style:normal;font-weight:100 1000;font-display:swap}
+    @@CSS@@
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to results</a>
+  <div id="app">
+    <aside>
+      <div class="wordmark">@@MARK@@QForge</div>
+      <nav aria-label="Views" id="nav"></nav>
+      <div class="rail-note">
+        <span>Study material</span>
+        <a href="https://github.com/nazeeh111/QForge/blob/main/benchmarks/PROTOCOL.md" rel="noreferrer">Protocol <i data-icon="external"></i></a>
+        <a href="https://github.com/nazeeh111/QForge/tree/main/certificates" rel="noreferrer">Certificates <i data-icon="external"></i></a>
+        <a href="https://github.com/nazeeh111/QForge" rel="noreferrer">Source code <i data-icon="external"></i></a>
+        <p>QForge · v0.1.0</p>
+      </div>
+    </aside>
+    <header>
+      <div class="crumb"><span class="mobile-mark">@@MARK@@</span><span class="project">QForge</span><span class="desk">Quantum arithmetic</span><i data-icon="next"></i><span id="crumb"></span></div>
+      <button id="csv" class="download"><i data-icon="save"></i>Export CSV</button>
+    </header>
+    <main id="main" tabindex="-1">
+      <noscript>Enable JavaScript to compare measurements. All data are embedded in this file.</noscript>
+      <div id="headline"></div>
+      <div id="controls"></div>
+      <section id="results" aria-live="polite" aria-label="Selected results"></section>
+      <footer>
+        <span id="provenance"></span>
+        <a href="https://github.com/nazeeh111/QForge/blob/main/paper/paper.pdf" rel="noreferrer">Read paper <i data-icon="external"></i></a>
+      </footer>
+    </main>
+  </div>
+  <script type="application/json" id="data">@@DATA@@</script>
+  <script>@@SCRIPT@@</script>
+  <!-- Bundled font license
+@@LICENSE@@
+  -->
+</body>
+</html>

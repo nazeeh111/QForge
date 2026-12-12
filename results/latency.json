@@ -1,0 +1,103 @@
+{
+  "assumptions": {
+    "single_gate_ticks": 1,
+    "measurement_ticks": 10,
+    "decision_ticks": 2,
+    "factory_periods": [
+      4,
+      16,
+      64
+    ],
+    "initial_states": 0,
+    "tick_duration_us": 1,
+    "wiring": "all-to-all",
+    "branch": "all corrections"
+  },
+  "rows": [
+    {
+      "circuit": "asin25",
+      "variant": "baseline",
+      "qasm_sha256": "e285f0589ae41759c554205049a33ce729e2e27bdea5b8e5bceceb0f490a06f5",
+      "gates": 58122,
+      "t": 3698,
+      "depth": 45247,
+      "t_depth": 3042,
+      "measurements": 834,
+      "feedforward": 15617,
+      "weighted_depth": 52884,
+      "lower_bound_ticks": {
+        "4": 52884,
+        "16": 59168,
+        "64": 236672
+      }
+    },
+    {
+      "circuit": "asin25",
+      "variant": "resources",
+      "qasm_sha256": "c1a9cbf9c448dc00b375c74a61c52510ce11c22418c33e445fc3d0b5237333c4",
+      "gates": 49584,
+      "t": 3698,
+      "depth": 35891,
+      "t_depth": 3036,
+      "measurements": 834,
+      "feedforward": 12360,
+      "weighted_depth": 43963,
+      "lower_bound_ticks": {
+        "4": 43963,
+        "16": 59168,
+        "64": 236672
+      }
+    },
+    {
+      "circuit": "atan25",
+      "variant": "resources",
+      "qasm_sha256": "cecfb257cb411b9fde1a3d7aa7a66062176dc7daaa29e30afd868ee5f83a4f08",
+      "gates": 109162,
+      "t": 16472,
+      "depth": 98389,
+      "t_depth": 15404,
+      "measurements": 2132,
+      "feedforward": 4264,
+      "weighted_depth": 121841,
+      "lower_bound_ticks": {
+        "4": 121841,
+        "16": 263552,
+        "64": 1054208
+      }
+    },
+    {
+      "circuit": "asin",
+      "variant": "resources",
+      "qasm_sha256": "9f46a2cad83986c0fbc5fd629e810334a13439c4ef98ddf8efcb80b788ed1ffb",
+      "gates": 847,
+      "t": 200,
+      "depth": 667,
+      "t_depth": 173,
+      "measurements": 30,
+      "feedforward": 60,
+      "weighted_depth": 990,
+      "lower_bound_ticks": {
+        "4": 990,
+        "16": 3200,
+        "64": 12800
+      }
+    },
+    {
+      "circuit": "atan",
+      "variant": "resources",
+      "qasm_sha256": "3c8cad2b541870b39c17e86ad5afc7a525f2d973239cb0e2ac4a44b3ba94e020",
+      "gates": 687,
+      "t": 200,
+      "depth": 566,
+      "t_depth": 175,
+      "measurements": 0,
+      "feedforward": 0,
+      "weighted_depth": 566,
+      "lower_bound_ticks": {
+        "4": 800,
+        "16": 3200,
+        "64": 12800
+      }
+    }
+  ]
+}

@@ -28,7 +28,7 @@ def specification(s):
         "segmented specification fields",
     )
     v.need(
-        s["function"] == "atan" and s["domain"] == ["-1", "1"], "segmented domain must be [-1,1]"
+        s["function"] == "atan" and v.full_domain(s["domain"]), "segmented domain must be [-1,1]"
     )
     for name, lo, hi in [("bits", 11, 25), ("workspace", 0, 128), ("budget", 1, 4096)]:
         v.need(type(s[name]) is int and lo <= s[name] <= hi, name)

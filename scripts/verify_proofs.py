@@ -16,6 +16,7 @@ from qforge.lean import source
 # and 25-bit sources are separately locked here. Trust this checker from an
 # independent checkout. A certificate never supplies the accepted pins.
 PINNED = {
+    "proof-real/AtanArithmetic.lean": "e645dcae4f1fb83cdd66dbbf1cb0182d49a9170dec845b3958d4aedc8e3ea687",
     "examples/atan25.json": "9c693e92bbb8bbd8fc788662a63801cd7e64839de97c265affbe185a850e7f3a",
     "examples/asin25.json": "a7483d9ad3c415a88b7c3fa0437194e173e07e3d66fec9fce430ec3c28d5f5a6",
     "proof-real/AtanCertificate.lean": "746e57f0ee7d41fa782d58dddcd4b1a137040fe694026ea67128d1dc18923ab8",
@@ -28,7 +29,7 @@ PINNED = {
     "proof-real/Enclosures.lean": "19157c8a6621b48ec69f049788819d612f38db15cb95b90fd0ac0abf6ef64612",
     "proof-real/Examples.lean": "2c93701307271f0908eb7d3cf03ff42d09f6166d60d81e31ea74028f268f02ed",
     "proof-real/lake-manifest.json": "d62f9500474bb2eae7ed31500f6ba2a8c55567544a308effed203bb5290c54a8",
-    "proof-real/lakefile.toml": "7bb170a777b1ace17abaa871a3d0365569160a3a69eb37b0cab8abf1c82f77b4",
+    "proof-real/lakefile.toml": "267a3d48adbb4b444c24ee1f6314b5c62ce9bf0e880f2f0f386ec493404f00a0",
     "proof-real/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
     "proofs/QForge.lean": "9b6a6c3f6bbb0babb6c9283c8b7a5bf634f01370202a5baf01eb5586a517f133",
     "proofs/QForge/Asin.lean": "fce8755a2de58fe4e3c8f9a1bf8739bd6888f2c4e6cbb977dc43339c61a4fa2c",
@@ -47,6 +48,22 @@ def pinned_sources(root):
             raise ValueError("protected source pin mismatch: " + relative)
 
 
+def audit_segmented(bundle):
+    # Pin the reviewed bytes, then require the actual circuit, its cost
+    # and the coefficient proof together. Scalar-only checks remain available
+    # through qforge-check for callers explicitly requesting that subset.
+    proof = bundle / "certificate.json"
+    if (
+        sha256(proof.read_bytes()).hexdigest()
+        != "051b4ab41002a2f639d0d2456faacd2a72e43705f59339ed61bd211f7db9124f"
+    ):
+        raise ValueError("unreviewed arctangent certificate")
+    check.check(bundle, check.load(ROOT / "examples/atan25.json"))
+    subprocess.run(
+        [sys.executable, ROOT / "scripts/atan_proof.py", "--bundle", bundle, "--check"], check=True
+    )
+
+
 def locked_sources():
     pinned_sources(ROOT)
     for name in ("asin", "atan"):
@@ -56,10 +73,7 @@ def locked_sources():
         if source(spec, bundle).encode() != lean.read_bytes():
             raise ValueError("byte mismatch: " + name)
     subprocess.run([sys.executable, ROOT / "scripts/real_cases.py", "--check"], check=True)
-    subprocess.run([sys.executable, ROOT / "scripts/atan_proof.py", "--check"], check=True)
-    check.check(
-        ROOT / "certificates/atan25", check.load(ROOT / "examples/atan25.json"), error_only=True
-    )
+    audit_segmented(ROOT / "certificates/atan25")
     for path in (
         sorted((ROOT / "proofs").glob("QForge*.lean"))
         + sorted((ROOT / "proofs/QForge").glob("*.lean"))
@@ -75,11 +89,14 @@ def locked_sources():
 
 def audit(what):
     if what == "real":
-        modules = ["Examples", "CheckedAtan", "Recoding"]
+        modules = ["Examples", "CheckedAtan", "Recoding", "AtanArithmetic"]
         names = [
             "Enclosures.atan_grid",
             "Enclosures.asin_grid",
             "CheckedAtan.signed_grid",
+            "CheckedAtan.signed_arithmetic",
+            "CheckedAtan.word_correct",
+            "CheckedAtan.layout_ok",
             "AtanChord.signed_bound",
             "Recoding.cancel",
             "Recoding.restore",

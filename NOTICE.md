@@ -18,3 +18,16 @@ provenance and license with it.
 [QLOOM](https://github.com/nazeeh111/QLOOM) are optional runtime comparisons.
 The [X Factor](https://github.com/nazeeh111/X-Factor) research workflow informed
 the evidence checks and paper packaging. Each project keeps its own license.
+
+Benchmark archives contain generated circuits, lookup configurations and
+resource measurements. The released fallback was adapted from the
+[arcsine solution](https://github.com/google-deepmind/formal-quantum-computation/blob/a88de8ff65d78af564b2373088ca369dc95f6547/QuantumComputationDiscoveries/Primitives/Arcsin.lean).
+Qualtran rows translate the gate decompositions of
+[Qualtran](https://github.com/quantumlib/Qualtran/tree/f559b12af459e7e97e6c6c382434431c03b903c9)
+into the common reversible instruction set. Both upstream libraries are
+Apache 2.0 licensed.
+
+The viewer embeds DM Sans, copyright 2014 The DM Sans Project Authors.
+The font and its [SIL Open Font License](viewer/assets/OFL.txt) are
+redistributed from [Google Fonts](https://github.com/google/fonts/tree/main/ofl/dmsans).
+The upright variable font's Git blob is `c672f98060af9b2c85fca704ebd5ad9a8717c1df`.

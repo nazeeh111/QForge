@@ -1,0 +1,85 @@
+name: Recheck archived experiments and the offline viewer
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  artifacts:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Replay archives from the standard library
+        run: |
+          set -euo pipefail
+          mkdir -p work
+          {
+            python3 -I -S scripts/verify_runs.py heldout
+            python3 -I -S scripts/verify_runs.py matched
+            python3 -I -S scripts/verify_runs.py segmented
+            python3 -m benchmarks.latency --compare results/latency.json >work/latency.json
+            python3 scripts/viewer.py --check
+            python3 scripts/paper_data.py --check
+          } 2>&1 | tee work/evidence.log
+      - name: Exercise the standalone viewer without network access
+        run: |
+          set -euo pipefail
+          {
+            npm install --ignore-scripts --no-save --no-package-lock --prefix work/qa playwright-core@1.60.0
+            export NODE_PATH="$PWD/work/qa/node_modules"
+            export CHROME_BIN="$(command -v google-chrome)"
+            node scripts/check_viewer.mjs
+          } 2>&1 | tee -a work/evidence.log
+      - name: Report checks
+        if: always()
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import sys
+          sys.path.insert(0, "reference")
+          from status import annotate
+          log=Path("work/evidence.log")
+          if log.exists():
+              annotate("Archive and viewer checks",log.read_text(errors="replace")[-2400:])
+          PY
+  search:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Regenerate all proposals and compare stable fields
+        run: |
+          set -euo pipefail
+          mkdir -p work
+          {
+            python -m pip install -r benchmarks/requirements.txt
+            git init work/qualtran
+            git -C work/qualtran fetch --depth 1 https://github.com/quantumlib/Qualtran.git f559b12af459e7e97e6c6c382434431c03b903c9
+            git -C work/qualtran checkout --detach FETCH_HEAD
+            git init work/qloom
+            git -C work/qloom fetch --depth 1 https://github.com/nazeeh111/QLOOM.git 26eab391c26f19b9855353087f237f325215e9d3
+            git -C work/qloom checkout --detach FETCH_HEAD
+            export PYTHONPATH="$PWD/work/qualtran:$PWD/work/qloom/src:$PWD"
+            python -m benchmarks.crosscheck
+            python -m benchmarks.run --out work/small --compare results/heldout.json
+            python -m benchmarks.matched work/small --out work/control --compare results/matched.json
+            python -m benchmarks.wide --out work/wide --compare results/segmented.json
+          } 2>&1 | tee work/search.log
+      - name: Report stable results or last diagnostic
+        if: always()
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import sys
+          sys.path.insert(0, "reference")
+          from status import annotate
+          log=Path("work/search.log")
+          if log.exists():
+              annotate("Reproduction",log.read_text(errors="replace")[-2300:])
+          PY

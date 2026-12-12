@@ -27,6 +27,8 @@ def validate(repo):
 
     if git("rev-parse", "HEAD") != PIN or git("status", "--porcelain", "--untracked-files=no"):
         raise ValueError("expected a clean discoveries checkout at " + PIN)
+    if git("ls-files", "--others", "--exclude-standard", "--", "*.lean", "lakefile.toml"):
+        raise ValueError("unexpected Lean source outside the pinned release")
     for file, digest in HASHES.items():
         if sha256((repo / file).read_bytes()).hexdigest() != digest:
             raise ValueError("incorrect source " + file)

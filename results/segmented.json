@@ -1,0 +1,817 @@
+{
+  "format": "qforge-segmented/1",
+  "host": {
+    "machine": "arm64",
+    "python": "3.14.7",
+    "system": "Darwin"
+  },
+  "rows": [
+    {
+      "arithmetic_stages": 28,
+      "attempts": 1,
+      "case": "split",
+      "check_seconds": 108.70437887500066,
+      "circuit_sha256": "cf4daf10faee5dece7062dfca65c5eabae08dab22534b87eb255402e8755ff8f",
+      "cost": {
+        "counts": {
+          "cx": 146256,
+          "h": 29488,
+          "if_cz": 8224,
+          "if_x": 8224,
+          "measure": 8224,
+          "s": 10632,
+          "sdg": 2408,
+          "t": 21264,
+          "tdg": 21264,
+          "x": 16456
+        },
+        "depth": 232790,
+        "feedforward": 16448,
+        "gates": 272440,
+        "logical_qubits": 100,
+        "measurements": 8224,
+        "t": 42528,
+        "t_depth": 38318
+      },
+      "cpu_seconds": 5.631538,
+      "error_bound": "146575930608782185/1208925819614629174706176",
+      "method": "fixed",
+      "outcomes": {
+        "selected": 1
+      },
+      "peak_bdd_nodes": 37049,
+      "qasm_sha256": "96b63d70cd8441c9a8d3d4f5eea5ebe6e16cf48c05d28230469ba4eea1a384c9",
+      "seconds": 138.72233858300024,
+      "selected": {
+        "folded": false,
+        "gates_estimate": 216356,
+        "guard_bits": 14,
+        "intercept_bits": 3,
+        "offset_bits": 13,
+        "recoded": false,
+        "residual": false,
+        "split": true,
+        "status": "selected",
+        "t_estimate": 42592,
+        "workspace": 50
+      },
+      "spec": {
+        "bits": 25,
+        "budget": 48,
+        "domain": [
+          "-1",
+          "1"
+        ],
+        "function": "atan",
+        "model": "adaptive",
+        "objective": "t",
+        "tolerance": "1/8000000",
+        "workspace": 50
+      },
+      "spec_sha256": "73f9c4635a99b7874ba30d222efe3ecf74385d1b26a6d1ecedc28604007bcc75",
+      "status": "checked",
+      "synthesis_error": 0
+    },
+    {
+      "arithmetic_stages": 28,
+      "attempts": 1,
+      "case": "residual",
+      "check_seconds": 133.894100042,
+      "circuit_sha256": "c019eeb4c38a9eddb4385dd7571ab9de4c8c9ac22bf8da893d39be942c73ecb8",
+      "cost": {
+        "counts": {
+          "cx": 128323,
+          "h": 22288,
+          "if_cz": 4132,
+          "if_x": 4132,
+          "measure": 4132,
+          "s": 9078,
+          "sdg": 4946,
+          "t": 18156,
+          "tdg": 18156,
+          "x": 8220
+        },
+        "depth": 199031,
+        "feedforward": 8264,
+        "gates": 221563,
+        "logical_qubits": 100,
+        "measurements": 4132,
+        "t": 36312,
+        "t_depth": 34250
+      },
+      "cpu_seconds": 7.514386000000001,
+      "error_bound": "146575930608782185/1208925819614629174706176",
+      "method": "fixed",
+      "outcomes": {
+        "selected": 1
+      },
+      "peak_bdd_nodes": 105594,
+      "qasm_sha256": "a6c2c32fc68aeedf95a8a9c9108f38da825956946d1e6aa00742868d307962d7",
+      "seconds": 158.48832483299975,
+      "selected": {
+        "folded": false,
+        "gates_estimate": 197660,
+        "guard_bits": 14,
+        "intercept_bits": 3,
+        "offset_bits": 13,
+        "recoded": false,
+        "residual": true,
+        "split": false,
+        "status": "selected",
+        "t_estimate": 36360,
+        "workspace": 50
+      },
+      "spec": {
+        "bits": 25,
+        "budget": 48,
+        "domain": [
+          "-1",
+          "1"
+        ],
+        "function": "atan",
+        "model": "adaptive",
+        "objective": "t",
+        "tolerance": "1/8000000",
+        "workspace": 50
+      },
+      "spec_sha256": "73f9c4635a99b7874ba30d222efe3ecf74385d1b26a6d1ecedc28604007bcc75",
+      "status": "checked",
+      "synthesis_error": 0
+    },
+    {
+      "arithmetic_stages": 30,
+      "attempts": 1,
+      "case": "fold-split",
+      "check_seconds": 52.990527250000014,
+      "circuit_sha256": "4e131b3f868dba54e2b853f6223690260b611bbd1a7402c702d5ea1bc8f34020",
+      "cost": {
+        "counts": {
+          "cx": 79138,
+          "h": 17338,
+          "if_cz": 4174,
+          "if_x": 4174,
+          "measure": 4174,
+          "s": 6582,
+          "sdg": 2408,
+          "t": 13164,
+          "tdg": 13164,
+          "x": 8264
+        },
+        "depth": 131267,
+        "feedforward": 8348,
+        "gates": 152580,
+        "logical_qubits": 100,
+        "measurements": 4174,
+        "t": 26328,
+        "t_depth": 24164
+      },
+      "cpu_seconds": 3.3330810000000017,
+      "error_bound": "146575930608782185/1208925819614629174706176",
+      "method": "fixed",
+      "outcomes": {
+        "selected": 1
+      },
+      "peak_bdd_nodes": 37049,
+      "qasm_sha256": "11b567892e005ed1d4299028682d29d5c2a3ba651f35b0a732151bfdd0a04057",
+      "seconds": 66.96421754199946,
+      "selected": {
+        "folded": true,
+        "gates_estimate": 123633,
+        "guard_bits": 14,
+        "intercept_bits": 3,
+        "offset_bits": 13,
+        "recoded": false,
+        "residual": false,
+        "split": true,
+        "status": "selected",
+        "t_estimate": 26376,
+        "workspace": 50
+      },
+      "spec": {
+        "bits": 25,
+        "budget": 48,
+        "domain": [
+          "-1",
+          "1"
+        ],
+        "function": "atan",
+        "model": "adaptive",
+        "objective": "t",
+        "tolerance": "1/8000000",
+        "workspace": 50
+      },
+      "spec_sha256": "73f9c4635a99b7874ba30d222efe3ecf74385d1b26a6d1ecedc28604007bcc75",
+      "status": "checked",
+      "synthesis_error": 0
+    },
+    {
+      "arithmetic_stages": 30,
+      "attempts": 1,
+      "case": "fold-residual",
+      "check_seconds": 126.11651812500077,
+      "circuit_sha256": "f403c3b7ee1d69c022f242b81bdc811f70c54d38cfd846c6c92feceaf5849bf2",
+      "cost": {
+        "counts": {
+          "cx": 84238,
+          "h": 16288,
+          "if_cz": 2132,
+          "if_x": 2132,
+          "measure": 2132,
+          "s": 7078,
+          "sdg": 4946,
+          "t": 14156,
+          "tdg": 14156,
+          "x": 4128
+        },
+        "depth": 137927,
+        "feedforward": 4264,
+        "gates": 151386,
+        "logical_qubits": 100,
+        "measurements": 2132,
+        "t": 28312,
+        "t_depth": 27252
+      },
+      "cpu_seconds": 6.8050619999999995,
+      "error_bound": "146575930608782185/1208925819614629174706176",
+      "method": "fixed",
+      "outcomes": {
+        "selected": 1
+      },
+      "peak_bdd_nodes": 105594,
+      "qasm_sha256": "b58b8a7f0f69de1eba98f075aca215b992f05819a084897f6d29be7dcce8bdb0",
+      "seconds": 142.2296678750008,
+      "selected": {
+        "folded": true,
+        "gates_estimate": 129537,
+        "guard_bits": 14,
+        "intercept_bits": 3,
+        "offset_bits": 13,
+        "recoded": false,
+        "residual": true,
+        "split": false,
+        "status": "selected",
+        "t_estimate": 28344,
+        "workspace": 50
+      },
+      "spec": {
+        "bits": 25,
+        "budget": 48,
+        "domain": [
+          "-1",
+          "1"
+        ],
+        "function": "atan",
+        "model": "adaptive",
+        "objective": "t",
+        "tolerance": "1/8000000",
+        "workspace": 50
+      },
+      "spec_sha256": "73f9c4635a99b7874ba30d222efe3ecf74385d1b26a6d1ecedc28604007bcc75",
+      "status": "checked",
+      "synthesis_error": 0
+    },
+    {
+      "arithmetic_stages": 36,
+      "attempts": 1,
+      "case": "recoded-split",
+      "check_seconds": 47.16007300000001,
+      "circuit_sha256": "da138e2dfdeca9d2e4628ded0f45b81c70a9c4a8e2f3336428e79b9859c21b38",
+      "cost": {
+        "counts": {
+          "cx": 72766,
+          "h": 15338,
+          "if_cz": 4174,
+          "if_x": 4174,
+          "measure": 4174,
+          "s": 5582,
+          "sdg": 1408,
+          "t": 11164,
+          "tdg": 11164,
+          "x": 8368
+        },
+        "depth": 118332,
+        "feedforward": 8348,
+        "gates": 138312,
+        "logical_qubits": 100,
+        "measurements": 4174,
+        "t": 22328,
+        "t_depth": 20164
+      },
+      "cpu_seconds": 2.998804,
+      "error_bound": "146575930608782185/1208925819614629174706176",
+      "method": "fixed",
+      "outcomes": {
+        "selected": 1
+      },
+      "peak_bdd_nodes": 20271,
+      "qasm_sha256": "5c741e6ac3970cb6b9ec0770765b17b290661c2fb74f193263dfdd2e949324ff",
+      "seconds": 59.76915145899966,
+      "selected": {
+        "folded": true,
+        "gates_estimate": 111633,
+        "guard_bits": 14,
+        "intercept_bits": 3,
+        "offset_bits": 13,
+        "recoded": true,
+        "residual": false,
+        "split": true,
+        "status": "selected",
+        "t_estimate": 22376,
+        "workspace": 50
+      },
+      "spec": {
+        "bits": 25,
+        "budget": 48,
+        "domain": [
+          "-1",
+          "1"
+        ],
+        "function": "atan",
+        "model": "adaptive",
+        "objective": "t",
+        "tolerance": "1/8000000",
+        "workspace": 50
+      },
+      "spec_sha256": "73f9c4635a99b7874ba30d222efe3ecf74385d1b26a6d1ecedc28604007bcc75",
+      "status": "checked",
+      "synthesis_error": 0
+    },
+    {
+      "arithmetic_stages": 36,
+      "attempts": 48,
+      "case": "joint",
+      "check_seconds": 48.44875045800018,
+      "circuit_sha256": "128ce5140ad0d62d098c9942d321a45e309b6762f462c29ecc94b759be8260af",
+      "cost": {
+        "counts": {
+          "cx": 65502,
+          "h": 10368,
+          "if_cz": 2132,
+          "if_x": 2132,
+          "measure": 2132,
+          "s": 4118,
+          "sdg": 1986,
+          "t": 8236,
+          "tdg": 8236,
+          "x": 4320
+        },
+        "depth": 98389,
+        "feedforward": 4264,
+        "gates": 109162,
+        "logical_qubits": 100,
+        "measurements": 2132,
+        "t": 16472,
+        "t_depth": 15404
+      },
+      "cpu_seconds": 3.0380779999999987,
+      "error_bound": "146575930608782185/1208925819614629174706176",
+      "method": "search",
+      "outcomes": {
+        "accuracy": 8,
+        "screened": 22,
+        "selected": 1,
+        "workspace": 17
+      },
+      "peak_bdd_nodes": 31915,
+      "qasm_sha256": "cecfb257cb411b9fde1a3d7aa7a66062176dc7daaa29e30afd868ee5f83a4f08",
+      "seconds": 56.22135362500012,
+      "selected": {
+        "folded": true,
+        "gates_estimate": 94017,
+        "guard_bits": 14,
+        "intercept_bits": 3,
+        "offset_bits": 13,
+        "recoded": true,
+        "residual": true,
+        "split": false,
+        "status": "selected",
+        "t_estimate": 16504,
+        "workspace": 50
+      },
+      "spec": {
+        "bits": 25,
+        "budget": 48,
+        "domain": [
+          "-1",
+          "1"
+        ],
+        "function": "atan",
+        "model": "adaptive",
+        "objective": "t",
+        "tolerance": "1/8000000",
+        "workspace": 50
+      },
+      "spec_sha256": "73f9c4635a99b7874ba30d222efe3ecf74385d1b26a6d1ecedc28604007bcc75",
+      "status": "checked",
+      "synthesis_error": 0
+    },
+    {
+      "arithmetic_stages": 36,
+      "attempts": 48,
+      "case": "unitary",
+      "check_seconds": 53.83175445800043,
+      "circuit_sha256": "9c6920c8c304451ff144cb6109548bcf54663e9fa84d8b81441fcf5cff7ac997",
+      "cost": {
+        "counts": {
+          "cx": 73987,
+          "h": 12500,
+          "s": 6250,
+          "sdg": 6250,
+          "t": 12500,
+          "tdg": 12500,
+          "x": 4320
+        },
+        "depth": 113039,
+        "feedforward": 0,
+        "gates": 128307,
+        "logical_qubits": 100,
+        "measurements": 0,
+        "t": 25000,
+        "t_depth": 22793
+      },
+      "cpu_seconds": 3.3186980000000013,
+      "error_bound": "146575930608782185/1208925819614629174706176",
+      "method": "search",
+      "outcomes": {
+        "accuracy": 8,
+        "screened": 22,
+        "selected": 1,
+        "workspace": 17
+      },
+      "peak_bdd_nodes": 31915,
+      "qasm_sha256": "b36f1f773c668c00d86433c5c4759a2d6402195108ccbe7a989d71c25632c5e2",
+      "seconds": 67.15991529199982,
+      "selected": {
+        "folded": true,
+        "gates_estimate": 119697,
+        "guard_bits": 14,
+        "intercept_bits": 3,
+        "offset_bits": 13,
+        "recoded": true,
+        "residual": true,
+        "split": false,
+        "status": "selected",
+        "t_estimate": 25064,
+        "workspace": 50
+      },
+      "spec": {
+        "bits": 25,
+        "budget": 48,
+        "domain": [
+          "-1",
+          "1"
+        ],
+        "function": "atan",
+        "model": "unitary",
+        "objective": "t",
+        "tolerance": "1/8000000",
+        "workspace": 50
+      },
+      "spec_sha256": "4a10633b3094f2199ba04ade5312f4c8cb34c4029ef975cde74b571a891843f4",
+      "status": "checked",
+      "synthesis_error": 0
+    },
+    {
+      "arithmetic_stages": 34,
+      "attempts": 168,
+      "case": "workspace-39",
+      "check_seconds": 66.02853812500052,
+      "circuit_sha256": "8ab0e4da80735b619fd55639fcfba80b71231fa83f4dbc6cc0b132ccbd29e949",
+      "cost": {
+        "counts": {
+          "cx": 131690,
+          "h": 27132,
+          "if_cz": 8248,
+          "if_x": 8248,
+          "measure": 8248,
+          "s": 9442,
+          "sdg": 1194,
+          "t": 18884,
+          "tdg": 18884,
+          "x": 16508
+        },
+        "depth": 210176,
+        "feedforward": 16496,
+        "gates": 248478,
+        "logical_qubits": 89,
+        "measurements": 8248,
+        "t": 37768,
+        "t_depth": 33538
+      },
+      "cpu_seconds": 4.486833000000004,
+      "error_bound": "1044358218824475331963563/10141204801825835211973625643008",
+      "method": "search",
+      "outcomes": {
+        "screened": 3,
+        "selected": 1,
+        "workspace": 164
+      },
+      "peak_bdd_nodes": 15835,
+      "qasm_sha256": "3721369b0426e5388f6808e05ab4b530bc5f90ef6d0920118f7c4093f1ac4b0e",
+      "seconds": 86.59084633299972,
+      "selected": {
+        "folded": true,
+        "gates_estimate": 200280,
+        "guard_bits": 12,
+        "intercept_bits": 4,
+        "offset_bits": 12,
+        "recoded": true,
+        "residual": false,
+        "split": true,
+        "status": "selected",
+        "t_estimate": 37920,
+        "workspace": 39
+      },
+      "spec": {
+        "bits": 25,
+        "budget": 168,
+        "domain": [
+          "-1",
+          "1"
+        ],
+        "function": "atan",
+        "model": "adaptive",
+        "objective": "t",
+        "tolerance": "1/8000000",
+        "workspace": 39
+      },
+      "spec_sha256": "5ef34bf6bb55999624a366db55b40a65bbf73c62fe4d18bf4d9ce8ed5ba582bc",
+      "status": "checked",
+      "synthesis_error": 0
+    },
+    {
+      "arithmetic_stages": 34,
+      "attempts": 168,
+      "case": "workspace-40",
+      "check_seconds": 60.77371254100035,
+      "circuit_sha256": "1699299ced720a5c25fe6e7e3dbd9588c549be83147ff9714bdd022e23a86d00",
+      "cost": {
+        "counts": {
+          "cx": 131678,
+          "h": 27128,
+          "if_cz": 8248,
+          "if_x": 8248,
+          "measure": 8248,
+          "s": 9440,
+          "sdg": 1192,
+          "t": 18880,
+          "tdg": 18880,
+          "x": 16508
+        },
+        "depth": 210149,
+        "feedforward": 16496,
+        "gates": 248450,
+        "logical_qubits": 90,
+        "measurements": 8248,
+        "t": 37760,
+        "t_depth": 33530
+      },
+      "cpu_seconds": 4.431973999999997,
+      "error_bound": "1044358218824475331963563/10141204801825835211973625643008",
+      "method": "search",
+      "outcomes": {
+        "screened": 10,
+        "selected": 1,
+        "workspace": 157
+      },
+      "peak_bdd_nodes": 15835,
+      "qasm_sha256": "16552e39e0245e81432b87ab3070bb43e46b00c73490bacbb1e5f7395dabcc3e",
+      "seconds": 81.59080520899988,
+      "selected": {
+        "folded": true,
+        "gates_estimate": 200256,
+        "guard_bits": 12,
+        "intercept_bits": 4,
+        "offset_bits": 12,
+        "recoded": true,
+        "residual": false,
+        "split": true,
+        "status": "selected",
+        "t_estimate": 37912,
+        "workspace": 40
+      },
+      "spec": {
+        "bits": 25,
+        "budget": 168,
+        "domain": [
+          "-1",
+          "1"
+        ],
+        "function": "atan",
+        "model": "adaptive",
+        "objective": "t",
+        "tolerance": "1/8000000",
+        "workspace": 40
+      },
+      "spec_sha256": "dce147009bf8256f2a1c36d28beabc36df82074b96089176017de77ef8303a03",
+      "status": "checked",
+      "synthesis_error": 0
+    },
+    {
+      "arithmetic_stages": 36,
+      "attempts": 168,
+      "case": "workspace-43",
+      "check_seconds": 46.218743334000465,
+      "circuit_sha256": "d5d131d8b0daf3c0d02847d4c8345359e584ef0764a618bb8d78dce351c5b018",
+      "cost": {
+        "counts": {
+          "cx": 72850,
+          "h": 15366,
+          "if_cz": 4174,
+          "if_x": 4174,
+          "measure": 4174,
+          "s": 5596,
+          "sdg": 1422,
+          "t": 11192,
+          "tdg": 11192,
+          "x": 8368
+        },
+        "depth": 118521,
+        "feedforward": 8348,
+        "gates": 138508,
+        "logical_qubits": 93,
+        "measurements": 4174,
+        "t": 22384,
+        "t_depth": 20220
+      },
+      "cpu_seconds": 2.9334519999999955,
+      "error_bound": "146575930608782185/1208925819614629174706176",
+      "method": "search",
+      "outcomes": {
+        "accuracy": 16,
+        "screened": 26,
+        "selected": 1,
+        "workspace": 125
+      },
+      "peak_bdd_nodes": 20271,
+      "qasm_sha256": "79359d9e46aeafcb821526e8d5dbf347ba692c55fb2ce5c4a2bd7c8c37ef4a24",
+      "seconds": 55.04924099999971,
+      "selected": {
+        "folded": true,
+        "gates_estimate": 111801,
+        "guard_bits": 14,
+        "intercept_bits": 3,
+        "offset_bits": 13,
+        "recoded": true,
+        "residual": false,
+        "split": true,
+        "status": "selected",
+        "t_estimate": 22432,
+        "workspace": 43
+      },
+      "spec": {
+        "bits": 25,
+        "budget": 168,
+        "domain": [
+          "-1",
+          "1"
+        ],
+        "function": "atan",
+        "model": "adaptive",
+        "objective": "t",
+        "tolerance": "1/8000000",
+        "workspace": 43
+      },
+      "spec_sha256": "ab2217494aeb94ddf30b7cfee319372459a6a98184918b12d841869a329d1a27",
+      "status": "checked",
+      "synthesis_error": 0
+    },
+    {
+      "arithmetic_stages": 36,
+      "attempts": 168,
+      "case": "workspace-50",
+      "check_seconds": 62.161830582999755,
+      "circuit_sha256": "128ce5140ad0d62d098c9942d321a45e309b6762f462c29ecc94b759be8260af",
+      "cost": {
+        "counts": {
+          "cx": 65502,
+          "h": 10368,
+          "if_cz": 2132,
+          "if_x": 2132,
+          "measure": 2132,
+          "s": 4118,
+          "sdg": 1986,
+          "t": 8236,
+          "tdg": 8236,
+          "x": 4320
+        },
+        "depth": 98389,
+        "feedforward": 4264,
+        "gates": 109162,
+        "logical_qubits": 100,
+        "measurements": 2132,
+        "t": 16472,
+        "t_depth": 15404
+      },
+      "cpu_seconds": 3.3498479999999944,
+      "error_bound": "146575930608782185/1208925819614629174706176",
+      "method": "search",
+      "outcomes": {
+        "accuracy": 32,
+        "screened": 78,
+        "selected": 1,
+        "workspace": 57
+      },
+      "peak_bdd_nodes": 31915,
+      "qasm_sha256": "cecfb257cb411b9fde1a3d7aa7a66062176dc7daaa29e30afd868ee5f83a4f08",
+      "seconds": 72.66635783299989,
+      "selected": {
+        "folded": true,
+        "gates_estimate": 94017,
+        "guard_bits": 14,
+        "intercept_bits": 3,
+        "offset_bits": 13,
+        "recoded": true,
+        "residual": true,
+        "split": false,
+        "status": "selected",
+        "t_estimate": 16504,
+        "workspace": 50
+      },
+      "spec": {
+        "bits": 25,
+        "budget": 168,
+        "domain": [
+          "-1",
+          "1"
+        ],
+        "function": "atan",
+        "model": "adaptive",
+        "objective": "t",
+        "tolerance": "1/8000000",
+        "workspace": 50
+      },
+      "spec_sha256": "c5316dbb962c89f03075aaf2e24c0c94f9e053a4582c7a6aaed281ae7aef5352",
+      "status": "checked",
+      "synthesis_error": 0
+    },
+    {
+      "arithmetic_stages": 36,
+      "attempts": 168,
+      "case": "workspace-64",
+      "check_seconds": 52.66388641600042,
+      "circuit_sha256": "adfe6905faf4fa4ffef7c43eaabdf1e56024ecfd98a3c6bad30802ff0b74fae0",
+      "cost": {
+        "counts": {
+          "cx": 65222,
+          "h": 10276,
+          "if_cz": 2132,
+          "if_x": 2132,
+          "measure": 2132,
+          "s": 4072,
+          "sdg": 1940,
+          "t": 8144,
+          "tdg": 8144,
+          "x": 4320
+        },
+        "depth": 97762,
+        "feedforward": 4264,
+        "gates": 108514,
+        "logical_qubits": 114,
+        "measurements": 2132,
+        "t": 16288,
+        "t_depth": 15220
+      },
+      "cpu_seconds": 3.2594140000000067,
+      "error_bound": "146575930608782185/1208925819614629174706176",
+      "method": "search",
+      "outcomes": {
+        "accuracy": 40,
+        "screened": 127,
+        "selected": 1
+      },
+      "peak_bdd_nodes": 31915,
+      "qasm_sha256": "5c63ced00a5952d4f36442dc137fcbcacdceae4ee1c580b2dc1a5ce5eec72fcc",
+      "seconds": 62.2699252500006,
+      "selected": {
+        "folded": true,
+        "gates_estimate": 93465,
+        "guard_bits": 14,
+        "intercept_bits": 3,
+        "offset_bits": 13,
+        "recoded": true,
+        "residual": true,
+        "split": false,
+        "status": "selected",
+        "t_estimate": 16320,
+        "workspace": 64
+      },
+      "spec": {
+        "bits": 25,
+        "budget": 168,
+        "domain": [
+          "-1",
+          "1"
+        ],
+        "function": "atan",
+        "model": "adaptive",
+        "objective": "t",
+        "tolerance": "1/8000000",
+        "workspace": 64
+      },
+      "spec_sha256": "bdcd22e510c87b6e645fdf14f875a11c5f2b55aa393da65ca95e892c749ab65b",
+      "status": "checked",
+      "synthesis_error": 0
+    }
+  ]
+}
