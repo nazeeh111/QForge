@@ -37,11 +37,20 @@ jobs:
       - name: Check all OpenQASM programs with the standard Qiskit importer
         run: |
           set -euo pipefail
-          python -m pip install "qiskit==2.6.2" "qiskit-qasm3-import==0.6.1"
-          python scripts/qasm.py --all | tee work/qasm.log
+          python -m pip install "qiskit>=2.3,<3" "qiskit-qasm3-import>=0.6,<0.7" 2>&1 | tee work/import-install.log
+          python -m pip list --format=freeze | grep -Ei '^(qiskit|openqasm3|antlr4)' | tee work/qasm.log
+          python scripts/qasm.py --all 2>&1 | tee -a work/qasm.log
           echo "::notice title=Qiskit::$(tr '\n' ' ' < work/qasm.log)"
       - name: Summarize failures
         if: failure()
         run: |
-          if test -e work/qasm.log; then tail -c 800 work/qasm.log; fi
-          ls -l work
+          python - <<'PY'
+          from pathlib import Path
+          import sys
+          sys.path.insert(0, "reference")
+          from status import annotate
+          for name in ("import-install", "qasm"):
+              f = Path("work") / (name + ".log")
+              if f.is_file():
+                  annotate(name, f.read_text(errors="replace")[-2000:], "error")
+          PY
