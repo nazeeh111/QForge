@@ -152,6 +152,43 @@ The integer grid replay independently evaluates the piecewise program and
 checks outward sine enclosures. As with arctangent it tests one varying
 accumulator per input. The Lean proof supplies universal quantification.
 
+## How close are the 25-bit errors to the tolerance?
+
+The [margin check](../scripts/verify_margins.py) brackets the maximum
+absolute scalar error of each published integer table on the signed grid.
+The two endpoints are separated by 2 × 10⁻¹⁵ radians. Each lower endpoint
+is excluded by a single input. Each upper endpoint covers every input.
+
+| Function | Lower bound, exclusive (rad) | Upper bound, inclusive (rad) | Witness input code | Increment code |
+|---|---:|---:|---:|---:|
+| Arcsine | 1.24991020 × 10⁻⁷ | 1.24991022 × 10⁻⁷ | 3,932,278 | 4,092,728 |
+| Arctangent | 1.20303105 × 10⁻⁷ | 1.20303107 × 10⁻⁷ | 3,252,224 | 3,102,562 |
+
+Divide both codes by 2²³ to recover the real input and increment. For
+arcsine, the checker reads the increment from the hashed grid and bounds
+sine at both sides of the candidate interval using rational partial sums
+through degrees 27 and 29. At the arctangent witness the within-bin offset
+is zero. The checker decodes the intercept and uses adjacent arctangent
+sums through degrees 79 and 81. These exact inequalities prove the lower
+bounds even if the floating-point search for witnesses were inaccurate.
+
+To verify the upper bounds, the two existing integer sweeps run with
+smaller radii rounded down to units of 2⁻⁶⁰. Each sweep must report the
+radius it actually tested and a positive minimum residual. The arcsine
+sweep covers both signs by oddness. The arctangent sweep visits every
+signed input. The [record](../results/margins.json) includes the pins
+and separates those residuals from the angular bounds.
+
+```sh
+python3 -I -S scripts/verify_margins.py --compare results/margins.json
+```
+
+After installing and recompiling, add `--atan-bundle build/atan25` to
+check a regenerated directory. These additional numerical checks use
+the published witnesses and C++17. They leave the Lean tolerance and
+the original error certificates unchanged. Run the circuit checks above
+to establish which programs implement the tables.
+
 ## Rebuild the formal checks
 
 The libraries have deliberately separate toolchains. Install the versions

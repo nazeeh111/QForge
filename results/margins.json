@@ -1,0 +1,26 @@
+{
+  "asin25": {
+    "certificate_sha256": "f93659d31e99871ebfc9ba4368bfd05234fdf84b8992d17f0a6adffb5be0dcfa",
+    "signed_inputs": 16777217,
+    "witness": {
+      "input_code": 3932278,
+      "increment_code": 4092728
+    },
+    "lower_exclusive_radians": "6249551/50000000000000",
+    "upper_inclusive_radians": "62495511/500000000000000",
+    "tested_radius_units_2_to_minus_60": 144104837146,
+    "minimum_residual_units_2_to_minus_60": 1097
+  },
+  "atan25": {
+    "certificate_sha256": "051b4ab41002a2f639d0d2456faacd2a72e43705f59339ed61bd211f7db9124f",
+    "signed_inputs": 16777217,
+    "witness": {
+      "input_code": 3252224,
+      "increment_code": 3102562
+    },
+    "lower_exclusive_radians": "24060621/200000000000000",
+    "upper_inclusive_radians": "120303107/1000000000000000",
+    "tested_radius_units_2_to_minus_60": 138700039131,
+    "minimum_residual_units_2_to_minus_60": 1089
+  }
+}

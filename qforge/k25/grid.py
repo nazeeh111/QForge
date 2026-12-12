@@ -44,7 +44,11 @@ def extract(src, out):
             print(left, right, base, k, l, rot, file=f)
 
 
-def check_grid(data, out):
+def check_grid(data, out, *, radius_units=None):
+    if radius_units is not None and (
+        type(radius_units) is not int or not 0 <= radius_units <= (1 << 60) // 8_000_000
+    ):
+        raise ValueError("invalid test radius")
     bracket()
     exe = out / "grid"
     subprocess.run(
@@ -62,7 +66,12 @@ def check_grid(data, out):
     )
     start = time.perf_counter()
     grid = out / "values.bin"
-    report = json.loads(subprocess.check_output([exe, data, grid]))
+    args = [exe, data, grid]
+    if radius_units is not None:
+        args.append(str(radius_units))
+    report = json.loads(subprocess.check_output(args))
+    if radius_units is not None and report["tested_radius_units_2^-60"] != radius_units:
+        raise ValueError("different test radius")
     report["seconds"] = time.perf_counter() - start
     report["positive_le32_sha256"] = sha256(grid.read_bytes()).hexdigest()
     return report

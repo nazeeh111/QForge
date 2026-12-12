@@ -156,3 +156,23 @@ workflow now pins the exact versions from that run.
 
 The [manuscript review](../paper/review.md) covers the experimental design,
 interpretation of the results and the replication instructions.
+
+## Tighter numerical bounds · 8e7ec33992c4
+
+A fresh reviewer checked the [supplemental scalar bounds](verification.md#how-close-are-the-25-bit-errors-to-the-tolerance)
+against the two frozen grid runs. They recovered the arcsine increment
+4,092,728 from the leaf starting at input 3,932,192 and the arctangent
+increment 3,102,562 from coefficient row 397. A positive binomial series
+for arcsine and angle subtraction for arctangent provided independent
+rational enclosures at the two witnesses.
+
+Both increments exceed the true scaled values. With the smaller claimed
+upper radii the integer residuals at the witnesses were 1,097 and 1,089.
+At the proposed lower endpoints they were −940 and −1,384. The reviewer
+also checked zero and both ends of each domain. The exact witness
+inequalities establish the lower bounds. A failed interval test on its
+own would be inconclusive.
+
+This review used the saved sweeps for full coverage. The
+[replay](../scripts/verify_margins.py) compares both grids, tested radii,
+certificate hashes and witness increments with the [record](../results/margins.json).

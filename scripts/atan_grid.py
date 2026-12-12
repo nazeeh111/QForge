@@ -18,7 +18,7 @@ def distinct(items):
     return result
 
 
-def verify(spec, folder, replay=False):
+def verify(spec, folder, replay=False, *, tighter=None):
     start = time.perf_counter()
     s = json.loads(spec.read_bytes(), object_pairs_hook=distinct)
     c = json.loads((folder / "certificate.json").read_bytes(), object_pairs_hook=distinct)
@@ -35,6 +35,10 @@ def verify(spec, folder, replay=False):
     radius = Fraction(c["error_bound"])
     if not 0 <= radius <= Fraction(s["tolerance"]) <= Fraction(1, 8000000):
         raise ValueError("tolerance")
+    if tighter is not None:
+        if not isinstance(tighter, Fraction) or not 0 <= tighter <= radius:
+            raise ValueError("invalid test radius")
+        radius = tighter
     params = [c[x] for x in ("offset_bits", "intercept_bits", "guard_bits")]
     if any(type(x) is not int for x in params):
         raise ValueError("parameter types")
@@ -78,6 +82,8 @@ def verify(spec, folder, replay=False):
             check=True,
         )
         grid = json.loads(subprocess.check_output([exe], input=("\n".join(data) + "\n").encode()))
+    if grid["tested_radius_units_2^-60"] != int(radius * (1 << 60)):
+        raise ValueError("different test radius")
     return dict(
         **grid,
         error_bound=str(radius),

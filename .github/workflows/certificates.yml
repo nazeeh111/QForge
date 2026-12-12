@@ -34,6 +34,10 @@ jobs:
           cd "$here"
           python -I -S scripts/atan_grid.py examples/atan25.json work/atan25 --replay > work/full-replay.json
           echo "::notice title=Exhaustive atan::$(tr -d '\n' < work/full-replay.json)"
+      - name: Bracket both scalar maxima using stricter grid checks
+        run: |
+          python -I -S scripts/verify_margins.py --atan-bundle work/atan25 --compare results/margins.json > work/margins.json
+          echo "::notice title=Scalar maxima::$(tr -d '\n' < work/margins.json)"
       - name: Check all OpenQASM programs with the standard Qiskit importer
         run: |
           set -euo pipefail

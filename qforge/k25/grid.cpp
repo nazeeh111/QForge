@@ -8,6 +8,7 @@
 #include <iostream>
 #include <limits>
 #include <stdexcept>
+#include <string>
 #include <vector>
 
 using I = int64_t;
@@ -64,7 +65,16 @@ I evaluate(const Leaf& p, I x, const std::array<I,512>& square) {
 }
 
 int main(int argc, char** argv) try {
-    if (argc != 3) throw std::runtime_error("expected tables and output file");
+    if (argc != 3 && argc != 4) throw std::runtime_error("expected tables and output file");
+    // A sensitivity check may tighten the radius, never loosen the problem.
+    I eps = E;
+    if (argc == 4) {
+        const std::string arg(argv[3]);
+        std::size_t consumed;
+        eps = std::stoll(arg, &consumed);
+        if (consumed != arg.size() || eps < 0 || eps > E)
+            throw std::runtime_error("invalid test radius");
+    }
     std::ifstream in(argv[1]);
     std::ofstream out(argv[2], std::ios::binary);
     std::array<I,512> sq;
@@ -88,7 +98,7 @@ int main(int argc, char** argv) try {
         if (x<S && x>=leaves.at(i).end) ++i;
         I z = x==S ? 13176795 : evaluate(leaves.at(i),x,sq);
         if (z<0 || z>=2*S || (x==0 && z!=0)) throw std::runtime_error("range");
-        I a=z*(D/S)-E, b=z*(D/S)+E, target=x*(D/S);
+        I a=z*(D/S)-eps, b=z*(D/S)+eps, target=x*(D/S);
         if (a>halfPiLo) throw std::runtime_error("lower endpoint out of range");
         I below = a<=0 ? D : target-sine(a).hi;
         I above = b>=halfPiHi ? D : sine(b).lo-target;
@@ -113,7 +123,9 @@ int main(int argc, char** argv) try {
               << ",\"minimum_margin_at\":" << nearest
               << ",\"estimated_max_error\":" << worst
               << ",\"estimated_worst_x\":" << worstAt
-              << ",\"estimated_worst_z\":" << worstZ << "}\n";
+              << ",\"estimated_worst_z\":" << worstZ;
+    if (argc == 4) std::cout << ",\"tested_radius_units_2^-60\":" << eps;
+    std::cout << "}\n";
 } catch (const std::exception& e) {
     std::cerr << e.what() << "\n";
     return 1;
