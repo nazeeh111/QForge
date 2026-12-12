@@ -152,6 +152,62 @@ The integer grid replay independently evaluates the piecewise program and
 checks outward sine enclosures. As with arctangent it tests one varying
 accumulator per input. The Lean proof supplies universal quantification.
 
+## Direct execution of the primitive OpenQASM
+
+The [path interpreter](../scripts/primitive_paths.py) reads executable lines
+from each of the five published programs. It ignores comments, including
+macro boundaries, and never reads the instruction lists, cut points or
+optimizer. It recounts gates and reconstructs the logical schedule. The
+[driver](../scripts/replay_primitives.py) pins the certificates and assembly
+bytes. To run it with Python and a C++17 compiler, use
+
+```sh
+python3 -I -S scripts/replay_primitives.py --full
+```
+
+The default run omits the long paired sweep. It checks every one of the
+4,096 input and accumulator pairs per six-bit example and 340 boundary
+pairs per 25-bit program. These include the signed endpoints, both error
+witnesses, modular wraparound and a change to the accumulator high bit.
+Use `--atan-bundle build/atan25` to check a recompiled file. Passing
+`--asin-values PATH` reuses a previously evaluated, hash-checked
+little-endian table and removes the C++ build from this step.
+
+The simulation uses exact integer bit planes. A Hadamard on a bit d
+creates two paths with a common factor 1/√2 and a relative sign (−1)ᵈ.
+Each path records its phase as an exponent of exp(iπ/4) modulo eight.
+A second Hadamard can close the pair when the two states differ only on
+its target and their phases agree modulo four. The sign ratio determines
+the output bit. The phase of the path with target zero survives, even if
+the paths have exchanged target values.
+
+Alternatively a measurement can distinguish the two equally weighted
+paths. The path giving outcome one can depend on the input. Before
+applying corrections, the interpreter assigns each path's wires and
+phase to its actual outcome in each column. It takes both projections
+and requires exact agreement of all corrected wires
+and both residual phases before merging them. Thus every record on the
+tested columns contributes the common factor 2^(−M/2) for M measurements.
+A surviving phase, wrong output, changed input or dirty ancilla rejects
+the program. This interpreter only supports the two-path structure and
+immediate correction blocks used in these exports.
+
+With `--full`, each wide program additionally receives two accumulators
+per signed input. The 24 low bits of x run through every 24-bit word on
+[−2²³, 2²³). Rotating these bits and XORing a fixed mask is a permutation.
+Testing both values of the accumulator high bit visits every accumulator.
+The endpoint +2²³ adds two more columns, for 33,554,434 paired columns per
+program. The sweep covers both coordinate ranges. It samples their
+Cartesian product. The all-pairs claim still comes from the coherent
+proofs and the translation checks.
+
+The expected increments come from the pinned six-bit tables, the hashed
+positive arcsine grid with odd reflection and the folded arctangent
+coefficients. The driver checks implementation of these integers. The
+separate [error checks](#how-close-are-the-25-bit-errors-to-the-tolerance)
+evaluate their accuracy. The primitive interpreter is external software
+and makes no claim about hardware or any subsequent transpilation.
+
 ## How close are the 25-bit errors to the tolerance?
 
 The [margin check](../scripts/verify_margins.py) brackets the maximum

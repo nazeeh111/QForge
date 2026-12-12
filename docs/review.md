@@ -176,3 +176,27 @@ own would be inconclusive.
 This review used the saved sweeps for full coverage. The
 [replay](../scripts/verify_margins.py) compares both grids, tested radii,
 certificate hashes and witness increments with the [record](../results/margins.json).
+
+## Direct primitive execution · 9e53b40740ed
+
+A fresh reviewer compared the two-path interpreter with explicit complex
+amplitudes on 696 four-wire programs. Both implementations accepted 192
+and rejected 504 in that set. The reviewer independently decoded 700
+columns from seven wide batches. The count of 33,554,434 paired columns
+includes both signs of the endpoint. Those two endpoints coincide in
+their low 24 bits and repeat two accumulator values.
+
+The reviewer also found a separate valid program the interpreter
+rejected. An X after the opening Hadamard exchanged the paths before
+measurement. The interpreter previously assumed that the first path
+always produced zero. The [fix](../scripts/primitive_paths.py) exchanges
+both the wires and the phase on the affected columns before projecting.
+The original comparison, the new example and a [regression with
+input-dependent path order](../tests/test_primitive_paths.py) passed on
+replay. The reviewer reported these findings before the session ended.
+The corrected implementation was retested by the author.
+
+The short replay and grid-coordinate checks are separate from the full
+primitive sweep in the [certificate workflow](../.github/workflows/certificates.yml).
+For the 25-bit cases the latter covers both coordinate ranges in pairs.
+Universal quantification over the Cartesian product is a proof obligation.
