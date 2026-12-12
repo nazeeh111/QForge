@@ -23,6 +23,7 @@ if __name__ == "__main__":
         "grid.json",
         "replay.json",
         "cost.json",
+        "dynamic.json",
     ):
         path = out / f
         if path.exists():

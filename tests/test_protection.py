@@ -69,7 +69,7 @@ class Protection(unittest.TestCase):
     def test_end_to_end_pin(self):
         with TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
             root = Path(tmp)
-            for name in ("proofs", "proof-real", "examples"):
+            for name in ("proofs", "proof-real", "examples", "reference"):
                 shutil.copytree(ROOT / name, root / name, ignore=shutil.ignore_patterns(".lake"))
             for file, source, target in (
                 ("WireSpec", "∀ b : ℕ, b < 33554432", "∀ b : ℕ, b < 1"),
@@ -85,6 +85,8 @@ class Protection(unittest.TestCase):
                 ("SmallPhysical", "16 ≤ x", "1 ≤ x"),
                 ("PrimitiveNorm", "∑' d : Bits", "∑' d : ℕ"),
                 ("SmallNorm", "execute (primitives gs)", "execute []"),
+                ("Normalize", "visit (root^6)", "visit (root^2)"),
+                ("ExportNormalize", "expand cmd", "[cmd]"),
                 ("ParityTruth", "Fin 100", "Fin 99"),
                 ("ParityAction", "visit (root^7)", "visit (root^1)"),
                 ("ParityCheck", "samePhases s.neg t.neg", "true"),
@@ -106,7 +108,7 @@ class Protection(unittest.TestCase):
         pinned_sources(ROOT)
         with TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
             d = Path(tmp)
-            for name in ["proofs", "proof-real", "examples"]:
+            for name in ["proofs", "proof-real", "examples", "reference"]:
                 shutil.copytree(ROOT / name, d / name, ignore=shutil.ignore_patterns(".lake"))
             path = d / "proofs/QForge/Semantics.lean"
             before = path.read_text()

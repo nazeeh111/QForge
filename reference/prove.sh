@@ -21,6 +21,13 @@ echo "::notice::Exporting fullK25Ops from the built solution"
 python3 -m qforge.k25.extract "$repo" "$out"
 cmp "$out/full.jsonl" "$out/parsed.jsonl"
 echo "::notice::Full export equals the source parser, SHA256 $(sha256sum "$out/full.jsonl" | cut -d' ' -f1)"
+echo "::notice::Reading the actual dynamic circuit and both values of each measurement guard"
+if ! lake env lean -s 131072 --run "$root/reference/Dynamic.lean" > "$out/dynamic.qasm"; then
+    head -c 1600 "$out/dynamic.qasm"
+    exit 1
+fi
+python3 -I -S "$root/scripts/check_dynamic.py" --upstream "$out/dynamic.qasm" > "$out/dynamic.json"
+echo "::notice::Whole upstream primitive stream matches the expanded literal export"
 config=QuantumComputationSpecs/ChallengeJsons/Primitives/ArcsinK25ConstCost.json
 /usr/bin/time -v -o "$out/comparator.time" lake comparator --config "$config" 2>&1 | tee "$out/comparator.txt"
 cat "$out/build.time" "$out/comparator.time"

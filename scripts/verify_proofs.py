@@ -72,7 +72,10 @@ PINNED = {
     "proof-real/ParityAction.lean": "a5f1bd0f54e1090b75564d435df8e902fe09080c49d42c63aa4222fb3002e1ab",
     "proof-real/ParityRelease.lean": "0d3b0f9b210c6b1235cd2128eedb76d67e1111f5bfa6fbd3ddceb7c457f4a60d",
     "proof-real/ExportRewrites.lean": "6f3d285e303f73e1d0e083fc794dc596f8bcd2e6faf87283db17e3523a551f93",
-    "proof-real/lakefile.toml": "e57e49fd42604bae465fcac1ccc92e16f1963b3434a89c9b6ef3ff2eb498c287",
+    "proof-real/Normalize.lean": "fa15a9caf8b8f564130b7ecfa9bcfa4dd6be2103c464c1b809f986b1c9c26cbb",
+    "proof-real/ExportNormalize.lean": "34848852ab89a77915761fb44dbee418190fe4803d194ea9d5403a4efe2536b2",
+    "reference/Dynamic.lean": "62583c7d7493568b07e095e6b9d0fc177867fe3e9c3ac9c6a10be71d9bdd3536",
+    "proof-real/lakefile.toml": "f7e743011e70ff76f67ea8e129585c0c0f68588cb4427475cad08f2efa200d7a",
     "proof-real/Resolution.lean": "da0913026b5eec48002d6845aa69c7c81e67bcf1e4df78e1db6fc7a92b0bada9",
     "proof-real/LocalGates.lean": "6b6b2a7f61442a1b900dcb9ace6d000a10d748ef48da6b5ce6df0204e48f8b00",
     "proof-real/AtanArithmetic.lean": "e645dcae4f1fb83cdd66dbbf1cb0182d49a9170dec845b3958d4aedc8e3ea687",
@@ -166,9 +169,13 @@ def audit(what):
             "PrimitiveNorm",
             "SmallNorm",
             "ParityRelease",
+            "Normalize",
             "ParityFaults",
         ]
         names = [
+            "Normalize.raw_exact",
+            "Normalize.normalized",
+            "Normalize.costs",
             "Parity.determine",
             "Parity.recover",
             "Parity.corresponds",
@@ -270,6 +277,10 @@ def audit(what):
         subprocess.run(
             [sys.executable, "-I", "-S", ROOT / "scripts/check_rewrites.py"], check=True
         )
+        normalized = subprocess.check_output(
+            [sys.executable, "-I", "-S", ROOT / "scripts/check_dynamic.py"], text=True
+        )
+        print("LEAN_NORMALIZATION", normalized.strip())
     for package in check.load(folder / "lake-manifest.json")["packages"]:
         checkout = folder / ".lake/packages" / package["name"]
         head = subprocess.check_output(

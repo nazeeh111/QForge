@@ -28,6 +28,6 @@ roots = [
   "WireTotals", "PrimitiveSizes", "SmallPhysical", "PrimitiveNorm", "SmallNorm",
   "ParityTruth", "ParitySamples", "ParityCircuit", "ParityCheck", "ParityFaults",
   "ParityCodes", "ParityData", "ParityKernel", "ParityCost", "ParitySummary",
-  "ParityAction", "ParityRelease",
+  "ParityAction", "ParityRelease", "Normalize",
 ]
 moreLeanArgs = ["-s", "65536"]
