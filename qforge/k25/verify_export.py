@@ -8,17 +8,15 @@ H gadget, the two measurement branches and the exact 4T matrix on clean inputs.
 import argparse
 import json
 import re
-import sys
 import time
 from collections import Counter
 from hashlib import sha256
 from pathlib import Path
 
-from extract import PIN
-from replay import EXPECTED, read_ops
-
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from qforge.check import exact_block, need, resources
+
+from .extract import PIN
+from .replay import EXPECTED, read_ops
 
 PAT = re.compile(
     r"(h|x|z|s|sdg|t|tdg|cx|cz|m\[0\] = measure) "
@@ -86,13 +84,25 @@ def gadget(g, actual):
     if c:
         current ^= {-1}
     need(not current and not parity, "invalid final toggle or odd phase")
+    # Follow every affine control transformation. H splits the target
+    # into two paths. Each T or T-dagger sees exactly the path bit XOR
+    # an affine form, and the final basis change must be the identity.
+    wires = [{j} for j in range(100)]
     for kind, *w in actual[1:-2]:
-        need(w[-1] == t and kind in ("x", "cx", "t", "tdg"), "unexpected gadget step")
         if kind in ("t", "tdg"):
-            target[(kind, frozenset(current))] -= 1
+            need(w[0] == t and t in wires[t], "wrong phase path")
+            target[(kind, frozenset(wires[t] - {t}))] -= 1
+        elif kind == "x":
+            wires[w[0]] ^= {-1}
+        elif kind == "cx":
+            need(w[0] != t, "path as control")
+            wires[w[1]] ^= wires[w[0]]
         else:
-            current ^= {-1 if kind == "x" else w[0]}
-    need(not current and not any(target.values()), "path phase mismatch")
+            raise ValueError("unknown H gadget operation")
+    need(
+        all(v == {j} for j, v in enumerate(wires)) and not any(target.values()),
+        "path phase mismatch",
+    )
 
 
 def match(block, actual):

@@ -1,0 +1,15 @@
+{
+  "signed_inputs": 16777217,
+  "replayed_macros": 59600,
+  "accumulators_per_input": 1,
+  "tested_radius_units_2^-60": 139785700424,
+  "minimum_residual_units_2^-60": 1164398843,
+  "minimum_margin_at": -3252224,
+  "estimated_max_error": 1.203031058105708e-07,
+  "estimated_worst_x": -3252224,
+  "estimated_worst_z": -3102562,
+  "error_bound": "146575930608782185/1208925819614629174706176",
+  "spec_sha256": "73f9c4635a99b7874ba30d222efe3ecf74385d1b26a6d1ecedc28604007bcc75",
+  "circuit_sha256": "128ce5140ad0d62d098c9942d321a45e309b6762f462c29ecc94b759be8260af",
+  "seconds_including_build": 344.150001042
+}

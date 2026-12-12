@@ -7,9 +7,10 @@ The exact upstream version is [a88de8f on discoveries](https://github.com/google
 
 The Python translation of the fallback construction in `benchmarks/baselines.py`
 and the corresponding gate identities, data extraction and integer arithmetic
-in `reference/` adapt those definitions to an independent execution and
-verification interface. Retain the Apache terms for that material. No upstream
-checkout, Lean build products or external package cache is distributed here.
+in `qforge/k25/` adapt those definitions to an independent execution and
+verification interface. Retain the Apache terms for that material. The [generated arcsine bundle](certificates/asin25/NOTICE.md)
+includes the translated instructions and coefficients, with attribution.
+No upstream checkout, Lean build products or external package cache is distributed here.
 If you redistribute a generated translation of the upstream circuit, carry its
 provenance and license with it.
 

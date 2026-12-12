@@ -10,7 +10,7 @@ import re
 from hashlib import sha256
 from pathlib import Path
 
-from extract import data_slice, validate
+from .extract import data_slice, validate
 
 OPS = {
     "mkAnd": ("and", 3),

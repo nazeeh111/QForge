@@ -35,11 +35,19 @@ def inspect(path, expected):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--reference", type=Path)
+    p.add_argument("--all", action="store_true", help="include both 25-bit bundles")
     args = p.parse_args()
     for name in ("asin", "atan"):
         folder = Path("certificates") / name
         cost = json.loads((folder / "certificate.json").read_text())["resources"]
         print(name, inspect(folder / "circuit.qasm", cost), flush=True)
+    if args.all:
+        for name in ("atan25", "asin25"):
+            folder = Path("certificates") / name
+            proof = json.loads((folder / "certificate.json").read_text())
+            print(name, inspect(folder / "circuit.qasm", proof["resources"]), flush=True)
+            if name == "asin25":
+                print("literal", inspect(folder / "baseline.qasm", proof["baseline"]), flush=True)
     if args.reference:
         cost = json.loads((args.reference / "cost.json").read_text())
         for name in ("optimized", "baseline"):

@@ -31,9 +31,15 @@ jobs:
           df -h .
       - name: Exhaust signed grid, replay guards and signs
         run: |
-          python3 reference/read_table.py work/fqc work/evidence
-          python3 reference/grid.py work/fqc work/evidence
-          python3 reference/replay.py work/evidence/parsed.jsonl work/evidence
+          python3 -m qforge.k25.read_table work/fqc work/evidence
+          python3 -m qforge.k25.grid work/fqc work/evidence
+          python3 -m qforge.k25.replay work/evidence/parsed.jsonl work/evidence
+          python3 -m qforge.k25.export work/evidence/parsed.jsonl work/evidence
+          python3 -m qforge.k25.verify_export work/evidence/parsed.jsonl work/evidence
+          cmp work/evidence/parsed.jsonl certificates/asin25/ops.jsonl
+          cmp work/evidence/grid.txt certificates/asin25/grid.txt
+          cmp work/evidence/optimized.qasm certificates/asin25/circuit.qasm
+          cmp work/evidence/baseline.qasm certificates/asin25/baseline.qasm
       - name: Check protected theorems, dependencies, axioms and circuit identity
         run: |
           set -o pipefail

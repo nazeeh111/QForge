@@ -1,0 +1,189 @@
+{
+  "protected": {
+    "run": "https://github.com/nazeeh111/QForge/actions/runs/48937746803",
+    "revision": "f276b76080ce5b24048d94c65cd142329c7937e6",
+    "job": 150515069398,
+    "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "source_and_axioms": {
+      "discoveries": "a88de8ff65d78af564b2373088ca369dc95f6547",
+      "packages": {
+        "physlib": "af04d60bcd7618af849ff511e0a19d77f709937e",
+        "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "plausible": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "LeanSearchClient": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "importGraph": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "proofwidgets": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "aesop": "4a174c490d8707121c4a9290800489f105d85e07",
+        "Qq": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      },
+      "axioms": {
+        "arcsin_correctness": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "arcsin_k25_const_cost": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "exec_fullK25Ops": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "z25_satisfies_abs_error": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "tCount_fullK25Ops": [
+          "propext"
+        ],
+        "count_TOFF_k25DynCircuit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "arcsinAncillas": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "arcsinProgram": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "arcsinK25ConstCost": []
+      }
+    },
+    "theorems": [
+      "QuantumComputation.Specs.arcsin_correctness",
+      "QuantumComputation.Specs.arcsin_k25_const_cost"
+    ],
+    "kernel_result": [
+      "Running Lean default kernel on solution",
+      "Lean default kernel accepts the solution",
+      "Your solution is okay!"
+    ],
+    "build": [
+      "User time (seconds): 1115.67",
+      "\tElapsed (wall clock) time (h:mm:ss or m:ss): 11:25.82",
+      "\tMaximum resident set size (kbytes): 5196780",
+      "\tExit status: 0"
+    ],
+    "comparator": [
+      "User time (seconds): 15.65",
+      "\tElapsed (wall clock) time (h:mm:ss or m:ss): 16:53.35",
+      "\tMaximum resident set size (kbytes): 956908",
+      "\tExit status: 0"
+    ],
+    "full_export_equals_parsed_sha256": "54f84d4834af6a2f14e65f6e686d7d5cc83a39f9b0e55d502a205ad98ff7f947"
+  },
+  "grid": {
+    "positive_including_zero": 8388609,
+    "signed_by_oddness": 16777217,
+    "leaf_records": 1064,
+    "sine_margin_units_2^-60": 3802,
+    "minimum_margin_at": 8388608,
+    "estimated_max_error": 1.2499102092222714e-07,
+    "estimated_worst_x": 3932278,
+    "estimated_worst_z": 4092728,
+    "seconds": 255.84772070900362,
+    "positive_le32_sha256": "0d552324169ba88a6337ccbddf0ae20dd7ef56854c4cdccadaa2f9c6d2880436"
+  },
+  "replay": {
+    "pin": "a88de8ff65d78af564b2373088ca369dc95f6547",
+    "ops_sha256": "54f84d4834af6a2f14e65f6e686d7d5cc83a39f9b0e55d502a205ad98ff7f947",
+    "macros": 19705,
+    "positive_le32_sha256": "0d552324169ba88a6337ccbddf0ae20dd7ef56854c4cdccadaa2f9c6d2880436",
+    "signed_inputs": 16777217,
+    "accumulators_per_input": 1,
+    "seconds": 793.9291788749979
+  },
+  "translations": {
+    "pin": "a88de8ff65d78af564b2373088ca369dc95f6547",
+    "ops_sha256": "54f84d4834af6a2f14e65f6e686d7d5cc83a39f9b0e55d502a205ad98ff7f947",
+    "macros": {
+      "cx": 15954,
+      "and": 776,
+      "unand": 716,
+      "unquad": 118,
+      "z": 35,
+      "cz": 474,
+      "hg": 41,
+      "x": 1591
+    },
+    "baseline": {
+      "qasm_sha256": "e285f0589ae41759c554205049a33ce729e2e27bdea5b8e5bceceb0f490a06f5",
+      "logical_qubits": 100,
+      "t": 3698,
+      "depth": 45247,
+      "t_depth": 3042,
+      "gates": 58122,
+      "counts": {
+        "cx": 32588,
+        "h": 2468,
+        "tdg": 1849,
+        "t": 1849,
+        "s": 776,
+        "measure": 834,
+        "if_cz": 13297,
+        "if_x": 834,
+        "if_z": 1486,
+        "z": 35,
+        "cz": 474,
+        "sdg": 41,
+        "x": 1591
+      },
+      "measurements": 834,
+      "feedforward": 15617,
+      "decisions": 834,
+      "by_macro": {
+        "affine": 18054,
+        "and": 8536,
+        "unand": 2864,
+        "unquad": 14421,
+        "hg": 14247
+      }
+    },
+    "optimized": {
+      "qasm_sha256": "c1a9cbf9c448dc00b375c74a61c52510ce11c22418c33e445fc3d0b5237333c4",
+      "logical_qubits": 100,
+      "t": 3698,
+      "depth": 35891,
+      "t_depth": 3036,
+      "gates": 49584,
+      "counts": {
+        "cx": 27404,
+        "h": 2468,
+        "tdg": 1849,
+        "t": 1849,
+        "s": 776,
+        "measure": 834,
+        "if_cz": 8038,
+        "if_x": 834,
+        "if_z": 1060,
+        "z": 35,
+        "cz": 474,
+        "sdg": 41,
+        "x": 1494,
+        "if_cx": 2428
+      },
+      "measurements": 834,
+      "feedforward": 12360,
+      "decisions": 834,
+      "by_macro": {
+        "affine": 16717,
+        "and": 8536,
+        "unand": 2864,
+        "unquad": 11164,
+        "hg": 10303
+      }
+    },
+    "seconds": 20.12991437499977
+  }
+}

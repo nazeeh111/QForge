@@ -37,3 +37,30 @@ Append `--check` to require an exact byte match. Run
 `lake env lean /absolute/path/to/FILE.lean` in this directory. Kernel evaluation
 is exponential in the precision and can require substantially more resources
 than the Python verifier. An emitted file is a proof candidate until checked.
+
+## Segmented arctangent
+
+The 25-bit coefficient proof uses a separate real-number argument. It has
+no dependency on the floating-point generator. In the repository root run
+`python3 scripts/atan_proof.py --check`. This binds the 1,025 reachable rows
+to [CheckedAtan](../proof-real/CheckedAtan.lean) and the externally supplied
+specification. Run `python3 scripts/verify_proofs.py real` after fetching the
+Mathlib cache in `proof-real` to rebuild and audit the named theorems.
+
+* [AtanChord](../proof-real/AtanChord.lean) proves the short-step arctangent
+  bounds, the angle addition identity on this partition, concavity and a
+  one-sided chord bound by convexity of arctangent plus a quadratic.
+* [AtanEndpoints](../proof-real/AtanEndpoints.lean) propagates integer
+  enclosures in units of 2⁻⁴⁶. Each step adds at most two units of uncertainty.
+* [AtanCertificate](../proof-real/AtanCertificate.lean) proves soundness
+  including the singleton endpoint, negative inputs, flooring and signed
+  interpretation. The closed kernel evaluation proves the requested
+  1/8,000,000 bound. The independent checker reports a tighter rational bound.
+* [Recoding](../proof-real/Recoding.lean) checks borrowed-word cancellation,
+  sign extension and complementing the output to subtract a magnitude.
+  These are algebraic identities. The link to the individual gates uses the
+  external decision diagram checker.
+
+The [protected release workflow](../reference/prove.sh) checks a separate
+upstream library and its own official challenge, dependencies and toolchain.
+No proof file imports the unsolved challenge as a premise.

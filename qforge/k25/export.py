@@ -7,7 +7,7 @@ actual OpenQASM and compares each block against the frozen Op102 export.
 import argparse
 from pathlib import Path
 
-from replay import read_ops
+from .replay import read_ops
 
 
 def bits(mask):
@@ -203,6 +203,99 @@ def lower(block, opt):
     return [("h", t), ("measure", t)] + [("if_" + op, *w) for op, *w in fix] + [("if_x", t)]
 
 
+def xor_basis(rows, can_mix_constant):
+    """Find cheaper GF(2) rows by elementary XORs, paying for their inverses.
+
+    A replacement of row a by a+b saves weight |a|-|a+b|. The control
+    basis then uses CX(a,b) on entry, and its inverse on exit. Row 100
+    represents the constant and cannot be the target of such a change.
+    """
+    rows = dict(rows)
+    prep = []
+    while True:
+        best = (2, -1, -1)
+        for b, rb in rows.items():
+            if b == 100 or rb.bit_count() < 3:
+                continue
+            for a, ra in rows.items():
+                if a == b:
+                    continue
+                gain = ra.bit_count() - (ra ^ rb).bit_count()
+                if gain > best[0]:
+                    best = gain, a, b
+        _, a, b = best
+        if a < 0:
+            return prep, rows
+        rows[a] ^= rows[b]
+        if a == 100 and not can_mix_constant:
+            raise ValueError("non-wire target")
+        prep.append(("x", b) if a == 100 else ("cx", a, b))
+
+
+def factor_visits(candidate):
+    """Reuse temporary changes of control basis across all parity visits."""
+    t = candidate[0][1]
+    rotations, rows = [], {}
+    for op, *w in candidate[1:-2]:
+        if op in ("t", "tdg"):
+            rotations.append((op, t))
+        else:
+            j = 100 if op == "x" else w[0]
+            rows[j] = rows.get(j, 0) ^ (1 << len(rotations))
+    change, rows = xor_basis(rows, True)
+    body = []
+    for i in range(len(rotations) + 1):
+        for j, row in sorted(rows.items()):
+            if row >> i & 1:
+                body.append(("x", t) if j == 100 else ("cx", j, t))
+        if i < len(rotations):
+            body.append(rotations[i])
+    return [candidate[0]] + change + body + change[::-1] + candidate[-2:]
+
+
+def rectangle(group):
+    """Two-sided factoring of a rectangular XOR network (sources disjoint
+    from destinations). Row reduction on the target side runs transposed.
+    """
+    if len(group) < 5:
+        return group
+    sources = {}
+    for g in group:
+        c = g[1] if g[0] == "cx" else 100
+        sources[c] = sources.get(c, 0) ^ (1 << g[-1])
+    change, sources = xor_basis(sources, True)
+    targets = {}
+    for c, ts in sources.items():
+        for t in bits(ts):
+            targets[t] = targets.get(t, 0) ^ (1 << c)
+    target_change, targets = xor_basis(targets, False)
+    change.extend(("cx", b, a) for _, a, b in target_change)
+    core = [("x", t) if c == 100 else ("cx", c, t) for t, cs in targets.items() for c in bits(cs)]
+    result = change + core + change[::-1]
+    return result if len(result) < len(group) else group
+
+
+def factor_affine(gates):
+    active, controls, targets = [], set(), set()
+    result = []
+    for gate in gates:
+        if (
+            gate[0] in ("z", "cz")
+            or gate[-1] in controls
+            or (gate[0] == "cx" and gate[1] in targets)
+        ):
+            result.extend(rectangle(active))
+            active, controls, targets = [], set(), set()
+        if gate[0] in ("z", "cz"):
+            result.append(gate)
+        else:
+            active.append(gate)
+            targets.add(gate[-1])
+            if gate[0] == "cx":
+                controls.add(gate[1])
+    return cancel(result + rectangle(active))
+
+
 def schedule(before, gates, t_only):
     levels = before.copy()
     for kind, *w in gates:
@@ -223,7 +316,7 @@ def plan(ops, opt):
     remaining = {}
     tail = [0] * 101
     for i, block, gates in reversed(parts):
-        if block[0][0] == "hg":
+        if block[0][0] in ("hg", "x", "cx", "z", "cz"):
             remaining[i] = tail
         tail = schedule(tail, reversed(gates), True)
     limit = max(tail)
@@ -245,8 +338,19 @@ def plan(ops, opt):
                 peak = max(x + y for x, y in zip(end, remaining[i]))
                 return (peak > limit, len(candidate), peak, max(schedule(layers, candidate, False)))
 
-            gates = min(options, key=key)
+            # Consider the shortest rotations in both orientations, plus
+            # a basis change on the original order. All paths are validated.
+            ranked = sorted(options, key=key)
+            trials = [gates] + ranked[:6]
+            gates = min([ranked[0]] + [factor_visits(g) for g in trials], key=key)
             parts[idx] = i, block, gates
+        elif block[0][0] in ("x", "cx", "z", "cz") and len(gates) >= 5:
+            reduced = factor_affine(gates)
+            if len(reduced) < len(gates):
+                level = schedule(time, reduced, True)
+                if max(x + y for x, y in zip(level, remaining[i])) <= limit:
+                    gates = reduced
+                    parts[idx] = i, block, gates
         time = schedule(time, gates, True)
         layers = schedule(layers, gates, False)
     if max(time) > limit:

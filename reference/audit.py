@@ -6,18 +6,20 @@ import subprocess
 import sys
 from pathlib import Path
 
-from extract import PIN, validate
+from qforge.k25.extract import PIN, validate
 
+SPEC = "QuantumComputation.Specs."
+IMPL = SPEC + "ArcsinImpl."
 NAMES = {
-    "arcsin_correctness",
-    "arcsin_k25_const_cost",
-    "exec_fullK25Ops",
-    "z25_satisfies_abs_error",
-    "tCount_fullK25Ops",
-    "count_TOFF_k25DynCircuit",
-    "arcsinAncillas",
-    "arcsinProgram",
-    "arcsinK25ConstCost",
+    SPEC + "arcsin_correctness",
+    SPEC + "arcsin_k25_const_cost",
+    IMPL + "exec_fullK25Ops",
+    SPEC + "z25_satisfies_abs_error",
+    IMPL + "tCount_fullK25Ops",
+    IMPL + "count_TOFF_k25DynCircuit",
+    SPEC + "arcsinAncillas",
+    SPEC + "arcsinProgram",
+    SPEC + "arcsinK25ConstCost",
 }
 
 
@@ -36,20 +38,25 @@ def inspect(repo, transcript):
         ):
             raise ValueError("dependency drift: " + pkg["name"])
         record["packages"][pkg["name"]] = pkg["rev"]
+    record["axioms"] = reports(transcript)
+    return record
+
+
+def reports(transcript):
+    found = {}
     for name, allowed in re.findall(
         r"'([\w.]+)' (?:does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])",
         transcript,
     ):
-        short = name.split(".")[-1]
+        if name not in NAMES or name in found:
+            raise ValueError("unexpected or duplicate axiom report: " + name)
         ax = sorted(x.strip() for x in allowed.split(",") if x.strip())
         if set(ax) - {"propext", "Classical.choice", "Quot.sound"}:
             raise ValueError("forbidden dependency: " + name + " " + str(ax))
-        record["axioms"][short] = ax
-    if set(record["axioms"]) != NAMES:
-        raise ValueError(
-            "missing or unexpected axiom reports: " + str(set(record["axioms"]) ^ NAMES)
-        )
-    return record
+        found[name] = ax
+    if set(found) != NAMES:
+        raise ValueError("missing or unexpected axiom reports: " + str(set(found) ^ NAMES))
+    return found
 
 
 if __name__ == "__main__":

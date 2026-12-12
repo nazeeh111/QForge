@@ -5,8 +5,9 @@ root=$(cd "$(dirname "$0")/.." && pwd)
 repo=$(cd "$1" && pwd)
 mkdir -p "$2"
 out=$(cd "$2" && pwd)
+export PYTHONPATH="$root${PYTHONPATH:+:$PYTHONPATH}"
 cd "$repo"
-python3 "$root/reference/read_table.py" "$repo" "$out"
+python3 -m qforge.k25.read_table "$repo" "$out"
 lean --version | tee "$out/version.txt" | grep -F '4.35.0'
 echo "::notice::Fetching pinned dependencies"
 lake exe cache get
@@ -17,7 +18,7 @@ echo "::notice::Rechecking named statements and axiom dependencies"
 lake env lean "$root/reference/Audit.lean" | tee "$out/axioms.txt"
 python3 "$root/reference/audit.py" "$repo" "$out/axioms.txt" | tee "$out/dependencies.json"
 echo "::notice::Exporting fullK25Ops from the built solution"
-python3 "$root/reference/extract.py" "$repo" "$out"
+python3 -m qforge.k25.extract "$repo" "$out"
 cmp "$out/full.jsonl" "$out/parsed.jsonl"
 echo "::notice::Full export equals the source parser, SHA256 $(sha256sum "$out/full.jsonl" | cut -d' ' -f1)"
 config=QuantumComputationSpecs/ChallengeJsons/Primitives/ArcsinK25ConstCost.json

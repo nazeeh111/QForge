@@ -1,0 +1,47 @@
+name: Install and independently replay circuit exports
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  wheel:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Wheel, fresh process and external specification
+        run: |
+          set -euo pipefail
+          mkdir -p work
+          python -m pip wheel --no-deps . -w work
+          python -m venv work/v
+          work/v/bin/python -m pip install --no-index --no-deps work/*.whl
+          here=$PWD
+          cd work
+          for name in asin atan atan25; do
+            v/bin/qforge compile "$here/examples/$name.json" -o "$name" > "$name.compile.json"
+            diff -qr "$name" "$here/certificates/$name"
+            v/bin/qforge-check "$here/examples/$name.json" "$name" > "$name.verify.json"
+            python -I -S "$here/qforge/check.py" "$here/examples/$name.json" "$name" --error-only > "$name.error.json"
+            echo "::notice title=$name::$(tr -d '\n' < "$name.verify.json")"
+          done
+          v/bin/qforge-check "$here/examples/asin25.json" "$here/certificates/asin25" > asin25.verify.json
+          echo "::notice title=asin25::$(tr -d '\n' < asin25.verify.json)"
+          cd "$here"
+          python -I -S scripts/atan_grid.py examples/atan25.json work/atan25 --replay > work/full-replay.json
+          echo "::notice title=Exhaustive atan::$(tr -d '\n' < work/full-replay.json)"
+      - name: Check all OpenQASM programs with the standard Qiskit importer
+        run: |
+          set -euo pipefail
+          python -m pip install "qiskit==2.6.2" "qiskit-qasm3-import==0.6.1"
+          python scripts/qasm.py --all | tee work/qasm.log
+          echo "::notice title=Qiskit::$(tr '\n' ' ' < work/qasm.log)"
+      - name: Summarize failures
+        if: failure()
+        run: |
+          if test -e work/qasm.log; then tail -c 800 work/qasm.log; fi
+          ls -l work

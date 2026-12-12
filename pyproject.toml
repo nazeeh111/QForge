@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,7 +8,8 @@ version = "0.1.0"
 description = "Checkable synthesis of signed fixed-point quantum add-oracles"
 requires-python = ">=3.10"
 readme = "README.md"
-license = {file = "LICENSE"}
+license = "MIT AND Apache-2.0"
+license-files = ["LICENSE", "NOTICE.md", "licenses/Apache-2.0.txt"]
 dependencies = []
 
 [project.urls]
@@ -19,4 +20,7 @@ qforge = "qforge.cli:main"
 qforge-check = "qforge.check:main"
 
 [tool.setuptools]
-packages = ["qforge"]
+packages = ["qforge", "qforge.k25"]
+
+[tool.setuptools.package-data]
+"qforge.k25" = ["Emit.lean", "grid.cpp"]

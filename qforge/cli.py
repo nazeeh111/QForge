@@ -17,6 +17,7 @@ def main(argv=None):
     c.add_argument("spec", type=Path)
     c.add_argument("-o", "--out", type=Path, required=True, help="new output directory")
     c.add_argument("--family", choices=("joint", "template", "minterm"), default="joint")
+    c.add_argument("--discoveries", type=Path, help="pinned source checkout for 25-bit asin")
     v = commands.add_parser("check", help="verify a bundle against an external specification")
     v.add_argument("spec", type=Path)
     v.add_argument("bundle", type=Path)
@@ -25,7 +26,7 @@ def main(argv=None):
     if a.command == "check":
         return check.main([str(a.spec), str(a.bundle)] + (["--error-only"] if a.error_only else []))
     try:
-        result = compile_to(check.load(a.spec), a.out, a.family)
+        result = compile_to(check.load(a.spec), a.out, a.family, discoveries=a.discoveries)
     except Exhausted as e:
         print(e, dict(Counter(t["status"] for t in e.attempts)), file=sys.stderr)
         return 2

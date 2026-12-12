@@ -1,0 +1,55 @@
+{
+  "blocks": {
+    "ccx": 3.9475860504785135e-16,
+    "r0": 2.2441302559838233e-16,
+    "r1": 2.2441302559838233e-16,
+    "and": 2.2441302559838233e-16,
+    "erase_0": 0.0,
+    "erase_1": 0.0
+  },
+  "oracles": [
+    {
+      "spec": {
+        "function": "asin",
+        "bits": 3,
+        "domain": [
+          "-1",
+          "1"
+        ],
+        "tolerance": "1/4",
+        "workspace": 5,
+        "budget": 12,
+        "model": "unitary",
+        "objective": "t"
+      },
+      "qubits": 9,
+      "columns": 64,
+      "superpositions": 8,
+      "qasm_sha256": "f4c9d36168e4dcab3aa3f9c721fa1b779fe2ba880335c119754f405f0cbf3136",
+      "max_column_error": 1.7765275505776073e-15,
+      "max_state_error": 4.941739743737032e-16
+    },
+    {
+      "spec": {
+        "function": "atan",
+        "bits": 3,
+        "domain": [
+          "-1",
+          "1"
+        ],
+        "tolerance": "1/4",
+        "workspace": 5,
+        "budget": 12,
+        "model": "unitary",
+        "objective": "t"
+      },
+      "qubits": 7,
+      "columns": 64,
+      "superpositions": 8,
+      "qasm_sha256": "652200dd8178fbe6f03095e090c935ec98adc1afea73354a27302a046d4e8b3c",
+      "max_column_error": 6.692221235731059e-16,
+      "max_state_error": 2.355138688025663e-16
+    }
+  ],
+  "cutoff": "1e-10"
+}

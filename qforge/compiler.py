@@ -251,8 +251,22 @@ def search(s, family="joint"):
     raise Exhausted(trials)
 
 
-def compile_to(s, out, family="joint"):
+def compile_to(s, out, family="joint", *, discoveries=None):
     """Write a new, previously absent bundle and verify its on-disk bytes."""
+    if isinstance(s, dict) and s.get("bits") == 25 and s.get("function") == "asin":
+        if family != "joint" or discoveries is None:
+            raise ValueError("25-bit asin requires --family joint and --discoveries CHECKOUT")
+        from .k25.compiler import compile_release
+
+        return compile_release(s, Path(out), Path(discoveries))
+    if discoveries is not None:
+        raise ValueError("--discoveries only applies to 25-bit asin")
+    if isinstance(s, dict) and type(s.get("bits")) is int and s["bits"] > 10:
+        if family != "joint":
+            raise ValueError("segmented arithmetic only supports joint search")
+        from . import linear
+
+        return linear.compile_to(s, out)
     out = Path(out)
     if out.exists():
         raise ValueError(f"output already exists: {out}")

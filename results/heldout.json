@@ -1,0 +1,3791 @@
+{
+  "format": "qforge-bench/1",
+  "host": {
+    "cirq": "1.7.0",
+    "machine": "arm64",
+    "numpy": "2.5.5",
+    "python": "3.12.16",
+    "qualtran": "0.8.0.dev0",
+    "system": "Darwin"
+  },
+  "library_import_seconds": 23.00519650000001,
+  "methods": [
+    "released",
+    "selectswap",
+    "qualtran",
+    "template",
+    "joint"
+  ],
+  "rows": [
+    {
+      "attempts": 1,
+      "case": "asin-5-unitary",
+      "check_cpu_seconds": 0.02095199999999986,
+      "check_seconds": 0.02288983400012512,
+      "circuit_sha256": "2a644f21c289322e2d25bc0a13792077e147dbb0be4a6ac953b49873a0a0a6bf",
+      "columns": 1024,
+      "cost": {
+        "counts": {
+          "cx": 692,
+          "h": 256,
+          "s": 128,
+          "sdg": 128,
+          "t": 256,
+          "tdg": 256,
+          "x": 126
+        },
+        "depth": 1434,
+        "feedforward": 0,
+        "gates": 1842,
+        "logical_qubits": 20,
+        "measurements": 0,
+        "t": 512,
+        "t_depth": 453
+      },
+      "error_bound": "65491512347/1099511627776",
+      "method": "released",
+      "outcomes": {
+        "checked": 1
+      },
+      "parameters": {
+        "parameters": []
+      },
+      "qasm_sha256": "381f52c05fa9d9883db4a5652a368c8b825439b40f4e204a8dc0a3589fc68589",
+      "reasons": {},
+      "search_cpu_seconds": 0.02591100000000024,
+      "search_seconds": 0.033275333000119645,
+      "selected": 0,
+      "spec_sha256": "275585a8720d1ef9f907c62d31b316b79781a12f7a5d9c8f08893a30f504b734",
+      "status": "checked",
+      "trace_sha256": "bf6d520950a4c139603d8b7379c8af4aa51a8da8730c2e8abee16a33095b8770"
+    },
+    {
+      "attempts": 48,
+      "case": "asin-5-unitary",
+      "check_cpu_seconds": 0.0152540000000001,
+      "check_seconds": 0.3754420840000421,
+      "circuit_sha256": "a098d22f9234a8211bdcdaa8049e70f5441aabdeb620d4aae117036d7d4b6130",
+      "columns": 1024,
+      "cost": {
+        "counts": {
+          "cx": 484,
+          "h": 168,
+          "s": 84,
+          "sdg": 84,
+          "t": 168,
+          "tdg": 168,
+          "x": 62
+        },
+        "depth": 989,
+        "feedforward": 0,
+        "gates": 1218,
+        "logical_qubits": 25,
+        "measurements": 0,
+        "t": 336,
+        "t_depth": 306
+      },
+      "error_bound": "137799407655/1099511627776",
+      "method": "selectswap",
+      "outcomes": {
+        "accuracy": 30,
+        "checked": 1,
+        "estimated": 17
+      },
+      "parameters": {
+        "parameters": [
+          0,
+          0,
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "sparse"
+        ]
+      },
+      "qasm_sha256": "070124c2d231e5a8a3cd58a9f88cb9c83241fdd9e3a3cdd48579c48d81449ec9",
+      "reasons": {},
+      "search_cpu_seconds": 0.07376000000000005,
+      "search_seconds": 1.8095319579999796,
+      "selected": 1,
+      "spec_sha256": "275585a8720d1ef9f907c62d31b316b79781a12f7a5d9c8f08893a30f504b734",
+      "status": "checked",
+      "trace_sha256": "a6ba83132e60e844449329eb07569c27f060cb7aaf2c382a2e27fa7b3e466d20"
+    },
+    {
+      "attempts": 48,
+      "case": "asin-5-unitary",
+      "check_cpu_seconds": 0.013829000000000313,
+      "check_seconds": 0.2540715000000091,
+      "circuit_sha256": "4ced5399ea20fd3dfca373f96d9d46f788aee71578f49670788eef5f580278d2",
+      "columns": 1024,
+      "cost": {
+        "counts": {
+          "cx": 375,
+          "h": 140,
+          "s": 70,
+          "sdg": 70,
+          "t": 140,
+          "tdg": 140,
+          "x": 68
+        },
+        "depth": 751,
+        "feedforward": 0,
+        "gates": 1003,
+        "logical_qubits": 18,
+        "measurements": 0,
+        "t": 280,
+        "t_depth": 238
+      },
+      "error_bound": "137799407655/1099511627776",
+      "method": "qualtran",
+      "outcomes": {
+        "accuracy": 30,
+        "checked": 1,
+        "estimated": 17
+      },
+      "parameters": {
+        "parameters": [
+          1,
+          0,
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "sparse"
+        ]
+      },
+      "qasm_sha256": "35db6bd6e6562e435bf11850cd5277d859b0affaf5a84df3543a848241b09412",
+      "reasons": {},
+      "search_cpu_seconds": 0.39911399999999997,
+      "search_seconds": 8.222455041999865,
+      "selected": 3,
+      "spec_sha256": "275585a8720d1ef9f907c62d31b316b79781a12f7a5d9c8f08893a30f504b734",
+      "status": "checked",
+      "trace_sha256": "5885fef519931df0c760836a920934160b98d084b2042c0baab867c1e31cab52"
+    },
+    {
+      "attempts": 48,
+      "case": "asin-5-unitary",
+      "check_cpu_seconds": 0.006979999999999986,
+      "check_seconds": 0.00762579199999891,
+      "circuit_sha256": "c7216b3bcf88310bf2deea8a5dcb38c2ca740362f3177e5756404198cc863c2c",
+      "columns": 1024,
+      "cost": {
+        "counts": {
+          "cx": 202,
+          "h": 74,
+          "s": 36,
+          "sdg": 36,
+          "t": 76,
+          "tdg": 75
+        },
+        "depth": 380,
+        "feedforward": 0,
+        "gates": 499,
+        "logical_qubits": 17,
+        "measurements": 0,
+        "t": 151,
+        "t_depth": 123
+      },
+      "error_bound": "147770816295/1099511627776",
+      "method": "template",
+      "outcomes": {
+        "accuracy": 31,
+        "checked": 1,
+        "estimated": 16
+      },
+      "parameters": {
+        "adder": "ripple",
+        "address_drop": 0,
+        "lookup": "interpolate",
+        "order": [
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "polarity": 0,
+        "precision_drop": 0,
+        "rounding": "compress",
+        "share": true,
+        "slope": 0
+      },
+      "qasm_sha256": "799083abd47ffbcb9124dec9b9b9be166d957ad3b8b9473385754d3ec55fb0ae",
+      "reasons": {},
+      "search_cpu_seconds": 0.045580000000000176,
+      "search_seconds": 0.6387588750001214,
+      "selected": 25,
+      "spec_sha256": "275585a8720d1ef9f907c62d31b316b79781a12f7a5d9c8f08893a30f504b734",
+      "status": "checked",
+      "trace_sha256": "a99c66440482a24ebbdd51abf65dc1e2e9a4c98ed3cdb94f18e8cc1da49d8bf9"
+    },
+    {
+      "attempts": 48,
+      "case": "asin-5-unitary",
+      "check_cpu_seconds": 0.010739000000000054,
+      "check_seconds": 0.011560999999801425,
+      "circuit_sha256": "9cdb55987b8743e9bf06669607e75b00bf7170446b95112759b6fbf8794fc54a",
+      "columns": 1024,
+      "cost": {
+        "counts": {
+          "cx": 212,
+          "h": 80,
+          "s": 40,
+          "sdg": 40,
+          "t": 80,
+          "tdg": 80
+        },
+        "depth": 423,
+        "feedforward": 0,
+        "gates": 532,
+        "logical_qubits": 15,
+        "measurements": 0,
+        "t": 160,
+        "t_depth": 133
+      },
+      "error_bound": "53910198043/549755813888",
+      "method": "joint",
+      "outcomes": {
+        "accuracy": 31,
+        "checked": 1,
+        "estimated": 16
+      },
+      "parameters": {
+        "adder": "ripple",
+        "address_drop": 0,
+        "lookup": "interpolate",
+        "order": [
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "polarity": 0,
+        "precision_drop": 1,
+        "rounding": "sparse",
+        "share": true,
+        "slope": 1
+      },
+      "qasm_sha256": "a32d6584886c8249620aa3816acf96612f79b9bd3a4919eed68ef889d53ae46e",
+      "reasons": {},
+      "search_cpu_seconds": 0.045113999999999876,
+      "search_seconds": 0.8028309999999692,
+      "selected": 7,
+      "spec_sha256": "275585a8720d1ef9f907c62d31b316b79781a12f7a5d9c8f08893a30f504b734",
+      "status": "checked",
+      "trace_sha256": "1d05a48f7709c0236ba88463c8f01d74a4f644ec067584816e9ad9aa3f24a5b8"
+    },
+    {
+      "attempts": 1,
+      "case": "asin-5-adaptive",
+      "check_cpu_seconds": 0.012312999999999796,
+      "check_seconds": 0.12397549999991497,
+      "circuit_sha256": "99f714ff134cd56d6a03dc950d5eb509644ac9e3805eadfa992c472adee4f9ff",
+      "columns": 1024,
+      "cost": {
+        "counts": {
+          "cx": 436,
+          "h": 192,
+          "if_cz": 64,
+          "if_x": 64,
+          "measure": 64,
+          "s": 64,
+          "t": 128,
+          "tdg": 128,
+          "x": 126
+        },
+        "depth": 983,
+        "feedforward": 128,
+        "gates": 1266,
+        "logical_qubits": 20,
+        "measurements": 64,
+        "t": 256,
+        "t_depth": 228
+      },
+      "error_bound": "65491512347/1099511627776",
+      "method": "released",
+      "outcomes": {
+        "checked": 1
+      },
+      "parameters": {
+        "parameters": []
+      },
+      "qasm_sha256": "48fd6060a8df3e9db8346df06c9b3cb8513f41a538bbc8a5bcb5b7978740d9c4",
+      "reasons": {},
+      "search_cpu_seconds": 0.018830999999999598,
+      "search_seconds": 0.39287612499992974,
+      "selected": 0,
+      "spec_sha256": "dd0b138ff1ff54abc108640644d2bc344ec4d43746d90f00607b6f9d2d0e4b73",
+      "status": "checked",
+      "trace_sha256": "04cf37e9dcf3213b325551b10914f7e789389dc4896d2073a7be5009de3158eb"
+    },
+    {
+      "attempts": 48,
+      "case": "asin-5-adaptive",
+      "check_cpu_seconds": 0.011687000000000225,
+      "check_seconds": 0.1796110000000226,
+      "circuit_sha256": "c56259dd838cfadf8ccb3b3f262ae0732f99a2953a6ff44cf0f5c367a62e453a",
+      "columns": 1024,
+      "cost": {
+        "counts": {
+          "cx": 316,
+          "h": 126,
+          "if_cz": 42,
+          "if_x": 42,
+          "measure": 42,
+          "s": 42,
+          "t": 84,
+          "tdg": 84,
+          "x": 62
+        },
+        "depth": 679,
+        "feedforward": 84,
+        "gates": 840,
+        "logical_qubits": 25,
+        "measurements": 42,
+        "t": 168,
+        "t_depth": 155
+      },
+      "error_bound": "137799407655/1099511627776",
+      "method": "selectswap",
+      "outcomes": {
+        "accuracy": 30,
+        "checked": 1,
+        "estimated": 17
+      },
+      "parameters": {
+        "parameters": [
+          0,
+          0,
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "sparse"
+        ]
+      },
+      "qasm_sha256": "e18037b56a11198178b9d58cbcdfc1cd1d2caa4f7634915e85d85878ac3240f1",
+      "reasons": {},
+      "search_cpu_seconds": 0.05223699999999987,
+      "search_seconds": 0.7601468329999079,
+      "selected": 1,
+      "spec_sha256": "dd0b138ff1ff54abc108640644d2bc344ec4d43746d90f00607b6f9d2d0e4b73",
+      "status": "checked",
+      "trace_sha256": "18e080013b3af4aaca0ebdb2f5baab011dc5f6e7c41ff8bc632d581aee33aaf7"
+    },
+    {
+      "attempts": 48,
+      "case": "asin-5-adaptive",
+      "check_cpu_seconds": 0.008761999999999937,
+      "check_seconds": 0.043559125000001586,
+      "circuit_sha256": "0d6f9328a952c1fc9e66553c3eee8b24fb06347e9c058825baba82eac12c074d",
+      "columns": 1024,
+      "cost": {
+        "counts": {
+          "cx": 235,
+          "h": 105,
+          "if_cz": 35,
+          "if_x": 35,
+          "measure": 35,
+          "s": 35,
+          "t": 70,
+          "tdg": 70,
+          "x": 68
+        },
+        "depth": 524,
+        "feedforward": 70,
+        "gates": 688,
+        "logical_qubits": 18,
+        "measurements": 35,
+        "t": 140,
+        "t_depth": 120
+      },
+      "error_bound": "137799407655/1099511627776",
+      "method": "qualtran",
+      "outcomes": {
+        "accuracy": 30,
+        "checked": 1,
+        "estimated": 17
+      },
+      "parameters": {
+        "parameters": [
+          1,
+          0,
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "sparse"
+        ]
+      },
+      "qasm_sha256": "3b8b56d15f406a4a356eae975e7d0e689305a57e774f9ed4e0b062c016fbe799",
+      "reasons": {},
+      "search_cpu_seconds": 0.3668829999999996,
+      "search_seconds": 6.515063665999833,
+      "selected": 3,
+      "spec_sha256": "dd0b138ff1ff54abc108640644d2bc344ec4d43746d90f00607b6f9d2d0e4b73",
+      "status": "checked",
+      "trace_sha256": "3654e8e664f76aaab40085e0dae8157ecc659110c9ba13cbb2fe1cf4c79b6586"
+    },
+    {
+      "attempts": 48,
+      "case": "asin-5-adaptive",
+      "check_cpu_seconds": 0.008388000000000062,
+      "check_seconds": 0.008974333999958617,
+      "circuit_sha256": "23de9d018347c02efca8b557886f34e05de86e5cbcc22618f81965ac34c66028",
+      "columns": 1024,
+      "cost": {
+        "counts": {
+          "cx": 161,
+          "h": 65,
+          "if_cz": 11,
+          "if_x": 11,
+          "measure": 11,
+          "s": 27,
+          "sdg": 16,
+          "t": 54,
+          "tdg": 54
+        },
+        "depth": 319,
+        "feedforward": 22,
+        "gates": 410,
+        "logical_qubits": 18,
+        "measurements": 11,
+        "t": 108,
+        "t_depth": 91
+      },
+      "error_bound": "147770816295/1099511627776",
+      "method": "template",
+      "outcomes": {
+        "accuracy": 31,
+        "checked": 1,
+        "estimated": 16
+      },
+      "parameters": {
+        "adder": "ripple",
+        "address_drop": 0,
+        "lookup": "interpolate",
+        "order": [
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "polarity": 0,
+        "precision_drop": 0,
+        "rounding": "compress",
+        "share": true,
+        "slope": 0
+      },
+      "qasm_sha256": "1613561c8ffa60382ac1849cc3acbc86e68e8cf7b0216014efa844c19a31dfa7",
+      "reasons": {},
+      "search_cpu_seconds": 0.0397059999999998,
+      "search_seconds": 0.683432916999891,
+      "selected": 25,
+      "spec_sha256": "dd0b138ff1ff54abc108640644d2bc344ec4d43746d90f00607b6f9d2d0e4b73",
+      "status": "checked",
+      "trace_sha256": "52c42011e16295bb6774abe0e5841843b61fcab7593c0d4e04f0d94bfb6c0f6f"
+    },
+    {
+      "attempts": 48,
+      "case": "asin-5-adaptive",
+      "check_cpu_seconds": 0.00945900000000055,
+      "check_seconds": 0.08357887500005745,
+      "circuit_sha256": "b5b5cc47e93d88376a1083e6060fe55269cb4ae66469b91c1873225bfacc53a1",
+      "columns": 1024,
+      "cost": {
+        "counts": {
+          "cx": 156,
+          "h": 65,
+          "if_cz": 15,
+          "if_x": 15,
+          "measure": 15,
+          "s": 25,
+          "sdg": 10,
+          "t": 50,
+          "tdg": 50
+        },
+        "depth": 295,
+        "feedforward": 30,
+        "gates": 401,
+        "logical_qubits": 16,
+        "measurements": 15,
+        "t": 100,
+        "t_depth": 81
+      },
+      "error_bound": "53910198043/549755813888",
+      "method": "joint",
+      "outcomes": {
+        "accuracy": 31,
+        "checked": 1,
+        "estimated": 16
+      },
+      "parameters": {
+        "adder": "carry",
+        "address_drop": 0,
+        "lookup": "interpolate",
+        "order": [
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "polarity": 0,
+        "precision_drop": 1,
+        "rounding": "sparse",
+        "share": true,
+        "slope": 1
+      },
+      "qasm_sha256": "612268471100d2ddb30ba2669f977fbff388e00755116f0c816b7929bfd314ff",
+      "reasons": {},
+      "search_cpu_seconds": 0.039067999999999437,
+      "search_seconds": 0.6746814169998743,
+      "selected": 7,
+      "spec_sha256": "dd0b138ff1ff54abc108640644d2bc344ec4d43746d90f00607b6f9d2d0e4b73",
+      "status": "checked",
+      "trace_sha256": "925b5928b831e77783fb7c3b90334cc49dbc8bdd2c339cd9e19929bea4e1d73b"
+    },
+    {
+      "attempts": 1,
+      "case": "asin-7-unitary",
+      "check_cpu_seconds": 0.08212200000000003,
+      "check_seconds": 1.7598896249999143,
+      "circuit_sha256": "6dd8ec6874a7944d4209db5e5066cac46f1d83c1dbcb1e6c8aa2a03c7236bd9d",
+      "columns": 16384,
+      "cost": {
+        "counts": {
+          "cx": 2802,
+          "h": 1032,
+          "s": 516,
+          "sdg": 516,
+          "t": 1032,
+          "tdg": 1032,
+          "x": 510
+        },
+        "depth": 5770,
+        "feedforward": 0,
+        "gates": 7440,
+        "logical_qubits": 28,
+        "measurements": 0,
+        "t": 2064,
+        "t_depth": 1811
+      },
+      "error_bound": "16840774021/1099511627776",
+      "method": "released",
+      "outcomes": {
+        "checked": 1
+      },
+      "parameters": {
+        "parameters": []
+      },
+      "qasm_sha256": "1a72c87c3b2727b906164afefff757c4100a6861ace36c4a2c9c9c49276c408f",
+      "reasons": {},
+      "search_cpu_seconds": 0.09516400000000047,
+      "search_seconds": 1.3932283750000352,
+      "selected": 0,
+      "spec_sha256": "e7db4fec9ec7921f5554031b5473114d85172a2802de7d276e7a6bb3fb4be0f9",
+      "status": "checked",
+      "trace_sha256": "063c957395aa9c19ca3ac9b61e97edb8739aee2512c1c4828d49861d3d88f740"
+    },
+    {
+      "attempts": 48,
+      "case": "asin-7-unitary",
+      "check_cpu_seconds": 0.05443899999999946,
+      "check_seconds": 0.8706663749999279,
+      "circuit_sha256": "0d53b74489340f482a37060edd0385a57c49041663a1801aac7614ccb0c94d9d",
+      "columns": 16384,
+      "cost": {
+        "counts": {
+          "cx": 1798,
+          "h": 576,
+          "s": 288,
+          "sdg": 288,
+          "t": 576,
+          "tdg": 576,
+          "x": 254
+        },
+        "depth": 3481,
+        "feedforward": 0,
+        "gates": 4356,
+        "logical_qubits": 35,
+        "measurements": 0,
+        "t": 1152,
+        "t_depth": 1024
+      },
+      "error_bound": "23821821157/1099511627776",
+      "method": "selectswap",
+      "outcomes": {
+        "accuracy": 38,
+        "checked": 1,
+        "estimated": 9
+      },
+      "parameters": {
+        "parameters": [
+          0,
+          0,
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "sparse"
+        ]
+      },
+      "qasm_sha256": "f94ed8add7a86dfab71d2cece63d74087a5d22eddce90c85fdbc54c87e02c9a9",
+      "reasons": {},
+      "search_cpu_seconds": 0.18407399999999985,
+      "search_seconds": 3.6508254170000782,
+      "selected": 1,
+      "spec_sha256": "e7db4fec9ec7921f5554031b5473114d85172a2802de7d276e7a6bb3fb4be0f9",
+      "status": "checked",
+      "trace_sha256": "e1cafe457d45f8802541eb18836818e8f7fb87f26fa8651dd0a93ef80a6ab237"
+    },
+    {
+      "attempts": 48,
+      "case": "asin-7-unitary",
+      "check_cpu_seconds": 0.052194000000000074,
+      "check_seconds": 0.9621171670000876,
+      "circuit_sha256": "1ba671f0f9922332bf03c330bd694a82c846ce1afc2f082095894d0b964d7432",
+      "columns": 16384,
+      "cost": {
+        "counts": {
+          "cx": 1735,
+          "h": 568,
+          "s": 284,
+          "sdg": 284,
+          "t": 568,
+          "tdg": 568,
+          "x": 276
+        },
+        "depth": 3334,
+        "feedforward": 0,
+        "gates": 4283,
+        "logical_qubits": 27,
+        "measurements": 0,
+        "t": 1136,
+        "t_depth": 987
+      },
+      "error_bound": "23821821157/1099511627776",
+      "method": "qualtran",
+      "outcomes": {
+        "accuracy": 38,
+        "checked": 1,
+        "estimated": 9
+      },
+      "parameters": {
+        "parameters": [
+          0,
+          0,
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "sparse"
+        ]
+      },
+      "qasm_sha256": "f02cd5ee8383ec867aa1d16c824680046f2ba180ab285ad7a1172d7786592862",
+      "reasons": {},
+      "search_cpu_seconds": 0.926577,
+      "search_seconds": 16.67329087500002,
+      "selected": 1,
+      "spec_sha256": "e7db4fec9ec7921f5554031b5473114d85172a2802de7d276e7a6bb3fb4be0f9",
+      "status": "checked",
+      "trace_sha256": "f3bac558846d5ed77f10a2c46979d824cac4813b816e0681774d28e942c5f89d"
+    },
+    {
+      "attempts": 48,
+      "case": "asin-7-unitary",
+      "check_cpu_seconds": 0.03622800000000037,
+      "check_seconds": 0.59603558300023,
+      "circuit_sha256": "332041a05f48bf6a93a99ba97d406e97cc1c2bb68f65b36668e8199d4f034e56",
+      "columns": 16384,
+      "cost": {
+        "counts": {
+          "cx": 910,
+          "h": 292,
+          "s": 146,
+          "sdg": 146,
+          "t": 292,
+          "tdg": 292
+        },
+        "depth": 1567,
+        "feedforward": 0,
+        "gates": 2078,
+        "logical_qubits": 25,
+        "measurements": 0,
+        "t": 584,
+        "t_depth": 480
+      },
+      "error_bound": "25518823287/1099511627776",
+      "method": "template",
+      "outcomes": {
+        "accuracy": 39,
+        "checked": 1,
+        "estimated": 8
+      },
+      "parameters": {
+        "adder": "ripple",
+        "address_drop": 0,
+        "lookup": "interpolate",
+        "order": [
+          6,
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "polarity": 0,
+        "precision_drop": 0,
+        "rounding": "compress",
+        "share": true,
+        "slope": 0
+      },
+      "qasm_sha256": "8085dec5eba26bd0fe3f629db892a8c2422fecbea07c6a45959ae3bb70ffa1e8",
+      "reasons": {},
+      "search_cpu_seconds": 0.1210129999999996,
+      "search_seconds": 2.095886167000117,
+      "selected": 25,
+      "spec_sha256": "e7db4fec9ec7921f5554031b5473114d85172a2802de7d276e7a6bb3fb4be0f9",
+      "status": "checked",
+      "trace_sha256": "b135b211d394fe7a6607bb11f6f238d43851200c8ba86edab6ebf6ca22fadff7"
+    },
+    {
+      "attempts": 48,
+      "case": "asin-7-unitary",
+      "check_cpu_seconds": 0.04010200000000008,
+      "check_seconds": 0.6408995000001596,
+      "circuit_sha256": "905897e460903e704a8172070a9ad88497e21c083537131b128ce52ee63fde16",
+      "columns": 16384,
+      "cost": {
+        "counts": {
+          "cx": 907,
+          "h": 300,
+          "s": 150,
+          "sdg": 150,
+          "t": 300,
+          "tdg": 300
+        },
+        "depth": 1649,
+        "feedforward": 0,
+        "gates": 2107,
+        "logical_qubits": 25,
+        "measurements": 0,
+        "t": 600,
+        "t_depth": 507
+      },
+      "error_bound": "25518823287/1099511627776",
+      "method": "joint",
+      "outcomes": {
+        "accuracy": 39,
+        "checked": 1,
+        "estimated": 8
+      },
+      "parameters": {
+        "adder": "ripple",
+        "address_drop": 0,
+        "lookup": "interpolate",
+        "order": [
+          6,
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "polarity": 0,
+        "precision_drop": 0,
+        "rounding": "compress",
+        "share": true,
+        "slope": 1
+      },
+      "qasm_sha256": "f782163a1feb6ef7b37da20fbf0a879a61dfd3a9101b046cc7982bfbffb1d53e",
+      "reasons": {},
+      "search_cpu_seconds": 0.113143,
+      "search_seconds": 2.1235845829996833,
+      "selected": 25,
+      "spec_sha256": "e7db4fec9ec7921f5554031b5473114d85172a2802de7d276e7a6bb3fb4be0f9",
+      "status": "checked",
+      "trace_sha256": "74b421e7931d8396b02a6fe01c894e04e7901ca91526e51dbce506f323cab14e"
+    },
+    {
+      "attempts": 1,
+      "case": "asin-7-adaptive",
+      "check_cpu_seconds": 0.06888499999999986,
+      "check_seconds": 1.1475500000001375,
+      "circuit_sha256": "20abe4ceebc3932fa39099753cc64463ac2c8928c8f12efcd8d3b00d5cece55f",
+      "columns": 16384,
+      "cost": {
+        "counts": {
+          "cx": 1770,
+          "h": 774,
+          "if_cz": 258,
+          "if_x": 258,
+          "measure": 258,
+          "s": 258,
+          "t": 516,
+          "tdg": 516,
+          "x": 510
+        },
+        "depth": 3965,
+        "feedforward": 516,
+        "gates": 5118,
+        "logical_qubits": 28,
+        "measurements": 258,
+        "t": 1032,
+        "t_depth": 908
+      },
+      "error_bound": "16840774021/1099511627776",
+      "method": "released",
+      "outcomes": {
+        "checked": 1
+      },
+      "parameters": {
+        "parameters": []
+      },
+      "qasm_sha256": "e4eb7476187632ac3a88b43a1cb07887f892dafdce9970457bfe90b67ab47cb2",
+      "reasons": {},
+      "search_cpu_seconds": 0.08062599999999964,
+      "search_seconds": 1.7635218749996966,
+      "selected": 0,
+      "spec_sha256": "956d254701f22154bc5dc1decb24b9f302620d9b42d0f86c38fc0a16f320461f",
+      "status": "checked",
+      "trace_sha256": "a1372164d91126ff52df6531b6534d0a15c45d590f8aeb217a45ec55819c6529"
+    },
+    {
+      "attempts": 48,
+      "case": "asin-7-adaptive",
+      "check_cpu_seconds": 0.045393999999999934,
+      "check_seconds": 0.49867537499994796,
+      "circuit_sha256": "299546e3c552b12bb040567436b9a85f8aff659bc0481e3430ef1f45cfc0abcb",
+      "columns": 16384,
+      "cost": {
+        "counts": {
+          "cx": 1222,
+          "h": 432,
+          "if_cz": 144,
+          "if_x": 144,
+          "measure": 144,
+          "s": 144,
+          "t": 288,
+          "tdg": 288,
+          "x": 254
+        },
+        "depth": 2453,
+        "feedforward": 288,
+        "gates": 3060,
+        "logical_qubits": 35,
+        "measurements": 144,
+        "t": 576,
+        "t_depth": 515
+      },
+      "error_bound": "23821821157/1099511627776",
+      "method": "selectswap",
+      "outcomes": {
+        "accuracy": 38,
+        "checked": 1,
+        "estimated": 9
+      },
+      "parameters": {
+        "parameters": [
+          0,
+          0,
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "sparse"
+        ]
+      },
+      "qasm_sha256": "51ab3663c2760b7dabba8df3dff67c5499761e0d5f87455d18f918eff78b96bd",
+      "reasons": {},
+      "search_cpu_seconds": 0.29513000000000034,
+      "search_seconds": 5.37551270799986,
+      "selected": 1,
+      "spec_sha256": "956d254701f22154bc5dc1decb24b9f302620d9b42d0f86c38fc0a16f320461f",
+      "status": "checked",
+      "trace_sha256": "e93254cf902606b6964bb49b535683a48cbddce9502428819a33eda0088876f9"
+    },
+    {
+      "attempts": 48,
+      "case": "asin-7-adaptive",
+      "check_cpu_seconds": 0.044798000000000116,
+      "check_seconds": 0.6867487919998894,
+      "circuit_sha256": "c1d13b45d0c2e641c6ad361b92f1d28f75ba4520381e0c690f945bb066d903ad",
+      "columns": 16384,
+      "cost": {
+        "counts": {
+          "cx": 1167,
+          "h": 426,
+          "if_cz": 142,
+          "if_x": 142,
+          "measure": 142,
+          "s": 142,
+          "t": 284,
+          "tdg": 284,
+          "x": 276
+        },
+        "depth": 2364,
+        "feedforward": 284,
+        "gates": 3005,
+        "logical_qubits": 27,
+        "measurements": 142,
+        "t": 568,
+        "t_depth": 496
+      },
+      "error_bound": "23821821157/1099511627776",
+      "method": "qualtran",
+      "outcomes": {
+        "accuracy": 38,
+        "checked": 1,
+        "estimated": 9
+      },
+      "parameters": {
+        "parameters": [
+          0,
+          0,
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "sparse"
+        ]
+      },
+      "qasm_sha256": "8942bfb3add06ad1baf3f67cbfbdc7269dcae708762b9d2e060856c67882c703",
+      "reasons": {},
+      "search_cpu_seconds": 0.8431550000000003,
+      "search_seconds": 15.695686541999748,
+      "selected": 1,
+      "spec_sha256": "956d254701f22154bc5dc1decb24b9f302620d9b42d0f86c38fc0a16f320461f",
+      "status": "checked",
+      "trace_sha256": "75ac11145ce7e9d958f8e41882c809456bb7be8188b180942843f268d5bebb1a"
+    },
+    {
+      "attempts": 48,
+      "case": "asin-7-adaptive",
+      "check_cpu_seconds": 0.033784999999999954,
+      "check_seconds": 0.6028985829998419,
+      "circuit_sha256": "8a943af17b4cbb6c329ed70fbe4ca4312a9a131cb4e7bbf8b58db90aa154b7cb",
+      "columns": 16384,
+      "cost": {
+        "counts": {
+          "cx": 734,
+          "h": 248,
+          "if_cz": 44,
+          "if_x": 44,
+          "measure": 44,
+          "s": 102,
+          "sdg": 58,
+          "t": 204,
+          "tdg": 204
+        },
+        "depth": 1276,
+        "feedforward": 88,
+        "gates": 1682,
+        "logical_qubits": 25,
+        "measurements": 44,
+        "t": 408,
+        "t_depth": 338
+      },
+      "error_bound": "25518823287/1099511627776",
+      "method": "template",
+      "outcomes": {
+        "accuracy": 39,
+        "checked": 1,
+        "estimated": 8
+      },
+      "parameters": {
+        "adder": "ripple",
+        "address_drop": 0,
+        "lookup": "interpolate",
+        "order": [
+          6,
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "polarity": 0,
+        "precision_drop": 0,
+        "rounding": "compress",
+        "share": true,
+        "slope": 0
+      },
+      "qasm_sha256": "53bed15dcae7443dc4800f0bfb6d9ca4ce2bb4add9e8d87eefa4d978b2091163",
+      "reasons": {},
+      "search_cpu_seconds": 0.11075799999999969,
+      "search_seconds": 2.234063041999889,
+      "selected": 25,
+      "spec_sha256": "956d254701f22154bc5dc1decb24b9f302620d9b42d0f86c38fc0a16f320461f",
+      "status": "checked",
+      "trace_sha256": "38d552a2466cb847446c151dcdf39d89255087fd5410fc7ad322e2b15677f8fb"
+    },
+    {
+      "attempts": 48,
+      "case": "asin-7-adaptive",
+      "check_cpu_seconds": 0.03298099999999948,
+      "check_seconds": 0.921728124999845,
+      "circuit_sha256": "af12d675a19fbe656fb1f98e461b7afcb005db90fa3d15b8c2b3a7ddf3410448",
+      "columns": 16384,
+      "cost": {
+        "counts": {
+          "cx": 761,
+          "h": 262,
+          "if_cz": 58,
+          "if_x": 58,
+          "measure": 58,
+          "s": 102,
+          "sdg": 44,
+          "t": 204,
+          "tdg": 204
+        },
+        "depth": 1350,
+        "feedforward": 116,
+        "gates": 1751,
+        "logical_qubits": 26,
+        "measurements": 58,
+        "t": 408,
+        "t_depth": 346
+      },
+      "error_bound": "24104265697/1099511627776",
+      "method": "joint",
+      "outcomes": {
+        "accuracy": 39,
+        "checked": 1,
+        "estimated": 8
+      },
+      "parameters": {
+        "adder": "carry",
+        "address_drop": 0,
+        "lookup": "interpolate",
+        "order": [
+          6,
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "polarity": 0,
+        "precision_drop": 0,
+        "rounding": "sparse",
+        "share": true,
+        "slope": 1
+      },
+      "qasm_sha256": "0c38f4986d78d771b8cb1d055b81b145a8346058b2821756f3bc191f0ff425eb",
+      "reasons": {},
+      "search_cpu_seconds": 0.10937700000000028,
+      "search_seconds": 2.4128347920000124,
+      "selected": 3,
+      "spec_sha256": "956d254701f22154bc5dc1decb24b9f302620d9b42d0f86c38fc0a16f320461f",
+      "status": "checked",
+      "trace_sha256": "78a4cf39cd77d86a92d549c1964e2a651bb354090af7de04893ca2036a20629e"
+    },
+    {
+      "attempts": 1,
+      "case": "asin-8-unitary",
+      "check_cpu_seconds": 0.18054700000000068,
+      "check_seconds": 3.531702750000022,
+      "circuit_sha256": "4e77390771ce6dc80600c1c2dbb160ce95dd9a2a75a8bc1b745d5c5136b3fcf7",
+      "columns": 65536,
+      "cost": {
+        "counts": {
+          "cx": 5712,
+          "h": 2060,
+          "s": 1030,
+          "sdg": 1030,
+          "t": 2060,
+          "tdg": 2060,
+          "x": 1022
+        },
+        "depth": 11633,
+        "feedforward": 0,
+        "gates": 14974,
+        "logical_qubits": 32,
+        "measurements": 0,
+        "t": 4120,
+        "t_depth": 3610
+      },
+      "error_bound": "4294662983/549755813888",
+      "method": "released",
+      "outcomes": {
+        "checked": 1
+      },
+      "parameters": {
+        "parameters": []
+      },
+      "qasm_sha256": "f8c1a5cd8e267a55d4da26a798a4c880ea79b06f43c656d1efc0becb120edba8",
+      "reasons": {},
+      "search_cpu_seconds": 0.21603299999999948,
+      "search_seconds": 5.00523075000001,
+      "selected": 0,
+      "spec_sha256": "a353ac0f8dc1bacabb7f5956d87ae75de2999814d5985bc7995b72a0e8cbe93a",
+      "status": "checked",
+      "trace_sha256": "b289e541c5d52aeb3cebbea8c803a3eac00774829f253d4bcd784be87f2bf465"
+    },
+    {
+      "attempts": 48,
+      "case": "asin-8-unitary",
+      "check_cpu_seconds": 0.11120400000000075,
+      "check_seconds": 2.1364350419999028,
+      "circuit_sha256": "177c75c8f2373ac06a2dcc173a8e1d079e5f1fad499b87ddf3801c880a9f5101",
+      "columns": 65536,
+      "cost": {
+        "counts": {
+          "cx": 3530,
+          "h": 1100,
+          "s": 550,
+          "sdg": 550,
+          "t": 1100,
+          "tdg": 1100,
+          "x": 510
+        },
+        "depth": 6722,
+        "feedforward": 0,
+        "gates": 8440,
+        "logical_qubits": 40,
+        "measurements": 0,
+        "t": 2200,
+        "t_depth": 1943
+      },
+      "error_bound": "12184299939/1099511627776",
+      "method": "selectswap",
+      "outcomes": {
+        "accuracy": 33,
+        "checked": 1,
+        "estimated": 14
+      },
+      "parameters": {
+        "parameters": [
+          0,
+          0,
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "sparse"
+        ]
+      },
+      "qasm_sha256": "2dff92d20a0e03521c50950cb01b3259047aacf0b156fe12cfe11123102220f1",
+      "reasons": {},
+      "search_cpu_seconds": 0.6168169999999993,
+      "search_seconds": 11.458744625000236,
+      "selected": 1,
+      "spec_sha256": "a353ac0f8dc1bacabb7f5956d87ae75de2999814d5985bc7995b72a0e8cbe93a",
+      "status": "checked",
+      "trace_sha256": "91ceb9a292888371535960015ed437a25744a24a4fba5c25e0c57cb077d0416c"
+    },
+    {
+      "attempts": 48,
+      "case": "asin-8-unitary",
+      "check_cpu_seconds": 0.11866400000000077,
+      "check_seconds": 2.725458875000186,
+      "circuit_sha256": "cc520261c2e3fab038968a30ce269621ec906df6e40a5a92f3243e15eaa50102",
+      "columns": 65536,
+      "cost": {
+        "counts": {
+          "cx": 3359,
+          "h": 1060,
+          "s": 530,
+          "sdg": 530,
+          "t": 1060,
+          "tdg": 1060,
+          "x": 520
+        },
+        "depth": 6349,
+        "feedforward": 0,
+        "gates": 8119,
+        "logical_qubits": 31,
+        "measurements": 0,
+        "t": 2120,
+        "t_depth": 1842
+      },
+      "error_bound": "12184299939/1099511627776",
+      "method": "qualtran",
+      "outcomes": {
+        "accuracy": 33,
+        "checked": 1,
+        "estimated": 14
+      },
+      "parameters": {
+        "parameters": [
+          0,
+          0,
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "sparse"
+        ]
+      },
+      "qasm_sha256": "4250121bb2be9e60644d46032fd04d407a8d0b9cf8915fbc3b22ca045ff57049",
+      "reasons": {},
+      "search_cpu_seconds": 3.542149,
+      "search_seconds": 72.98017545799985,
+      "selected": 1,
+      "spec_sha256": "a353ac0f8dc1bacabb7f5956d87ae75de2999814d5985bc7995b72a0e8cbe93a",
+      "status": "checked",
+      "trace_sha256": "8f33482159bcf68fa8b2720d336ee1a58a701d88c22a6b8b74b4bf597268e3ce"
+    },
+    {
+      "attempts": 48,
+      "case": "asin-8-unitary",
+      "check_cpu_seconds": 0.07690900000000056,
+      "check_seconds": 1.643540665999808,
+      "circuit_sha256": "052395606b274ab9e5a8e013c0a73e57e7794ed267f3b95f1b9d4b569f4f9797",
+      "columns": 65536,
+      "cost": {
+        "counts": {
+          "cx": 1898,
+          "h": 620,
+          "s": 310,
+          "sdg": 310,
+          "t": 620,
+          "tdg": 620
+        },
+        "depth": 3242,
+        "feedforward": 0,
+        "gates": 4378,
+        "logical_qubits": 29,
+        "measurements": 0,
+        "t": 1240,
+        "t_depth": 1014
+      },
+      "error_bound": "1565842523/137438953472",
+      "method": "template",
+      "outcomes": {
+        "accuracy": 39,
+        "checked": 1,
+        "estimated": 8
+      },
+      "parameters": {
+        "adder": "ripple",
+        "address_drop": 0,
+        "lookup": "interpolate",
+        "order": [
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "polarity": 0,
+        "precision_drop": 0,
+        "rounding": "compress",
+        "share": true,
+        "slope": 0
+      },
+      "qasm_sha256": "e90c48609629001a5d10360043a00c427a7f28a25d4330c78a1beee941ffd4e9",
+      "reasons": {},
+      "search_cpu_seconds": 0.25207400000000035,
+      "search_seconds": 4.062834374999966,
+      "selected": 25,
+      "spec_sha256": "a353ac0f8dc1bacabb7f5956d87ae75de2999814d5985bc7995b72a0e8cbe93a",
+      "status": "checked",
+      "trace_sha256": "a5ddd12eb5936c79a460db10831397ce868d2a798a9126551a1a2e6dba2ddb69"
+    },
+    {
+      "attempts": 48,
+      "case": "asin-8-unitary",
+      "check_cpu_seconds": 0.07802199999999893,
+      "check_seconds": 1.659339166999871,
+      "circuit_sha256": "f770996e75a051c1f108eb2c547e144df4146797fd01a6bf1b9df230977fea2b",
+      "columns": 65536,
+      "cost": {
+        "counts": {
+          "cx": 1869,
+          "h": 604,
+          "s": 302,
+          "sdg": 302,
+          "t": 604,
+          "tdg": 604
+        },
+        "depth": 3269,
+        "feedforward": 0,
+        "gates": 4285,
+        "logical_qubits": 29,
+        "measurements": 0,
+        "t": 1208,
+        "t_depth": 1005
+      },
+      "error_bound": "1565842523/137438953472",
+      "method": "joint",
+      "outcomes": {
+        "accuracy": 39,
+        "checked": 1,
+        "estimated": 8
+      },
+      "parameters": {
+        "adder": "ripple",
+        "address_drop": 0,
+        "lookup": "interpolate",
+        "order": [
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "polarity": 0,
+        "precision_drop": 0,
+        "rounding": "compress",
+        "share": true,
+        "slope": 1
+      },
+      "qasm_sha256": "cdfb633316c2f289f49c2dae25f59292a257456b56c6ba70f1400c3062f5da3c",
+      "reasons": {},
+      "search_cpu_seconds": 0.2604969999999991,
+      "search_seconds": 4.963832792000176,
+      "selected": 25,
+      "spec_sha256": "a353ac0f8dc1bacabb7f5956d87ae75de2999814d5985bc7995b72a0e8cbe93a",
+      "status": "checked",
+      "trace_sha256": "2d15648166393b5931a4f87d228d3be184c7949e7355676eaecdb7d16cb44a44"
+    },
+    {
+      "attempts": 1,
+      "case": "asin-8-adaptive",
+      "check_cpu_seconds": 0.1608830000000001,
+      "check_seconds": 4.6139165839999805,
+      "circuit_sha256": "4a943f3d00e96735addc1d7480a92c6f94d715039816a05d946db297de25f5bf",
+      "columns": 65536,
+      "cost": {
+        "counts": {
+          "cx": 3652,
+          "h": 1545,
+          "if_cz": 515,
+          "if_x": 515,
+          "measure": 515,
+          "s": 515,
+          "t": 1030,
+          "tdg": 1030,
+          "x": 1022
+        },
+        "depth": 8031,
+        "feedforward": 1030,
+        "gates": 10339,
+        "logical_qubits": 32,
+        "measurements": 515,
+        "t": 2060,
+        "t_depth": 1808
+      },
+      "error_bound": "4294662983/549755813888",
+      "method": "released",
+      "outcomes": {
+        "checked": 1
+      },
+      "parameters": {
+        "parameters": []
+      },
+      "qasm_sha256": "961d79003cb2190b338fc966b840f1425863eaedc879be814a10d026d6112735",
+      "reasons": {},
+      "search_cpu_seconds": 0.177109999999999,
+      "search_seconds": 5.15662970800031,
+      "selected": 0,
+      "spec_sha256": "947237a13aaba8a5b8ed110a610e0e2cd9e567349689ffca7ce40a72ef498479",
+      "status": "checked",
+      "trace_sha256": "8b5bb128c5f5c8263d0ae8bac7570838419c16520d2a9e3b8c7840d9be12c94b"
+    },
+    {
+      "attempts": 48,
+      "case": "asin-8-adaptive",
+      "check_cpu_seconds": 0.10812699999999964,
+      "check_seconds": 1.6552800829999796,
+      "circuit_sha256": "cc88121540e3a42e81a7103636992eb479cf1391374a1f78d03743f283c9f4aa",
+      "columns": 65536,
+      "cost": {
+        "counts": {
+          "cx": 2430,
+          "h": 825,
+          "if_cz": 275,
+          "if_x": 275,
+          "measure": 275,
+          "s": 275,
+          "t": 550,
+          "tdg": 550,
+          "x": 510
+        },
+        "depth": 4775,
+        "feedforward": 550,
+        "gates": 5965,
+        "logical_qubits": 40,
+        "measurements": 275,
+        "t": 1100,
+        "t_depth": 975
+      },
+      "error_bound": "12184299939/1099511627776",
+      "method": "selectswap",
+      "outcomes": {
+        "accuracy": 33,
+        "checked": 1,
+        "estimated": 14
+      },
+      "parameters": {
+        "parameters": [
+          0,
+          0,
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "sparse"
+        ]
+      },
+      "qasm_sha256": "ae3e857adfdbd915c40114d96a9e2decced6c4ba55ff93fba91f622276593de0",
+      "reasons": {},
+      "search_cpu_seconds": 0.39945200000000014,
+      "search_seconds": 9.545208916999854,
+      "selected": 1,
+      "spec_sha256": "947237a13aaba8a5b8ed110a610e0e2cd9e567349689ffca7ce40a72ef498479",
+      "status": "checked",
+      "trace_sha256": "338b77259c3fb9a01a74ac23ff7034492afbf38ba08c6bc412af57d1826f0932"
+    },
+    {
+      "attempts": 48,
+      "case": "asin-8-adaptive",
+      "check_cpu_seconds": 0.09556399999999954,
+      "check_seconds": 1.623011249999763,
+      "circuit_sha256": "d4c3eba035e23d2e9e98bd1d747c5863cc71cf809133fcc0d34b01f3c4b5c5f4",
+      "columns": 65536,
+      "cost": {
+        "counts": {
+          "cx": 2299,
+          "h": 795,
+          "if_cz": 265,
+          "if_x": 265,
+          "measure": 265,
+          "s": 265,
+          "t": 530,
+          "tdg": 530,
+          "x": 520
+        },
+        "depth": 4532,
+        "feedforward": 530,
+        "gates": 5734,
+        "logical_qubits": 31,
+        "measurements": 265,
+        "t": 1060,
+        "t_depth": 924
+      },
+      "error_bound": "12184299939/1099511627776",
+      "method": "qualtran",
+      "outcomes": {
+        "accuracy": 33,
+        "checked": 1,
+        "estimated": 14
+      },
+      "parameters": {
+        "parameters": [
+          0,
+          0,
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "sparse"
+        ]
+      },
+      "qasm_sha256": "42aa47fd9c5e02035df7004ef527052e0920a64e17af3a76398c5c681f14aa8b",
+      "reasons": {},
+      "search_cpu_seconds": 3.1870910000000006,
+      "search_seconds": 60.955579124999986,
+      "selected": 1,
+      "spec_sha256": "947237a13aaba8a5b8ed110a610e0e2cd9e567349689ffca7ce40a72ef498479",
+      "status": "checked",
+      "trace_sha256": "9cc0adfecf6a275ebe3e6f4fcabaa964f3ac675d003a4adf1dd80f5ea678bc7c"
+    },
+    {
+      "attempts": 48,
+      "case": "asin-8-adaptive",
+      "check_cpu_seconds": 0.078870000000002,
+      "check_seconds": 1.7258025420001104,
+      "circuit_sha256": "43f3e44bf24a76434e2ce63b27060bf02cb24045d7a319f3855bafe22d950f87",
+      "columns": 65536,
+      "cost": {
+        "counts": {
+          "cx": 1498,
+          "h": 520,
+          "if_cz": 100,
+          "if_x": 100,
+          "measure": 100,
+          "s": 210,
+          "sdg": 110,
+          "t": 420,
+          "tdg": 420
+        },
+        "depth": 2587,
+        "feedforward": 200,
+        "gates": 3478,
+        "logical_qubits": 29,
+        "measurements": 100,
+        "t": 840,
+        "t_depth": 695
+      },
+      "error_bound": "1565842523/137438953472",
+      "method": "template",
+      "outcomes": {
+        "accuracy": 39,
+        "checked": 1,
+        "estimated": 8
+      },
+      "parameters": {
+        "adder": "ripple",
+        "address_drop": 0,
+        "lookup": "interpolate",
+        "order": [
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "polarity": 0,
+        "precision_drop": 0,
+        "rounding": "compress",
+        "share": true,
+        "slope": 0
+      },
+      "qasm_sha256": "7c6b2439b5fc2041bba15da3c144bdf685b09f71e6c7a5fb9267f5e60181db8c",
+      "reasons": {},
+      "search_cpu_seconds": 0.24098299999999995,
+      "search_seconds": 6.587511749999976,
+      "selected": 25,
+      "spec_sha256": "947237a13aaba8a5b8ed110a610e0e2cd9e567349689ffca7ce40a72ef498479",
+      "status": "checked",
+      "trace_sha256": "56b8472d5da5e7e89422442ff8e68d031a241c6d8701bcd1a685db5c9d2c4a25"
+    },
+    {
+      "attempts": 48,
+      "case": "asin-8-adaptive",
+      "check_cpu_seconds": 0.08089599999999919,
+      "check_seconds": 2.0364012909999474,
+      "circuit_sha256": "ec70dd860eb363b7712c8f1027dad5a38117d3a8f1534af91cd4b42d46d339fd",
+      "columns": 65536,
+      "cost": {
+        "counts": {
+          "cx": 1611,
+          "h": 522,
+          "if_cz": 114,
+          "if_x": 114,
+          "measure": 114,
+          "s": 204,
+          "sdg": 90,
+          "t": 408,
+          "tdg": 408,
+          "x": 16
+        },
+        "depth": 2684,
+        "feedforward": 228,
+        "gates": 3601,
+        "logical_qubits": 30,
+        "measurements": 114,
+        "t": 816,
+        "t_depth": 681
+      },
+      "error_bound": "1565842523/137438953472",
+      "method": "joint",
+      "outcomes": {
+        "accuracy": 39,
+        "checked": 1,
+        "estimated": 8
+      },
+      "parameters": {
+        "adder": "carry",
+        "address_drop": 0,
+        "lookup": "interpolate",
+        "order": [
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "polarity": 255,
+        "precision_drop": 0,
+        "rounding": "compress",
+        "share": true,
+        "slope": 1
+      },
+      "qasm_sha256": "14a0b75464f02e9798f0ec57cc7fe09d94f98794f36c5ee6e86024e2aaba23c3",
+      "reasons": {},
+      "search_cpu_seconds": 0.40695699999999846,
+      "search_seconds": 7.972074667000015,
+      "selected": 27,
+      "spec_sha256": "947237a13aaba8a5b8ed110a610e0e2cd9e567349689ffca7ce40a72ef498479",
+      "status": "checked",
+      "trace_sha256": "525e81a1903ce5d4f8bb2ae5afc6d578b556391fface1409bf697428cfcaec60"
+    },
+    {
+      "attempts": 1,
+      "case": "atan-5-unitary",
+      "check_cpu_seconds": 0.024246000000001544,
+      "check_seconds": 0.40455350000002,
+      "circuit_sha256": "bab637ea9bd55f34932168585e807157595ab2af4ce9580ef5609ba74cb131ba",
+      "columns": 1024,
+      "cost": {
+        "counts": {
+          "cx": 684,
+          "h": 256,
+          "s": 128,
+          "sdg": 128,
+          "t": 256,
+          "tdg": 256,
+          "x": 126
+        },
+        "depth": 1426,
+        "feedforward": 0,
+        "gates": 1834,
+        "logical_qubits": 20,
+        "measurements": 0,
+        "t": 512,
+        "t_depth": 453
+      },
+      "error_bound": "64430628601/1099511627776",
+      "method": "released",
+      "outcomes": {
+        "checked": 1
+      },
+      "parameters": {
+        "parameters": []
+      },
+      "qasm_sha256": "54b30c1b938be6ebf75cd72b90b772fb9a4f24975c30a3d6f553725237fbaaba",
+      "reasons": {},
+      "search_cpu_seconds": 0.024992000000001013,
+      "search_seconds": 0.4053667090001909,
+      "selected": 0,
+      "spec_sha256": "4f8a9560fd61112b19f89b976fb255c640b5c32e440ea0fffe9f4b906aa628cc",
+      "status": "checked",
+      "trace_sha256": "c794f190b478b69c00a7d0d924cb29a07ad51d5d047d08130ae933595ded886e"
+    },
+    {
+      "attempts": 48,
+      "case": "atan-5-unitary",
+      "check_cpu_seconds": 0.016228000000001686,
+      "check_seconds": 0.3351863329999105,
+      "circuit_sha256": "b15aa8f0e556a02dfdd954df80c4a90b994288a8d7748e7429c842a27c351248",
+      "columns": 1024,
+      "cost": {
+        "counts": {
+          "cx": 506,
+          "h": 168,
+          "s": 84,
+          "sdg": 84,
+          "t": 168,
+          "tdg": 168,
+          "x": 62
+        },
+        "depth": 1011,
+        "feedforward": 0,
+        "gates": 1240,
+        "logical_qubits": 25,
+        "measurements": 0,
+        "t": 336,
+        "t_depth": 306
+      },
+      "error_bound": "64430628601/1099511627776",
+      "method": "selectswap",
+      "outcomes": {
+        "accuracy": 36,
+        "checked": 1,
+        "estimated": 11
+      },
+      "parameters": {
+        "parameters": [
+          0,
+          0,
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "nearest"
+        ]
+      },
+      "qasm_sha256": "56554262c3b14faac4e968916cd1a68f6f3d39c11e4d5a6b9c86feabdecfe06b",
+      "reasons": {},
+      "search_cpu_seconds": 0.060525999999999414,
+      "search_seconds": 1.43287729199983,
+      "selected": 0,
+      "spec_sha256": "4f8a9560fd61112b19f89b976fb255c640b5c32e440ea0fffe9f4b906aa628cc",
+      "status": "checked",
+      "trace_sha256": "3298781db5976f62a552cbd98cf2d6ec0d82b7834efb3c26fd425a6bdf2706dc"
+    },
+    {
+      "attempts": 48,
+      "case": "atan-5-unitary",
+      "check_cpu_seconds": 0.014417000000001678,
+      "check_seconds": 0.3128722500000549,
+      "circuit_sha256": "c4dc67661496f7d56ff3b36788c51813e1b6154cafb5e6db022e7d29e0cc96b2",
+      "columns": 1024,
+      "cost": {
+        "counts": {
+          "cx": 433,
+          "h": 152,
+          "s": 76,
+          "sdg": 76,
+          "t": 152,
+          "tdg": 152,
+          "x": 72
+        },
+        "depth": 848,
+        "feedforward": 0,
+        "gates": 1113,
+        "logical_qubits": 19,
+        "measurements": 0,
+        "t": 304,
+        "t_depth": 261
+      },
+      "error_bound": "64430628601/1099511627776",
+      "method": "qualtran",
+      "outcomes": {
+        "accuracy": 36,
+        "checked": 1,
+        "estimated": 11
+      },
+      "parameters": {
+        "parameters": [
+          0,
+          0,
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "nearest"
+        ]
+      },
+      "qasm_sha256": "3ae25b6721c732f1681ab00a6875860950ffe532c03ea21e4beb6b206546b20a",
+      "reasons": {},
+      "search_cpu_seconds": 0.2424260000000018,
+      "search_seconds": 4.849307750000207,
+      "selected": 0,
+      "spec_sha256": "4f8a9560fd61112b19f89b976fb255c640b5c32e440ea0fffe9f4b906aa628cc",
+      "status": "checked",
+      "trace_sha256": "24f0a37a4591a8bb3976df2654cdcf43fdf5be9493da3478f66e192c94bb6f85"
+    },
+    {
+      "attempts": 48,
+      "case": "atan-5-unitary",
+      "check_cpu_seconds": 0.009951999999998407,
+      "check_seconds": 0.15434179100020629,
+      "circuit_sha256": "72f6d8bfa9142e889c8c3036e939631fc5b05352e1f0a857c95fa0469b9aaca5",
+      "columns": 1024,
+      "cost": {
+        "counts": {
+          "cx": 178,
+          "h": 68,
+          "s": 34,
+          "sdg": 34,
+          "t": 68,
+          "tdg": 68
+        },
+        "depth": 354,
+        "feedforward": 0,
+        "gates": 450,
+        "logical_qubits": 17,
+        "measurements": 0,
+        "t": 136,
+        "t_depth": 114
+      },
+      "error_bound": "36504162437/549755813888",
+      "method": "template",
+      "outcomes": {
+        "accuracy": 40,
+        "checked": 1,
+        "estimated": 7
+      },
+      "parameters": {
+        "adder": "ripple",
+        "address_drop": 0,
+        "lookup": "interpolate",
+        "order": [
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "polarity": 0,
+        "precision_drop": 0,
+        "rounding": "compress",
+        "share": true,
+        "slope": 0
+      },
+      "qasm_sha256": "06fd3a131020624292d74c7fc419dda0113ee0c461cd8c52ee2b57b2843724b7",
+      "reasons": {},
+      "search_cpu_seconds": 0.023879000000000872,
+      "search_seconds": 0.45207445799997004,
+      "selected": 25,
+      "spec_sha256": "4f8a9560fd61112b19f89b976fb255c640b5c32e440ea0fffe9f4b906aa628cc",
+      "status": "checked",
+      "trace_sha256": "e0dacc9c89ed343da083f41384c61b21b6ce4793b46d7830bc821a640bd4227b"
+    },
+    {
+      "attempts": 48,
+      "case": "atan-5-unitary",
+      "check_cpu_seconds": 0.011503000000001151,
+      "check_seconds": 0.23481875000015862,
+      "circuit_sha256": "770f4003e3ad00a4ef3089fe101d9d0673adc56ebd96d90da02a24b6ed9c2d90",
+      "columns": 1024,
+      "cost": {
+        "counts": {
+          "cx": 158,
+          "h": 44,
+          "s": 22,
+          "sdg": 22,
+          "t": 44,
+          "tdg": 44
+        },
+        "depth": 303,
+        "feedforward": 0,
+        "gates": 334,
+        "logical_qubits": 15,
+        "measurements": 0,
+        "t": 88,
+        "t_depth": 86
+      },
+      "error_bound": "3078695663/34359738368",
+      "method": "joint",
+      "outcomes": {
+        "accuracy": 31,
+        "checked": 1,
+        "estimated": 16
+      },
+      "parameters": {
+        "adder": "ripple",
+        "address_drop": 2,
+        "lookup": "interpolate",
+        "order": [
+          2,
+          1,
+          0
+        ],
+        "polarity": 0,
+        "precision_drop": 0,
+        "rounding": "sparse",
+        "share": true,
+        "slope": 1
+      },
+      "qasm_sha256": "92b46834426509bb8ae6115e517cb44c56d77f418e1f6344bdab177ce17a64ce",
+      "reasons": {},
+      "search_cpu_seconds": 0.034112000000000364,
+      "search_seconds": 0.5695040420000623,
+      "selected": 23,
+      "spec_sha256": "4f8a9560fd61112b19f89b976fb255c640b5c32e440ea0fffe9f4b906aa628cc",
+      "status": "checked",
+      "trace_sha256": "aac9ea0c9e16c3a127d86ec29c7008f3ae62c4d245e645fc2e554c8e1d441690"
+    },
+    {
+      "attempts": 1,
+      "case": "atan-5-adaptive",
+      "check_cpu_seconds": 0.021528999999997467,
+      "check_seconds": 0.5620067919999201,
+      "circuit_sha256": "5d0b32a9b30bd6c5f3d0f7b4625b8c7100e94ff2c650b3c567c589f17d529079",
+      "columns": 1024,
+      "cost": {
+        "counts": {
+          "cx": 428,
+          "h": 192,
+          "if_cz": 64,
+          "if_x": 64,
+          "measure": 64,
+          "s": 64,
+          "t": 128,
+          "tdg": 128,
+          "x": 126
+        },
+        "depth": 975,
+        "feedforward": 128,
+        "gates": 1258,
+        "logical_qubits": 20,
+        "measurements": 64,
+        "t": 256,
+        "t_depth": 228
+      },
+      "error_bound": "64430628601/1099511627776",
+      "method": "released",
+      "outcomes": {
+        "checked": 1
+      },
+      "parameters": {
+        "parameters": []
+      },
+      "qasm_sha256": "80745c47d1cf9e6103e43a31be07044070d0f57b7b1fb27dfbafc3adaac4b79f",
+      "reasons": {},
+      "search_cpu_seconds": 0.023738999999999066,
+      "search_seconds": 0.39256345800004055,
+      "selected": 0,
+      "spec_sha256": "38466e8113be06bf419ccb07b80110ba4660985a095c169bb944d0cdaca1ec52",
+      "status": "checked",
+      "trace_sha256": "150b3db8cedf11441a046a44c1eb91d75e2fa42b50b59f5624b35dcf7f3fd869"
+    },
+    {
+      "attempts": 48,
+      "case": "atan-5-adaptive",
+      "check_cpu_seconds": 0.015710999999999586,
+      "check_seconds": 0.2919396670004062,
+      "circuit_sha256": "15c8288f3d81f4dcc1f10343fae1e95ab38d734fe8fc6be6d54f408980d5501d",
+      "columns": 1024,
+      "cost": {
+        "counts": {
+          "cx": 338,
+          "h": 126,
+          "if_cz": 42,
+          "if_x": 42,
+          "measure": 42,
+          "s": 42,
+          "t": 84,
+          "tdg": 84,
+          "x": 62
+        },
+        "depth": 701,
+        "feedforward": 84,
+        "gates": 862,
+        "logical_qubits": 25,
+        "measurements": 42,
+        "t": 168,
+        "t_depth": 155
+      },
+      "error_bound": "64430628601/1099511627776",
+      "method": "selectswap",
+      "outcomes": {
+        "accuracy": 36,
+        "checked": 1,
+        "estimated": 11
+      },
+      "parameters": {
+        "parameters": [
+          0,
+          0,
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "nearest"
+        ]
+      },
+      "qasm_sha256": "e159e0d32bd54a1476f3cd9f4166a22bcdecffe2deb793d6607c06e1d8a4c49b",
+      "reasons": {},
+      "search_cpu_seconds": 0.05156600000000111,
+      "search_seconds": 0.9832392499997695,
+      "selected": 0,
+      "spec_sha256": "38466e8113be06bf419ccb07b80110ba4660985a095c169bb944d0cdaca1ec52",
+      "status": "checked",
+      "trace_sha256": "ff6b55633f393fc8cb180cebb64bf950c043a4fc6c2b0e0eb6899046a329f2dc"
+    },
+    {
+      "attempts": 48,
+      "case": "atan-5-adaptive",
+      "check_cpu_seconds": 0.015604999999997204,
+      "check_seconds": 0.2171461249999993,
+      "circuit_sha256": "5db8ba456e3a434de76eb30894e26e671ee2f360a55a8ef7c62e9524daf0a2c9",
+      "columns": 1024,
+      "cost": {
+        "counts": {
+          "cx": 281,
+          "h": 114,
+          "if_cz": 38,
+          "if_x": 38,
+          "measure": 38,
+          "s": 38,
+          "t": 76,
+          "tdg": 76,
+          "x": 72
+        },
+        "depth": 598,
+        "feedforward": 76,
+        "gates": 771,
+        "logical_qubits": 19,
+        "measurements": 38,
+        "t": 152,
+        "t_depth": 132
+      },
+      "error_bound": "64430628601/1099511627776",
+      "method": "qualtran",
+      "outcomes": {
+        "accuracy": 36,
+        "checked": 1,
+        "estimated": 11
+      },
+      "parameters": {
+        "parameters": [
+          0,
+          0,
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "nearest"
+        ]
+      },
+      "qasm_sha256": "fb9ee85695afdfa0dec7def008c939d3d43bded74f0447796ee132875dd89e5b",
+      "reasons": {},
+      "search_cpu_seconds": 0.23035299999999737,
+      "search_seconds": 4.09294487499983,
+      "selected": 0,
+      "spec_sha256": "38466e8113be06bf419ccb07b80110ba4660985a095c169bb944d0cdaca1ec52",
+      "status": "checked",
+      "trace_sha256": "d18288598e5255a1ec36f25a6a70ac6364833d89fc9d293b0e4af1931d9e2e9a"
+    },
+    {
+      "attempts": 48,
+      "case": "atan-5-adaptive",
+      "check_cpu_seconds": 0.010156999999999528,
+      "check_seconds": 0.010839125000075,
+      "circuit_sha256": "8f6d4a7eb010fe17f45d16448bcc55c4fec6707435813a88e73b0e1f0dfb7e24",
+      "columns": 1024,
+      "cost": {
+        "counts": {
+          "cx": 153,
+          "h": 62,
+          "if_cz": 14,
+          "if_x": 14,
+          "measure": 14,
+          "s": 24,
+          "sdg": 10,
+          "t": 48,
+          "tdg": 48
+        },
+        "depth": 298,
+        "feedforward": 28,
+        "gates": 387,
+        "logical_qubits": 18,
+        "measurements": 14,
+        "t": 96,
+        "t_depth": 80
+      },
+      "error_bound": "64430628601/1099511627776",
+      "method": "template",
+      "outcomes": {
+        "accuracy": 40,
+        "checked": 1,
+        "estimated": 7
+      },
+      "parameters": {
+        "adder": "carry",
+        "address_drop": 0,
+        "lookup": "interpolate",
+        "order": [
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "polarity": 0,
+        "precision_drop": 0,
+        "rounding": "sparse",
+        "share": true,
+        "slope": 0
+      },
+      "qasm_sha256": "ab41f44d85622a0a9a1543ed5090abe5012051c93a253791512319293d00384c",
+      "reasons": {},
+      "search_cpu_seconds": 0.02281200000000183,
+      "search_seconds": 0.3755947079998805,
+      "selected": 2,
+      "spec_sha256": "38466e8113be06bf419ccb07b80110ba4660985a095c169bb944d0cdaca1ec52",
+      "status": "checked",
+      "trace_sha256": "328a41e0f53f188ddfe0792d7af0a8f61ad62b6add2e367fe2420044de6621d1"
+    },
+    {
+      "attempts": 48,
+      "case": "atan-5-adaptive",
+      "check_cpu_seconds": 0.010168999999997652,
+      "check_seconds": 0.10019533299964678,
+      "circuit_sha256": "816f518ed90617ae82ccf3f28504f326e32cced6e11af96ce0ad6e50eb454349",
+      "columns": 1024,
+      "cost": {
+        "counts": {
+          "cx": 124,
+          "h": 34,
+          "if_cz": 10,
+          "if_x": 10,
+          "measure": 10,
+          "s": 12,
+          "sdg": 2,
+          "t": 24,
+          "tdg": 24
+        },
+        "depth": 206,
+        "feedforward": 20,
+        "gates": 250,
+        "logical_qubits": 18,
+        "measurements": 10,
+        "t": 48,
+        "t_depth": 46
+      },
+      "error_bound": "3078695663/34359738368",
+      "method": "joint",
+      "outcomes": {
+        "accuracy": 31,
+        "checked": 1,
+        "estimated": 16
+      },
+      "parameters": {
+        "adder": "carry",
+        "address_drop": 2,
+        "lookup": "interpolate",
+        "order": [
+          1,
+          2,
+          0
+        ],
+        "polarity": 0,
+        "precision_drop": 0,
+        "rounding": "sparse",
+        "share": true,
+        "slope": 1
+      },
+      "qasm_sha256": "38b7e46d394c60423f98b0f7da0e814305006e6a7df9fa7ad6d3b19ce03b4425",
+      "reasons": {},
+      "search_cpu_seconds": 0.029804999999999637,
+      "search_seconds": 0.5796865000002072,
+      "selected": 46,
+      "spec_sha256": "38466e8113be06bf419ccb07b80110ba4660985a095c169bb944d0cdaca1ec52",
+      "status": "checked",
+      "trace_sha256": "52c6968ec1511f809886a31aa15e45005d5215262e46694717f45193cc896c96"
+    },
+    {
+      "attempts": 1,
+      "case": "atan-7-unitary",
+      "check_cpu_seconds": 0.08780199999999994,
+      "check_seconds": 1.2930011250000462,
+      "circuit_sha256": "846aa0db3f3647029421c3cdc88af3904d1c1481440016ea7a2d1eb07204f1bb",
+      "columns": 16384,
+      "cost": {
+        "counts": {
+          "cx": 2810,
+          "h": 1032,
+          "s": 516,
+          "sdg": 516,
+          "t": 1032,
+          "tdg": 1032,
+          "x": 510
+        },
+        "depth": 5778,
+        "feedforward": 0,
+        "gates": 7448,
+        "logical_qubits": 28,
+        "measurements": 0,
+        "t": 2064,
+        "t_depth": 1811
+      },
+      "error_bound": "16515401621/1099511627776",
+      "method": "released",
+      "outcomes": {
+        "checked": 1
+      },
+      "parameters": {
+        "parameters": []
+      },
+      "qasm_sha256": "b86ef7a12e674784d8853696858bf1d9a1801c7ef4bcbba77c4b5f46a2285792",
+      "reasons": {},
+      "search_cpu_seconds": 0.11559399999999798,
+      "search_seconds": 1.8875443329998234,
+      "selected": 0,
+      "spec_sha256": "dda558719bcef21a10995b58402678d25a6d7b08f7e4654c4651a56a4de997bc",
+      "status": "checked",
+      "trace_sha256": "5aa2b403d5c4dc2332318cb5b407be5d0b73e27ee3d3112e39bb51a1737b5db3"
+    },
+    {
+      "attempts": 48,
+      "case": "atan-7-unitary",
+      "check_cpu_seconds": 0.056072000000000344,
+      "check_seconds": 0.6343815840000389,
+      "circuit_sha256": "d4fb36a33f31886f9147982325d818f3a8cc0c8b2091536f001be5378d089da0",
+      "columns": 16384,
+      "cost": {
+        "counts": {
+          "cx": 1790,
+          "h": 576,
+          "s": 288,
+          "sdg": 288,
+          "t": 576,
+          "tdg": 576,
+          "x": 254
+        },
+        "depth": 3473,
+        "feedforward": 0,
+        "gates": 4348,
+        "logical_qubits": 35,
+        "measurements": 0,
+        "t": 1152,
+        "t_depth": 1024
+      },
+      "error_bound": "1560801689/68719476736",
+      "method": "selectswap",
+      "outcomes": {
+        "accuracy": 38,
+        "checked": 1,
+        "estimated": 9
+      },
+      "parameters": {
+        "parameters": [
+          0,
+          0,
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "sparse"
+        ]
+      },
+      "qasm_sha256": "02642c4ff5286649b3d3e143e32916ca989d71b2786102938de0d5e68c8ec2e1",
+      "reasons": {},
+      "search_cpu_seconds": 0.18428099999999858,
+      "search_seconds": 2.8501540829997793,
+      "selected": 1,
+      "spec_sha256": "dda558719bcef21a10995b58402678d25a6d7b08f7e4654c4651a56a4de997bc",
+      "status": "checked",
+      "trace_sha256": "d622beefc45ca085ba33a3c3ab4a9d4b69474700783d60aa9b7823fd8a91304b"
+    },
+    {
+      "attempts": 48,
+      "case": "atan-7-unitary",
+      "check_cpu_seconds": 0.06211799999999812,
+      "check_seconds": 1.281387999999879,
+      "circuit_sha256": "8fcf75e11b31623c3bae005617b9e5d0a220d352452bef23dfc62e491fe6c906",
+      "columns": 16384,
+      "cost": {
+        "counts": {
+          "cx": 1545,
+          "h": 504,
+          "s": 252,
+          "sdg": 252,
+          "t": 504,
+          "tdg": 504,
+          "x": 244
+        },
+        "depth": 2918,
+        "feedforward": 0,
+        "gates": 3805,
+        "logical_qubits": 27,
+        "measurements": 0,
+        "t": 1008,
+        "t_depth": 863
+      },
+      "error_bound": "1560801689/68719476736",
+      "method": "qualtran",
+      "outcomes": {
+        "accuracy": 38,
+        "checked": 1,
+        "estimated": 9
+      },
+      "parameters": {
+        "parameters": [
+          0,
+          0,
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "sparse"
+        ]
+      },
+      "qasm_sha256": "de4f2833938d08c8297dde7ca07bcab12b78be4f1f2dc0825e712d8d1cfb1cdd",
+      "reasons": {},
+      "search_cpu_seconds": 0.9271239999999992,
+      "search_seconds": 15.659780874999797,
+      "selected": 1,
+      "spec_sha256": "dda558719bcef21a10995b58402678d25a6d7b08f7e4654c4651a56a4de997bc",
+      "status": "checked",
+      "trace_sha256": "a40bd0d79eaa29e10e12acaa6294b9e0a46ae9e0ed5424ad090dc13995a4d012"
+    },
+    {
+      "attempts": 48,
+      "case": "atan-7-unitary",
+      "check_cpu_seconds": 0.04006700000000052,
+      "check_seconds": 0.5677776670004278,
+      "circuit_sha256": "dff0ad834711aa667f8f59d5a3b6524a320cc644b11a8eb0a225f2fbc918d3e8",
+      "columns": 16384,
+      "cost": {
+        "counts": {
+          "cx": 786,
+          "h": 276,
+          "s": 138,
+          "sdg": 138,
+          "t": 276,
+          "tdg": 276
+        },
+        "depth": 1416,
+        "feedforward": 0,
+        "gates": 1890,
+        "logical_qubits": 25,
+        "measurements": 0,
+        "t": 552,
+        "t_depth": 444
+      },
+      "error_bound": "1560801689/68719476736",
+      "method": "template",
+      "outcomes": {
+        "accuracy": 39,
+        "checked": 1,
+        "estimated": 8
+      },
+      "parameters": {
+        "adder": "ripple",
+        "address_drop": 0,
+        "lookup": "interpolate",
+        "order": [
+          6,
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "polarity": 0,
+        "precision_drop": 0,
+        "rounding": "compress",
+        "share": true,
+        "slope": 0
+      },
+      "qasm_sha256": "cdfa2e9f391507cbe42d56d74fdf162d601b1f948f416c7d8824d39c61dff588",
+      "reasons": {},
+      "search_cpu_seconds": 0.12434800000000124,
+      "search_seconds": 2.2482536669999718,
+      "selected": 25,
+      "spec_sha256": "dda558719bcef21a10995b58402678d25a6d7b08f7e4654c4651a56a4de997bc",
+      "status": "checked",
+      "trace_sha256": "a85a7c3f6ba4da041b7d09b13e19d734939e3d2fcbdac265ceee5a311c3286bd"
+    },
+    {
+      "attempts": 48,
+      "case": "atan-7-unitary",
+      "check_cpu_seconds": 0.04049599999999742,
+      "check_seconds": 0.9422772500001884,
+      "circuit_sha256": "a0f1bda7639032c26b3c8a84d89b1f26d07356a54673ba58a111c1b7d6cd4c0d",
+      "columns": 16384,
+      "cost": {
+        "counts": {
+          "cx": 549,
+          "h": 180,
+          "s": 90,
+          "sdg": 90,
+          "t": 180,
+          "tdg": 180
+        },
+        "depth": 986,
+        "feedforward": 0,
+        "gates": 1269,
+        "logical_qubits": 24,
+        "measurements": 0,
+        "t": 360,
+        "t_depth": 299
+      },
+      "error_bound": "1560801689/68719476736",
+      "method": "joint",
+      "outcomes": {
+        "accuracy": 35,
+        "checked": 1,
+        "estimated": 12
+      },
+      "parameters": {
+        "adder": "ripple",
+        "address_drop": 1,
+        "lookup": "interpolate",
+        "order": [
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "polarity": 0,
+        "precision_drop": 0,
+        "rounding": "compress",
+        "share": true,
+        "slope": 1
+      },
+      "qasm_sha256": "4bc758d997c2acd50e6b0ff88e100261b4c9b9db58a95e31bd07bcd35e76067d",
+      "reasons": {},
+      "search_cpu_seconds": 0.13916299999999993,
+      "search_seconds": 2.6240564579998136,
+      "selected": 33,
+      "spec_sha256": "dda558719bcef21a10995b58402678d25a6d7b08f7e4654c4651a56a4de997bc",
+      "status": "checked",
+      "trace_sha256": "610409741c4a22dac0dd72f03d0e9dd9bccb79ebaa8adc55014d054da383d2e5"
+    },
+    {
+      "attempts": 1,
+      "case": "atan-7-adaptive",
+      "check_cpu_seconds": 0.08157299999999879,
+      "check_seconds": 1.7207581669999854,
+      "circuit_sha256": "3697030fe2e90f0f30385ad3ccfa1123150aac0df89cbe59c6f209dbbe9842ae",
+      "columns": 16384,
+      "cost": {
+        "counts": {
+          "cx": 1778,
+          "h": 774,
+          "if_cz": 258,
+          "if_x": 258,
+          "measure": 258,
+          "s": 258,
+          "t": 516,
+          "tdg": 516,
+          "x": 510
+        },
+        "depth": 3973,
+        "feedforward": 516,
+        "gates": 5126,
+        "logical_qubits": 28,
+        "measurements": 258,
+        "t": 1032,
+        "t_depth": 908
+      },
+      "error_bound": "16515401621/1099511627776",
+      "method": "released",
+      "outcomes": {
+        "checked": 1
+      },
+      "parameters": {
+        "parameters": []
+      },
+      "qasm_sha256": "8cc0888bf457f107bf80d4ee0cbe082e43cd85391eb845f8801266e023ded0a5",
+      "reasons": {},
+      "search_cpu_seconds": 0.0855390000000007,
+      "search_seconds": 1.4692687920000935,
+      "selected": 0,
+      "spec_sha256": "a465a4a2b2f84591f467e90df5125eddfc601715be9ad606e90356642e814e38",
+      "status": "checked",
+      "trace_sha256": "3765860997a059f66e162e012d4a20c9891c84cd6f04a9483e8760f78e9251d5"
+    },
+    {
+      "attempts": 48,
+      "case": "atan-7-adaptive",
+      "check_cpu_seconds": 0.05887300000000195,
+      "check_seconds": 1.571331999999984,
+      "circuit_sha256": "36e7b65b9193dc351f368f33e8ec7283bce0831e9b81f04113b7a1759baec6b5",
+      "columns": 16384,
+      "cost": {
+        "counts": {
+          "cx": 1214,
+          "h": 432,
+          "if_cz": 144,
+          "if_x": 144,
+          "measure": 144,
+          "s": 144,
+          "t": 288,
+          "tdg": 288,
+          "x": 254
+        },
+        "depth": 2445,
+        "feedforward": 288,
+        "gates": 3052,
+        "logical_qubits": 35,
+        "measurements": 144,
+        "t": 576,
+        "t_depth": 515
+      },
+      "error_bound": "1560801689/68719476736",
+      "method": "selectswap",
+      "outcomes": {
+        "accuracy": 38,
+        "checked": 1,
+        "estimated": 9
+      },
+      "parameters": {
+        "parameters": [
+          0,
+          0,
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "sparse"
+        ]
+      },
+      "qasm_sha256": "331c519542857fa7f659fcf483c8f0876b373eb335127d58dc6df8857ad2b22a",
+      "reasons": {},
+      "search_cpu_seconds": 0.1557220000000008,
+      "search_seconds": 3.3612957079999433,
+      "selected": 1,
+      "spec_sha256": "a465a4a2b2f84591f467e90df5125eddfc601715be9ad606e90356642e814e38",
+      "status": "checked",
+      "trace_sha256": "26b505bbda4f4844fce226357b378388648d8dc31a140a2834c0a749e53ff36a"
+    },
+    {
+      "attempts": 48,
+      "case": "atan-7-adaptive",
+      "check_cpu_seconds": 0.049925000000001774,
+      "check_seconds": 0.9540902909998294,
+      "circuit_sha256": "c92ab69f805df4b4dd8650d16c0084f70a34ae6a630dfe61cbe98df5146618c1",
+      "columns": 16384,
+      "cost": {
+        "counts": {
+          "cx": 1041,
+          "h": 378,
+          "if_cz": 126,
+          "if_x": 126,
+          "measure": 126,
+          "s": 126,
+          "t": 252,
+          "tdg": 252,
+          "x": 244
+        },
+        "depth": 2084,
+        "feedforward": 252,
+        "gates": 2671,
+        "logical_qubits": 27,
+        "measurements": 126,
+        "t": 504,
+        "t_depth": 434
+      },
+      "error_bound": "1560801689/68719476736",
+      "method": "qualtran",
+      "outcomes": {
+        "accuracy": 38,
+        "checked": 1,
+        "estimated": 9
+      },
+      "parameters": {
+        "parameters": [
+          0,
+          0,
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "sparse"
+        ]
+      },
+      "qasm_sha256": "3492ba7ab0b50ab06a240c89f9caacc2d274be714392eec794c2cab6836d27d9",
+      "reasons": {},
+      "search_cpu_seconds": 1.173444,
+      "search_seconds": 25.400109375000284,
+      "selected": 1,
+      "spec_sha256": "a465a4a2b2f84591f467e90df5125eddfc601715be9ad606e90356642e814e38",
+      "status": "checked",
+      "trace_sha256": "7d776b7c21db3b698174749044ecd4ad3869698678fe90577d77c79087a84a65"
+    },
+    {
+      "attempts": 48,
+      "case": "atan-7-adaptive",
+      "check_cpu_seconds": 0.034397999999999485,
+      "check_seconds": 0.6390160000000833,
+      "circuit_sha256": "806fef34e8a764525aa2f30577fa3e103a76cf4ab31fc2c063e2ebbdc844e430",
+      "columns": 16384,
+      "cost": {
+        "counts": {
+          "cx": 618,
+          "h": 234,
+          "if_cz": 42,
+          "if_x": 42,
+          "measure": 42,
+          "s": 96,
+          "sdg": 54,
+          "t": 192,
+          "tdg": 192
+        },
+        "depth": 1142,
+        "feedforward": 84,
+        "gates": 1512,
+        "logical_qubits": 25,
+        "measurements": 42,
+        "t": 384,
+        "t_depth": 311
+      },
+      "error_bound": "1560801689/68719476736",
+      "method": "template",
+      "outcomes": {
+        "accuracy": 39,
+        "checked": 1,
+        "estimated": 8
+      },
+      "parameters": {
+        "adder": "ripple",
+        "address_drop": 0,
+        "lookup": "interpolate",
+        "order": [
+          6,
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "polarity": 0,
+        "precision_drop": 0,
+        "rounding": "compress",
+        "share": true,
+        "slope": 0
+      },
+      "qasm_sha256": "9754eb7c879aa17f25676ec3bb262d61cf0546c53113e521bd1e0f902779221c",
+      "reasons": {},
+      "search_cpu_seconds": 0.10844499999999968,
+      "search_seconds": 2.0945834170001945,
+      "selected": 25,
+      "spec_sha256": "a465a4a2b2f84591f467e90df5125eddfc601715be9ad606e90356642e814e38",
+      "status": "checked",
+      "trace_sha256": "66d4f31813d1ac185da31af66c091a7ac2bd0dbada3c2fe04d139b310b748883"
+    },
+    {
+      "attempts": 48,
+      "case": "atan-7-adaptive",
+      "check_cpu_seconds": 0.03004900000000177,
+      "check_seconds": 0.49941195800010973,
+      "circuit_sha256": "f0ee19b45163dbe9079fcbc0e179b869a4f04df9a079ef11fe4f93aafa53aa92",
+      "columns": 16384,
+      "cost": {
+        "counts": {
+          "cx": 427,
+          "h": 146,
+          "if_cz": 34,
+          "if_x": 34,
+          "measure": 34,
+          "s": 56,
+          "sdg": 22,
+          "t": 112,
+          "tdg": 112
+        },
+        "depth": 737,
+        "feedforward": 68,
+        "gates": 977,
+        "logical_qubits": 26,
+        "measurements": 34,
+        "t": 224,
+        "t_depth": 184
+      },
+      "error_bound": "1560801689/68719476736",
+      "method": "joint",
+      "outcomes": {
+        "accuracy": 35,
+        "checked": 1,
+        "estimated": 12
+      },
+      "parameters": {
+        "adder": "carry",
+        "address_drop": 1,
+        "lookup": "interpolate",
+        "order": [
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "polarity": 0,
+        "precision_drop": 0,
+        "rounding": "sparse",
+        "share": true,
+        "slope": 1
+      },
+      "qasm_sha256": "25fc007a5b6e351cb6959298c73a2da73a280cbefd53e8e977c5491c3a99e3b8",
+      "reasons": {},
+      "search_cpu_seconds": 0.11828900000000075,
+      "search_seconds": 2.054124249999859,
+      "selected": 11,
+      "spec_sha256": "a465a4a2b2f84591f467e90df5125eddfc601715be9ad606e90356642e814e38",
+      "status": "checked",
+      "trace_sha256": "bf911d1cdc3a9101b20ac25067a3ab44fd144d1984f16dc54c70ed8920609b87"
+    },
+    {
+      "attempts": 1,
+      "case": "atan-8-unitary",
+      "check_cpu_seconds": 0.20148600000000272,
+      "check_seconds": 4.292267333000382,
+      "circuit_sha256": "1f586e5e84ec827ac6c14922caaa1a1268a3dce6c07588254dc7b8e3b0a3120e",
+      "columns": 65536,
+      "cost": {
+        "counts": {
+          "cx": 5706,
+          "h": 2060,
+          "s": 1030,
+          "sdg": 1030,
+          "t": 2060,
+          "tdg": 2060,
+          "x": 1022
+        },
+        "depth": 11627,
+        "feedforward": 0,
+        "gates": 14968,
+        "logical_qubits": 32,
+        "measurements": 0,
+        "t": 4120,
+        "t_depth": 3610
+      },
+      "error_bound": "8067514721/1099511627776",
+      "method": "released",
+      "outcomes": {
+        "checked": 1
+      },
+      "parameters": {
+        "parameters": []
+      },
+      "qasm_sha256": "004acd61678185242849f96bbb57a30118d3f84f15ae3d113afa3e390766a248",
+      "reasons": {},
+      "search_cpu_seconds": 0.24680100000000138,
+      "search_seconds": 5.118293458000153,
+      "selected": 0,
+      "spec_sha256": "cdc03632aa0a166c80ea56fb16e25c4782c06b025c1311a46ae728a1a83f7905",
+      "status": "checked",
+      "trace_sha256": "b64423e5397b1238602bef2469f67967ce80fb0242e69eccabeba6035cdd3c6b"
+    },
+    {
+      "attempts": 48,
+      "case": "atan-8-unitary",
+      "check_cpu_seconds": 0.11404499999999729,
+      "check_seconds": 1.6899824580000313,
+      "circuit_sha256": "270e2d060bca152b8c0d95227c62bed6d25e1f5374988f451ed207c84d1b2149",
+      "columns": 65536,
+      "cost": {
+        "counts": {
+          "cx": 3424,
+          "h": 1100,
+          "s": 550,
+          "sdg": 550,
+          "t": 1100,
+          "tdg": 1100,
+          "x": 510
+        },
+        "depth": 6616,
+        "feedforward": 0,
+        "gates": 8334,
+        "logical_qubits": 40,
+        "measurements": 0,
+        "t": 2200,
+        "t_depth": 1943
+      },
+      "error_bound": "4752109793/274877906944",
+      "method": "selectswap",
+      "outcomes": {
+        "accuracy": 22,
+        "checked": 1,
+        "estimated": 25
+      },
+      "parameters": {
+        "parameters": [
+          0,
+          0,
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "sparse"
+        ]
+      },
+      "qasm_sha256": "75bbb5d1975bb4f49fe20e63ebcec3d384960076ce378f3247b59ee12968e39c",
+      "reasons": {},
+      "search_cpu_seconds": 0.8386770000000006,
+      "search_seconds": 14.53215470799978,
+      "selected": 1,
+      "spec_sha256": "cdc03632aa0a166c80ea56fb16e25c4782c06b025c1311a46ae728a1a83f7905",
+      "status": "checked",
+      "trace_sha256": "ac1fb62bcc76cd2fc074a22d7f3ffc67b7fdda65e812fa728f4f7e752784605a"
+    },
+    {
+      "attempts": 48,
+      "case": "atan-8-unitary",
+      "check_cpu_seconds": 0.0880989999999997,
+      "check_seconds": 1.5563918749999175,
+      "circuit_sha256": "c06eaf7bacbb25ac434ac96df99eaef7c98dbf0c75c928c3e087345d420041e5",
+      "columns": 65536,
+      "cost": {
+        "counts": {
+          "cx": 1795,
+          "h": 572,
+          "s": 286,
+          "sdg": 286,
+          "t": 572,
+          "tdg": 572,
+          "x": 276
+        },
+        "depth": 3403,
+        "feedforward": 0,
+        "gates": 4359,
+        "logical_qubits": 31,
+        "measurements": 0,
+        "t": 1144,
+        "t_depth": 994
+      },
+      "error_bound": "19249621739/1099511627776",
+      "method": "qualtran",
+      "outcomes": {
+        "accuracy": 22,
+        "checked": 1,
+        "estimated": 25
+      },
+      "parameters": {
+        "parameters": [
+          0,
+          1,
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "sparse"
+        ]
+      },
+      "qasm_sha256": "59b8fdecd8dfd4064ccc7e0050229026fb9d8f005c61d11c94e86ed93706ea51",
+      "reasons": {},
+      "search_cpu_seconds": 5.379396,
+      "search_seconds": 119.70469141700005,
+      "selected": 5,
+      "spec_sha256": "cdc03632aa0a166c80ea56fb16e25c4782c06b025c1311a46ae728a1a83f7905",
+      "status": "checked",
+      "trace_sha256": "7a0b6884ed5fb333d3afb22362a9c9878458f99709b2295e4bf3c1dddb2b975c"
+    },
+    {
+      "attempts": 48,
+      "case": "atan-8-unitary",
+      "check_cpu_seconds": 0.07322400000000329,
+      "check_seconds": 1.3427799579999373,
+      "circuit_sha256": "87ce05fc19897ff4e2fc5178b5d0896fb1fa867a008eb3560269e051af8c48d2",
+      "columns": 65536,
+      "cost": {
+        "counts": {
+          "cx": 916,
+          "h": 312,
+          "s": 156,
+          "sdg": 156,
+          "t": 312,
+          "tdg": 312
+        },
+        "depth": 1633,
+        "feedforward": 0,
+        "gates": 2164,
+        "logical_qubits": 28,
+        "measurements": 0,
+        "t": 624,
+        "t_depth": 510
+      },
+      "error_bound": "4752109793/274877906944",
+      "method": "template",
+      "outcomes": {
+        "accuracy": 23,
+        "checked": 1,
+        "estimated": 24
+      },
+      "parameters": {
+        "adder": "ripple",
+        "address_drop": 1,
+        "lookup": "interpolate",
+        "order": [
+          6,
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "polarity": 0,
+        "precision_drop": 0,
+        "rounding": "compress",
+        "share": true,
+        "slope": 0
+      },
+      "qasm_sha256": "a1ebf6636b6b6b234b8a0883b6bed12143f22ea49c8a8dc9d5b34dca7e223833",
+      "reasons": {},
+      "search_cpu_seconds": 0.4920240000000007,
+      "search_seconds": 11.076223333999678,
+      "selected": 33,
+      "spec_sha256": "cdc03632aa0a166c80ea56fb16e25c4782c06b025c1311a46ae728a1a83f7905",
+      "status": "checked",
+      "trace_sha256": "7fe2d091362596a1c45fc635a54923d8ea92eb35ff9aec212fede94ff5c865b0"
+    },
+    {
+      "attempts": 48,
+      "case": "atan-8-unitary",
+      "check_cpu_seconds": 0.07848800000000011,
+      "check_seconds": 1.682038250000005,
+      "circuit_sha256": "87d699192d8acbb271a3295baabb90b34feb382996c854e0ab407e368b5904bc",
+      "columns": 65536,
+      "cost": {
+        "counts": {
+          "cx": 855,
+          "h": 316,
+          "s": 158,
+          "sdg": 158,
+          "t": 316,
+          "tdg": 316
+        },
+        "depth": 1606,
+        "feedforward": 0,
+        "gates": 2119,
+        "logical_qubits": 28,
+        "measurements": 0,
+        "t": 632,
+        "t_depth": 510
+      },
+      "error_bound": "19249621739/1099511627776",
+      "method": "joint",
+      "outcomes": {
+        "accuracy": 23,
+        "checked": 1,
+        "estimated": 24
+      },
+      "parameters": {
+        "adder": "ripple",
+        "address_drop": 1,
+        "lookup": "interpolate",
+        "order": [
+          6,
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "polarity": 0,
+        "precision_drop": 0,
+        "rounding": "compress",
+        "share": true,
+        "slope": 1
+      },
+      "qasm_sha256": "ea07ae5771563e6a673fb3b2da1f204ec6c164e1cc7c9433a77435f0414a0639",
+      "reasons": {},
+      "search_cpu_seconds": 0.4468090000000018,
+      "search_seconds": 9.999935290999929,
+      "selected": 33,
+      "spec_sha256": "cdc03632aa0a166c80ea56fb16e25c4782c06b025c1311a46ae728a1a83f7905",
+      "status": "checked",
+      "trace_sha256": "9b049e36753842713ed861c9e9d5f88c1ba73e99a4b9505ba4df2a703e624f82"
+    },
+    {
+      "attempts": 1,
+      "case": "atan-8-adaptive",
+      "check_cpu_seconds": 0.3459830000000004,
+      "check_seconds": 6.825431041999764,
+      "circuit_sha256": "5862d0494e1bc81ff386076e4105ace4bacb953e40944404a22084eb85eb7bdd",
+      "columns": 65536,
+      "cost": {
+        "counts": {
+          "cx": 3646,
+          "h": 1545,
+          "if_cz": 515,
+          "if_x": 515,
+          "measure": 515,
+          "s": 515,
+          "t": 1030,
+          "tdg": 1030,
+          "x": 1022
+        },
+        "depth": 8025,
+        "feedforward": 1030,
+        "gates": 10333,
+        "logical_qubits": 32,
+        "measurements": 515,
+        "t": 2060,
+        "t_depth": 1808
+      },
+      "error_bound": "8067514721/1099511627776",
+      "method": "released",
+      "outcomes": {
+        "checked": 1
+      },
+      "parameters": {
+        "parameters": []
+      },
+      "qasm_sha256": "67127d64f36438fb98ac86ce2bd078efd3bb680012ec1e8132ff82470804a708",
+      "reasons": {},
+      "search_cpu_seconds": 0.20145300000000077,
+      "search_seconds": 4.015116209000098,
+      "selected": 0,
+      "spec_sha256": "e66610659e1484e29556d4fa8334f745126d216e16e80cad22ee233b49d09c73",
+      "status": "checked",
+      "trace_sha256": "75d95b296836defb52f7e4de965c6af9205a2fcdbc6b0178278ee88580453203"
+    },
+    {
+      "attempts": 48,
+      "case": "atan-8-adaptive",
+      "check_cpu_seconds": 0.1965900000000005,
+      "check_seconds": 3.5441222500003278,
+      "circuit_sha256": "9e751c85d3e1abab3dbf10d8e04d1642202b40569bb9704b653cdac93a8ed42f",
+      "columns": 65536,
+      "cost": {
+        "counts": {
+          "cx": 2324,
+          "h": 825,
+          "if_cz": 275,
+          "if_x": 275,
+          "measure": 275,
+          "s": 275,
+          "t": 550,
+          "tdg": 550,
+          "x": 510
+        },
+        "depth": 4669,
+        "feedforward": 550,
+        "gates": 5859,
+        "logical_qubits": 40,
+        "measurements": 275,
+        "t": 1100,
+        "t_depth": 975
+      },
+      "error_bound": "4752109793/274877906944",
+      "method": "selectswap",
+      "outcomes": {
+        "accuracy": 22,
+        "checked": 1,
+        "estimated": 25
+      },
+      "parameters": {
+        "parameters": [
+          0,
+          0,
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "sparse"
+        ]
+      },
+      "qasm_sha256": "ed3388b2d71dfc61e6c56858b8744ab53323df9b77490c4ced7d660c3c107b55",
+      "reasons": {},
+      "search_cpu_seconds": 0.577494999999999,
+      "search_seconds": 10.25183112500008,
+      "selected": 1,
+      "spec_sha256": "e66610659e1484e29556d4fa8334f745126d216e16e80cad22ee233b49d09c73",
+      "status": "checked",
+      "trace_sha256": "93747100e836f1bde1101cb77c89c3499c785d5e1dafe1ac5d5325bdd4f8db10"
+    },
+    {
+      "attempts": 48,
+      "case": "atan-8-adaptive",
+      "check_cpu_seconds": 0.07915200000000056,
+      "check_seconds": 1.6406849999998485,
+      "circuit_sha256": "a9920b09085631b6299041430c11a645a6d2c460ae2b97466453594093a3aeb3",
+      "columns": 65536,
+      "cost": {
+        "counts": {
+          "cx": 1223,
+          "h": 429,
+          "if_cz": 143,
+          "if_x": 143,
+          "measure": 143,
+          "s": 143,
+          "t": 286,
+          "tdg": 286,
+          "x": 276
+        },
+        "depth": 2428,
+        "feedforward": 286,
+        "gates": 3072,
+        "logical_qubits": 31,
+        "measurements": 143,
+        "t": 572,
+        "t_depth": 500
+      },
+      "error_bound": "19249621739/1099511627776",
+      "method": "qualtran",
+      "outcomes": {
+        "accuracy": 22,
+        "checked": 1,
+        "estimated": 25
+      },
+      "parameters": {
+        "parameters": [
+          0,
+          1,
+          0,
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "sparse"
+        ]
+      },
+      "qasm_sha256": "83cb2d1c0f93eccdfd7307317d0ed98d6d84282c032eae7455aaf4eee968f26e",
+      "reasons": {},
+      "search_cpu_seconds": 4.563125999999997,
+      "search_seconds": 79.89832754100007,
+      "selected": 5,
+      "spec_sha256": "e66610659e1484e29556d4fa8334f745126d216e16e80cad22ee233b49d09c73",
+      "status": "checked",
+      "trace_sha256": "df4c08c264359ed721a17afbc91db8c21da7f5a99ed78b7c4d109f6f90b6d1f8"
+    },
+    {
+      "attempts": 48,
+      "case": "atan-8-adaptive",
+      "check_cpu_seconds": 0.06576500000000607,
+      "check_seconds": 1.134415834000265,
+      "circuit_sha256": "baa2b20b917f5ab0d8343a3b8939cebbb8cfaf2a8f9d0edd5fecc5a4d184b883",
+      "columns": 65536,
+      "cost": {
+        "counts": {
+          "cx": 724,
+          "h": 264,
+          "if_cz": 48,
+          "if_x": 48,
+          "measure": 48,
+          "s": 108,
+          "sdg": 60,
+          "t": 216,
+          "tdg": 216
+        },
+        "depth": 1311,
+        "feedforward": 96,
+        "gates": 1732,
+        "logical_qubits": 28,
+        "measurements": 48,
+        "t": 432,
+        "t_depth": 354
+      },
+      "error_bound": "4752109793/274877906944",
+      "method": "template",
+      "outcomes": {
+        "accuracy": 23,
+        "checked": 1,
+        "estimated": 24
+      },
+      "parameters": {
+        "adder": "ripple",
+        "address_drop": 1,
+        "lookup": "interpolate",
+        "order": [
+          6,
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "polarity": 0,
+        "precision_drop": 0,
+        "rounding": "compress",
+        "share": true,
+        "slope": 0
+      },
+      "qasm_sha256": "1978fd72659c6d52628f73ba81e8e7a5f64304d2e65973c34251c4698be4dbf5",
+      "reasons": {},
+      "search_cpu_seconds": 0.4013830000000027,
+      "search_seconds": 9.162784041999657,
+      "selected": 33,
+      "spec_sha256": "e66610659e1484e29556d4fa8334f745126d216e16e80cad22ee233b49d09c73",
+      "status": "checked",
+      "trace_sha256": "6e0b3bafab21dc39af7bfde026ea1c16ed076e46fede11cda4d62169f637555f"
+    },
+    {
+      "attempts": 48,
+      "case": "atan-8-adaptive",
+      "check_cpu_seconds": 0.06938700000000608,
+      "check_seconds": 1.1191199169998072,
+      "circuit_sha256": "0cdaf8dab9290da5f6d8ba39463950c931056976342bac8cb291a7747a10a86d",
+      "columns": 65536,
+      "cost": {
+        "counts": {
+          "cx": 706,
+          "h": 264,
+          "if_cz": 56,
+          "if_x": 56,
+          "measure": 56,
+          "s": 104,
+          "sdg": 48,
+          "t": 208,
+          "tdg": 208
+        },
+        "depth": 1311,
+        "feedforward": 112,
+        "gates": 1706,
+        "logical_qubits": 30,
+        "measurements": 56,
+        "t": 416,
+        "t_depth": 345
+      },
+      "error_bound": "19249621739/1099511627776",
+      "method": "joint",
+      "outcomes": {
+        "accuracy": 23,
+        "checked": 1,
+        "estimated": 24
+      },
+      "parameters": {
+        "adder": "carry",
+        "address_drop": 1,
+        "lookup": "interpolate",
+        "order": [
+          6,
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "polarity": 0,
+        "precision_drop": 0,
+        "rounding": "sparse",
+        "share": true,
+        "slope": 1
+      },
+      "qasm_sha256": "545fb5a2da166788042bcf657d356f03089021adbd8440fa8395e02ce1b7ddfe",
+      "reasons": {},
+      "search_cpu_seconds": 0.38190099999999916,
+      "search_seconds": 8.302338499999678,
+      "selected": 11,
+      "spec_sha256": "e66610659e1484e29556d4fa8334f745126d216e16e80cad22ee233b49d09c73",
+      "status": "checked",
+      "trace_sha256": "aa2d85f58ee7167c144c387cd3798e51b386623f6b1c9268c89833199e299a9c"
+    },
+    {
+      "attempts": 1,
+      "case": "stress-asin",
+      "method": "released",
+      "outcomes": {
+        "rejected": 1
+      },
+      "reasons": {
+        "unproved error at signed input -8": 1
+      },
+      "search_cpu_seconds": 0.0024769999999989523,
+      "search_seconds": 0.0024767499999143183,
+      "spec_sha256": "96db0311b7e198699a156efdb36d40b369dc7a048064a693f78c0436c97e7e2f",
+      "status": "exhausted",
+      "trace_sha256": "a6884c5b34e7bf75150468c0a51c7fcd3e658ee04549d6eb588151e993f4c4db"
+    },
+    {
+      "attempts": 48,
+      "case": "stress-asin",
+      "method": "selectswap",
+      "outcomes": {
+        "accuracy": 48
+      },
+      "reasons": {},
+      "search_cpu_seconds": 0.0010150000000024306,
+      "search_seconds": 0.0010152079998988484,
+      "spec_sha256": "96db0311b7e198699a156efdb36d40b369dc7a048064a693f78c0436c97e7e2f",
+      "status": "exhausted",
+      "trace_sha256": "f3e4b0a0702c1cfe1058c9a79363007f1ff61f7a7e94390ebc8d4c9049111926"
+    },
+    {
+      "attempts": 48,
+      "case": "stress-asin",
+      "method": "qualtran",
+      "outcomes": {
+        "accuracy": 48
+      },
+      "reasons": {},
+      "search_cpu_seconds": 0.0009319999999988227,
+      "search_seconds": 0.0009325420001005114,
+      "spec_sha256": "96db0311b7e198699a156efdb36d40b369dc7a048064a693f78c0436c97e7e2f",
+      "status": "exhausted",
+      "trace_sha256": "f3e4b0a0702c1cfe1058c9a79363007f1ff61f7a7e94390ebc8d4c9049111926"
+    },
+    {
+      "attempts": 48,
+      "case": "stress-asin",
+      "method": "template",
+      "outcomes": {
+        "accuracy": 48
+      },
+      "reasons": {},
+      "search_cpu_seconds": 0.0008979999999993993,
+      "search_seconds": 0.0008979589997579751,
+      "spec_sha256": "96db0311b7e198699a156efdb36d40b369dc7a048064a693f78c0436c97e7e2f",
+      "status": "exhausted",
+      "trace_sha256": "fec701acbf1694114f1e31190f8ec7bb67e138894a8d021b20888f8254285dbd"
+    },
+    {
+      "attempts": 48,
+      "case": "stress-asin",
+      "method": "joint",
+      "outcomes": {
+        "accuracy": 48
+      },
+      "reasons": {},
+      "search_cpu_seconds": 0.0009210000000052787,
+      "search_seconds": 0.0009205830001519644,
+      "spec_sha256": "96db0311b7e198699a156efdb36d40b369dc7a048064a693f78c0436c97e7e2f",
+      "status": "exhausted",
+      "trace_sha256": "2b40385796b9c2c2a550a51539211989c554cc2e56c890aba3a00644570cceef"
+    },
+    {
+      "attempts": 1,
+      "case": "stress-atan",
+      "method": "released",
+      "outcomes": {
+        "workspace": 1
+      },
+      "reasons": {},
+      "search_cpu_seconds": 0.00016300000000057935,
+      "search_seconds": 0.00016304200016747927,
+      "spec_sha256": "17caf1be3182475a6bc8b831bf65c31471b4fc1fd844a423b0f48a36913df9b6",
+      "status": "exhausted",
+      "trace_sha256": "426264ec4b8fe042c81a4e96dd16a9c8c2ff033801f71f9e98914baa8e0b590b"
+    },
+    {
+      "attempts": 48,
+      "case": "stress-atan",
+      "method": "selectswap",
+      "outcomes": {
+        "accuracy": 36,
+        "workspace": 12
+      },
+      "reasons": {},
+      "search_cpu_seconds": 0.0025630000000020914,
+      "search_seconds": 0.002572416000020894,
+      "spec_sha256": "17caf1be3182475a6bc8b831bf65c31471b4fc1fd844a423b0f48a36913df9b6",
+      "status": "exhausted",
+      "trace_sha256": "fe5148bc08a8ac94c0f106132570ba08185d7c30e23c423f44c6f9af18f4afbc"
+    },
+    {
+      "attempts": 48,
+      "case": "stress-atan",
+      "method": "qualtran",
+      "outcomes": {
+        "accuracy": 36,
+        "workspace": 12
+      },
+      "reasons": {},
+      "search_cpu_seconds": 0.0016929999999959477,
+      "search_seconds": 0.0016927920000853192,
+      "spec_sha256": "17caf1be3182475a6bc8b831bf65c31471b4fc1fd844a423b0f48a36913df9b6",
+      "status": "exhausted",
+      "trace_sha256": "fe5148bc08a8ac94c0f106132570ba08185d7c30e23c423f44c6f9af18f4afbc"
+    },
+    {
+      "attempts": 48,
+      "case": "stress-atan",
+      "check_cpu_seconds": 0.11603399999999908,
+      "check_seconds": 2.2967795419999675,
+      "circuit_sha256": "8df5c3dd53d6221cb4e2b91a6543f19053bd2a662eaed99f7512459eae13c13b",
+      "columns": 1024,
+      "cost": {
+        "counts": {
+          "cx": 5232,
+          "h": 1736,
+          "t": 3472,
+          "tdg": 2604,
+          "x": 158
+        },
+        "depth": 8486,
+        "feedforward": 0,
+        "gates": 13202,
+        "logical_qubits": 11,
+        "measurements": 0,
+        "t": 6076,
+        "t_depth": 3380
+      },
+      "error_bound": "64430628601/1099511627776",
+      "method": "template",
+      "outcomes": {
+        "accuracy": 40,
+        "checked": 1,
+        "workspace": 7
+      },
+      "parameters": {
+        "adder": "serial",
+        "address_drop": 0,
+        "lookup": "minterm",
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "polarity": 0,
+        "precision_drop": 0,
+        "rounding": "nearest",
+        "share": false,
+        "slope": 0
+      },
+      "qasm_sha256": "ad4804995c3105101d1f0f2c2cc938a89560a1669ce668ff86812349853d60d6",
+      "reasons": {},
+      "search_cpu_seconds": 0.12689799999999707,
+      "search_seconds": 2.4892603329999474,
+      "selected": 0,
+      "spec_sha256": "17caf1be3182475a6bc8b831bf65c31471b4fc1fd844a423b0f48a36913df9b6",
+      "status": "checked",
+      "trace_sha256": "135f2e317e3f175906e321cddbfd3cd88b3db4bd6c65030c4671037aa73e123d"
+    },
+    {
+      "attempts": 48,
+      "case": "stress-atan",
+      "check_cpu_seconds": 0.10869800000000396,
+      "check_seconds": 1.9004713330000413,
+      "circuit_sha256": "8df5c3dd53d6221cb4e2b91a6543f19053bd2a662eaed99f7512459eae13c13b",
+      "columns": 1024,
+      "cost": {
+        "counts": {
+          "cx": 5232,
+          "h": 1736,
+          "t": 3472,
+          "tdg": 2604,
+          "x": 158
+        },
+        "depth": 8486,
+        "feedforward": 0,
+        "gates": 13202,
+        "logical_qubits": 11,
+        "measurements": 0,
+        "t": 6076,
+        "t_depth": 3380
+      },
+      "error_bound": "64430628601/1099511627776",
+      "method": "joint",
+      "outcomes": {
+        "accuracy": 31,
+        "checked": 1,
+        "workspace": 16
+      },
+      "parameters": {
+        "adder": "serial",
+        "address_drop": 0,
+        "lookup": "minterm",
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "polarity": 0,
+        "precision_drop": 0,
+        "rounding": "nearest",
+        "share": false,
+        "slope": 0
+      },
+      "qasm_sha256": "ad4804995c3105101d1f0f2c2cc938a89560a1669ce668ff86812349853d60d6",
+      "reasons": {},
+      "search_cpu_seconds": 0.14906899999999723,
+      "search_seconds": 3.2676760829999694,
+      "selected": 0,
+      "spec_sha256": "17caf1be3182475a6bc8b831bf65c31471b4fc1fd844a423b0f48a36913df9b6",
+      "status": "checked",
+      "trace_sha256": "2dbb0fe9cb66c5b1f53b68987aa0ce243adce8b9f6a585bff8943ea1994bac4b"
+    }
+  ],
+  "seed": "6aa18b2ac146630ec86b75b867d027bf2b75522d",
+  "specs": {
+    "asin-5-adaptive": {
+      "bits": 5,
+      "budget": 48,
+      "domain": [
+        "-1",
+        "1"
+      ],
+      "function": "asin",
+      "model": "adaptive",
+      "objective": "t",
+      "tolerance": "9/64",
+      "workspace": 15
+    },
+    "asin-5-unitary": {
+      "bits": 5,
+      "budget": 48,
+      "domain": [
+        "-1",
+        "1"
+      ],
+      "function": "asin",
+      "model": "unitary",
+      "objective": "t",
+      "tolerance": "9/64",
+      "workspace": 15
+    },
+    "asin-7-adaptive": {
+      "bits": 7,
+      "budget": 48,
+      "domain": [
+        "-1",
+        "1"
+      ],
+      "function": "asin",
+      "model": "adaptive",
+      "objective": "t",
+      "tolerance": "6/256",
+      "workspace": 21
+    },
+    "asin-7-unitary": {
+      "bits": 7,
+      "budget": 48,
+      "domain": [
+        "-1",
+        "1"
+      ],
+      "function": "asin",
+      "model": "unitary",
+      "objective": "t",
+      "tolerance": "6/256",
+      "workspace": 21
+    },
+    "asin-8-adaptive": {
+      "bits": 8,
+      "budget": 48,
+      "domain": [
+        "-1",
+        "1"
+      ],
+      "function": "asin",
+      "model": "adaptive",
+      "objective": "t",
+      "tolerance": "6/512",
+      "workspace": 24
+    },
+    "asin-8-unitary": {
+      "bits": 8,
+      "budget": 48,
+      "domain": [
+        "-1",
+        "1"
+      ],
+      "function": "asin",
+      "model": "unitary",
+      "objective": "t",
+      "tolerance": "6/512",
+      "workspace": 24
+    },
+    "atan-5-adaptive": {
+      "bits": 5,
+      "budget": 48,
+      "domain": [
+        "-1",
+        "1"
+      ],
+      "function": "atan",
+      "model": "adaptive",
+      "objective": "t",
+      "tolerance": "6/64",
+      "workspace": 15
+    },
+    "atan-5-unitary": {
+      "bits": 5,
+      "budget": 48,
+      "domain": [
+        "-1",
+        "1"
+      ],
+      "function": "atan",
+      "model": "unitary",
+      "objective": "t",
+      "tolerance": "6/64",
+      "workspace": 15
+    },
+    "atan-7-adaptive": {
+      "bits": 7,
+      "budget": 48,
+      "domain": [
+        "-1",
+        "1"
+      ],
+      "function": "atan",
+      "model": "adaptive",
+      "objective": "t",
+      "tolerance": "6/256",
+      "workspace": 21
+    },
+    "atan-7-unitary": {
+      "bits": 7,
+      "budget": 48,
+      "domain": [
+        "-1",
+        "1"
+      ],
+      "function": "atan",
+      "model": "unitary",
+      "objective": "t",
+      "tolerance": "6/256",
+      "workspace": 21
+    },
+    "atan-8-adaptive": {
+      "bits": 8,
+      "budget": 48,
+      "domain": [
+        "-1",
+        "1"
+      ],
+      "function": "atan",
+      "model": "adaptive",
+      "objective": "t",
+      "tolerance": "9/512",
+      "workspace": 24
+    },
+    "atan-8-unitary": {
+      "bits": 8,
+      "budget": 48,
+      "domain": [
+        "-1",
+        "1"
+      ],
+      "function": "atan",
+      "model": "unitary",
+      "objective": "t",
+      "tolerance": "9/512",
+      "workspace": 24
+    },
+    "stress-asin": {
+      "bits": 5,
+      "budget": 48,
+      "domain": [
+        "-1",
+        "1"
+      ],
+      "function": "asin",
+      "model": "adaptive",
+      "objective": "t",
+      "tolerance": "1/1000",
+      "workspace": 15
+    },
+    "stress-atan": {
+      "bits": 5,
+      "budget": 48,
+      "domain": [
+        "-1",
+        "1"
+      ],
+      "function": "atan",
+      "model": "adaptive",
+      "objective": "t",
+      "tolerance": "3/32",
+      "workspace": 1
+    }
+  }
+}

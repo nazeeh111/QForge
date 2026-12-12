@@ -10,7 +10,7 @@ from fractions import Fraction as F
 from hashlib import sha256
 from pathlib import Path
 
-from extract import ROOT, validate
+from .extract import ROOT, validate
 
 
 def bracket():
@@ -44,15 +44,8 @@ def extract(src, out):
             print(left, right, base, k, l, rot, file=f)
 
 
-if __name__ == "__main__":
-    p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("repo", type=Path)
-    p.add_argument("out", type=Path)
-    args = p.parse_args()
-    out = args.out.resolve()
-    out.mkdir(parents=True, exist_ok=True)
+def check_grid(data, out):
     bracket()
-    extract(validate(args.repo), out)
     exe = out / "grid"
     subprocess.run(
         [
@@ -69,8 +62,20 @@ if __name__ == "__main__":
     )
     start = time.perf_counter()
     grid = out / "values.bin"
-    report = json.loads(subprocess.check_output([exe, out / "grid.txt", grid]))
+    report = json.loads(subprocess.check_output([exe, data, grid]))
     report["seconds"] = time.perf_counter() - start
     report["positive_le32_sha256"] = sha256(grid.read_bytes()).hexdigest()
+    return report
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("repo", type=Path)
+    p.add_argument("out", type=Path)
+    args = p.parse_args()
+    out = args.out.resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    extract(validate(args.repo), out)
+    report = check_grid(out / "grid.txt", out)
     print(json.dumps(report, indent=2))
     (out / "grid.json").write_text(json.dumps(report, indent=2) + "\n")

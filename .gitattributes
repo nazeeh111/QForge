@@ -1,0 +1,14 @@
+* text=auto eol=lf
+*.ttf binary
+*.pdf binary
+*.zip binary
+viewer/assets/OFL.txt -text
+certificates/*/circuit.qasm linguist-generated
+certificates/*/circuit.json linguist-generated
+certificates/asin25/*.qasm linguist-generated
+certificates/asin25/ops.jsonl linguist-generated
+proof-real/CheckedAtan.lean linguist-generated
+proof-real/Examples.lean linguist-generated
+proofs/QForge/Asin.lean linguist-generated
+proofs/QForge/Atan.lean linguist-generated
+viewer/index.html linguist-generated

@@ -70,7 +70,7 @@ jobs:
               if not f.exists():
                   continue
               lines=f.read_text(errors='replace').splitlines()
-              keys=('DEPENDENCIES','Maximum resident','Elapsed (wall','Exit status','accepts the solution','error:')
+              keys=('LOCKED','DEPENDENCIES','Maximum resident','Elapsed (wall','Exit status','accepts the solution','error:')
               selected=[s for s in lines if any(k in s for k in keys)]
-              annotate(name,'\n'.join(selected[-19:]+lines[-3:])[-3000:])
+              annotate(name,'\n'.join(selected[-26:]+lines[-3:])[-3000:])
           PY

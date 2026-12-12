@@ -36,7 +36,7 @@ if __name__ == "__main__":
                         for key in ("Elapsed", "Maximum resident", "User time", "Exit status")
                     )
                 )
-            annotate(f, content[-1700:])
+            annotate(f, content[-3400:])
     if sys.argv[2] != "0":
         log = (out / "lean.log").read_text(errors="replace").splitlines()
         selected = [

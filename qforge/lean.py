@@ -7,6 +7,8 @@ from . import check
 
 
 def source(spec, directory):
+    if spec["bits"] > 10:
+        raise check.Rejected("the Lean truth-table emitter accepts small-grid circuits only")
     directory = Path(directory)
     check.check(directory, spec)
     ir = check.load(directory / "circuit.json")
@@ -15,6 +17,9 @@ def source(spec, directory):
     k = spec["bits"]
     t = proof["resources"]["t"]
     m = proof["resources"]["measurements"]
+    ts = {"ccx": 7, "r0": 4, "r1": 4, "and": 4}
+    if sum(ts.get(g[0], 0) for g in ir["ops"]) != t or sum(g[0] == "unand" for g in ir["ops"]) != m:
+        raise check.Rejected("expanded resources differ from the Lean macro cost")
     rename = {"and": "make", "unand": "erase"}
     gs = ",\n  ".join("." + rename.get(g, g) + " " + " ".join(map(str, w)) for g, *w in ir["ops"])
     table = ", ".join(map(str, proof["table"]))

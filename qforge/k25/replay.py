@@ -10,7 +10,7 @@ import time
 from hashlib import sha256
 from pathlib import Path
 
-from extract import PIN
+from .extract import PIN
 
 EXPECTED = "54f84d4834af6a2f14e65f6e686d7d5cc83a39f9b0e55d502a205ad98ff7f947"
 
