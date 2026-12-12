@@ -27,8 +27,8 @@ and a runner supporting unprivileged user namespaces.
 
 Outside Lean, the standalone verifier checks the IR and compares the actual
 Clifford+T blocks on all allowed columns using integer cyclotomic arithmetic.
-The normalized branch rule, wire convention, source-to-IR bridge, bit ordering,
-QASM parsing and cost schedule are parts of the translation trust boundary.
+The source-to-IR bridge, bit ordering, evaluator, QASM parsing and cost
+schedule are parts of the translation trust boundary.
 No theorem asserts that a hardware backend executes the QASM.
 
 To emit another closed instance, first compile a bundle, then run
@@ -122,10 +122,26 @@ and the density matrix after summing over the classical record.
 the kernel counts for the arithmetic blocks with a recurrence for the
 lookup tree. Each non-root interior node contributes one clean AND and
 one erase. The recurrence and the pruning test are checked against the
-actual coefficient rows. Primitive depth and feedforward still come from
-the checked expansion on disk.
+actual coefficient rows. The [expanded program theorem](../proof-real/PrimitiveSizes.lean)
+also counts 109,162 operations and 4,264 feedforward instructions.
+The schedule remains external.
+
+## Numbered instructions and output files
+
+[Physical execution](../proof-real/Primitive.lean) acts on complex functions
+of complete wire assignments. It consumes each supplied outcome in order
+and updates a single classical bit. The [lifting proof](../proof-real/Ports.lean)
+retains every untouched wire while a local operation acts on the selected
+ports. [Expansion](../proof-real/Expand.lean) and [linearity](../proof-real/PrimitiveLinear.lean)
+give the [full arctangent statement](../proof-real/PrimitiveOracle.lean)
+and [six-bit instances](../proof-real/SmallPhysical.lean) for the actual
+ordered primitive lists. The [wide](../proof-real/PrimitiveNorm.lean)
+and [general](../proof-real/SmallNorm.lean) squared norms sum over all
+wire assignments and the entire finite reference basis.
 
 The numerical library builds the same source for the core gate definitions
-with its own pinned toolchain. The two tools exchange source, never compiled
-objects. Neither proof parses raw OpenQASM. The serializer, evaluation for
-the stream comparison and the instruction-to-file mapping remain external.
+with its own pinned toolchain. The two builds exchange source. Run
+`python3 -I -S scripts/check_primitive_lean.py` after the build to compare
+the evaluated primitive lists with the executable lines. The actual wire
+substitution is proved. The output rendering, evaluator, text comparison,
+OpenQASM semantics and schedule are external.

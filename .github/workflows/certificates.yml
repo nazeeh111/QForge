@@ -63,6 +63,15 @@ jobs:
           python -m unittest discover -s tests -p test_qasm_import.py -v 2>&1 | tee -a work/qasm.log
           python scripts/qasm.py --all 2>&1 | tee -a work/qasm.log
           echo "::notice title=Qiskit::$(tr '\n' ' ' < work/qasm.log)"
+      - name: Prepare, interfere and read out all five imported programs
+        run: |
+          set -euo pipefail
+          python -m pip install --only-binary=:all: "qiskit-aer==0.18.4" "qiskit==2.6.3" 2>&1 | tee work/aer.log
+          python -m unittest discover -s tests -p test_backend_probe.py -v 2>&1 | tee -a work/aer.log
+          /usr/bin/time -v python scripts/backend_probe.py 2>>work/aer.log >work/backend.json
+          cat work/aer.log
+          echo "::notice title=Backend probes::$(cat work/backend.json)"
+          echo "::notice title=Backend time::$(grep -E 'Maximum resident|Elapsed \(wall' work/aer.log | tr '\n' ' ')"
       - name: Summarize failures
         if: failure()
         run: |
@@ -71,7 +80,7 @@ jobs:
           import sys
           sys.path.insert(0, "reference")
           from status import annotate
-          for name in ("import-install", "qasm"):
+          for name in ("import-install", "qasm", "aer"):
               f = Path("work") / (name + ".log")
               if f.is_file():
                   annotate(name, f.read_text(errors="replace")[-2000:], "error")

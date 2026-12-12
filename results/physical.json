@@ -1,0 +1,446 @@
+{
+  "revision": "21d9d7c8777a7e1a617558d4f5426c87b94bb066",
+  "proof_run": "https://github.com/nazeeh111/QForge/actions/runs/49035221694",
+  "real": {
+    "job": 150828351857,
+    "lean": "4.33.1",
+    "build": {
+      "wall_clock": "1:42.91",
+      "peak_kib": 4392332,
+      "exit_code": 0
+    },
+    "replay": {
+      "wall_clock": "7:43.27",
+      "peak_kib": 4492772,
+      "exit_code": 0
+    },
+    "dependencies": {
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+      "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+      "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+      "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+      "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+      "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+      "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+      "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f"
+    },
+    "axioms": {
+      "Enclosures.atan_grid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Enclosures.asin_grid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CheckedAtan.signed_grid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CheckedAtan.signed_arithmetic": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Wires.Flow.sound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Wires.Flow.legal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Wires.ripple_ok": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Wires.visit_ok": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "WideAtan.both_lookups": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "WideAtan.multiply_ok": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "WideAtan.middle_ok": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "WideAtan.mirror_ok": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "WideAtan.circuit_correct": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "WideAtan.decoded_error": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Branch.record": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "WideAtan.coherent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "WideAtan.record_probability": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "WideAtan.implements_arctangent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "WideAtan.injective": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "WideAtan.normalized": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "WideAtan.trace_out": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "WideAtan.table_cost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "WideAtan.arithmetic_cost": [
+        "propext"
+      ],
+      "WideAtan.resources": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Physical.erase_step": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Physical.Ports.fold_slice": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Physical.Ports.lift_three": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Physical.column": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Physical.execute_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Physical.all_valid": [
+        "Quot.sound",
+        "propext"
+      ],
+      "Physical.charges": [
+        "propext"
+      ],
+      "WideAtan.primitive_valid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "WideAtan.primitive_arctangent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "WideAtan.primitive_on_basis": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "WideAtan.primitive_superposition": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "WideAtan.primitive_trace": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "WideAtan.primitive_charges": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "WideAtan.program_sizes": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "WideAtan.primitive_resources": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Physical.verified_column": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Physical.verified_wave": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Physical.verified_trace": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Physical.small_lengths": [],
+      "WideAtan.primitive_mass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "WideAtan.primitive_normalized": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Physical.verified_mass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Physical.verified_normalized": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Physical.small_asin": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Physical.small_atan": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CheckedAtan.word_correct": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LocalGates.phases": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LocalGates.exact_columns": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LocalGates.erase": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Resolution.no_five_bit_asin": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CheckedAtan.layout_ok": [],
+      "AtanChord.signed_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Recoding.cancel": [
+        "Quot.sound",
+        "propext"
+      ],
+      "Recoding.restore": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Recoding.residual": [
+        "Quot.sound",
+        "propext"
+      ],
+      "Recoding.reflect": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "modules_replayed": [
+      "WireTree",
+      "WireTotals",
+      "WireTable",
+      "WireSpec",
+      "WireSound",
+      "WireShape",
+      "WireRows",
+      "WireRipple",
+      "WireResources",
+      "WireRegisters",
+      "WireProduct",
+      "WireMultiply",
+      "WireLookup",
+      "WireLogic",
+      "WireLength",
+      "WireLegal",
+      "WireLeaf",
+      "WireLayout",
+      "WireFold",
+      "WireFees",
+      "WireEnds",
+      "WireDigits",
+      "WireCoherent",
+      "WireCharges",
+      "WireChannel",
+      "WireCertified",
+      "WireBranch",
+      "WireBasis",
+      "WireAdd",
+      "WireAccumulate",
+      "SmallPhysical",
+      "SmallNorm",
+      "Resolution",
+      "Recoding",
+      "PrimitiveStats",
+      "PrimitiveSizes",
+      "PrimitiveOracle",
+      "PrimitiveNorm",
+      "PrimitiveLinear",
+      "PrimitiveLift",
+      "Primitive",
+      "Ports",
+      "LocalGates",
+      "Expand",
+      "Examples",
+      "Enclosures",
+      "CheckedAtan",
+      "AtanEndpoints",
+      "AtanChord",
+      "AtanCertificate",
+      "AtanArithmetic",
+      "QForge.Atan",
+      "QForge.Asin",
+      "QForge.Semantics"
+    ],
+    "export": {
+      "circuit_sha256": "128ce5140ad0d62d098c9942d321a45e309b6762f462c29ecc94b759be8260af",
+      "gates": 59600,
+      "stream_sha256": "b2f8fd100370d628f6175fd0bcc7b0ade11f4043ab285449b6101f85f5898a04"
+    },
+    "primitives": {
+      "asin": {
+        "executable_sha256": "af4afe741fbfdb755b8de1971e7d4dcfbbebf037ba7f5c4edb4b638f4c6b27a9",
+        "primitives": 847,
+        "qasm_sha256": "9f46a2cad83986c0fbc5fd629e810334a13439c4ef98ddf8efcb80b788ed1ffb"
+      },
+      "atan": {
+        "executable_sha256": "e7ab76a413521f71e5006a8ca6b15bc359e119858b9b9296e1031fb777a7d803",
+        "primitives": 687,
+        "qasm_sha256": "3c8cad2b541870b39c17e86ad5afc7a525f2d973239cb0e2ac4a44b3ba94e020"
+      },
+      "atan25": {
+        "executable_sha256": "c7a9a9e7fdcaa834b008df310b5b9ffcdebf26c36b50b3b01cb66b04c3b4b0e1",
+        "primitives": 109162,
+        "qasm_sha256": "cecfb257cb411b9fde1a3d7aa7a66062176dc7daaa29e30afd868ee5f83a4f08"
+      }
+    }
+  },
+  "core": {
+    "job": 150828351694,
+    "lean": "4.36.0",
+    "build": {
+      "wall_clock": "0:27.77",
+      "peak_kib": 4429688,
+      "exit_code": 0
+    },
+    "dependencies": {},
+    "axioms": {
+      "QForge.sound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QForge.coherent": [
+        "Quot.sound",
+        "propext"
+      ],
+      "QForge.erase_branch": [],
+      "QForge.Checked_3bc737b18c25ff2d004c.correct": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QForge.Checked_3bc737b18c25ff2d004c.superposition": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QForge.Checked_3bc737b18c25ff2d004c.resources": [
+        "propext"
+      ],
+      "QForge.Checked_0eb0386dde69b8f74211.correct": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QForge.Checked_0eb0386dde69b8f74211.superposition": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QForge.Checked_0eb0386dde69b8f74211.resources": [
+        "propext"
+      ]
+    },
+    "kernel_replay": {
+      "wall_clock": "3:28.01",
+      "peak_kib": 983132,
+      "exit_code": 0
+    }
+  }
+}

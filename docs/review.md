@@ -200,3 +200,23 @@ The short replay and grid-coordinate checks are separate from the full
 primitive sweep in the [certificate workflow](../.github/workflows/certificates.yml).
 For the 25-bit cases the latter covers both coordinate ranges in pairs.
 Universal quantification over the Cartesian product is a proof obligation.
+
+
+## Physical execution and normalization
+
+A fresh automated reader reviewed a fixed packet covering the new Lean
+proofs, both render checks, test cases, and three assembly files. It checked
+4,096 input and accumulator pairs for each six-bit function and 426 sampled
+wide pairs. It reported no discrepancy in its phase, reset, arithmetic or
+resource checks.
+
+The reader found a real limitation in the earlier normalization statement.
+A list of reference labels can omit or repeat a component. It also pointed
+out that testing 100 positions differs from equality on total assignments.
+The new [proof](../proof-real/PrimitiveNorm.lean) sums over all assignments
+and the entire finite reference basis. Injectivity rules out collisions,
+and all amplitudes outside the finite image vanish. The [small version](../proof-real/SmallNorm.lean)
+uses the same argument. The reader also distinguished the full mathematical
+branch history from the one-bit control register. We added a preparation
+and readout harness for the external importer. The [build and replay](../results/physical.json)
+checked the revised normalization statements and actual Lean output.

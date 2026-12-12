@@ -101,28 +101,44 @@ a signed representability check before applying the approximation bound.
 column of each local expansion and the projected amplitude of every measured
 erasure. [The coherent statement](../proof-real/WireCoherent.lean)
 quantifies over finite input superpositions and all reference components.
-The [channel proof](../proof-real/WireChannel.lean) checks injectivity,
-normalization on the input support and the result of tracing out the
-measurement record. For the normalization theorem, list each input pair
-once and include each supported reference coordinate exactly once. The
-sum counts repeated entries. The trace identity holds entry by entry.
-[The cost theorem](../proof-real/WireResources.lean)
-counts T and measurement gates directly on the same formal circuit.
+The [channel proof](../proof-real/WireChannel.lean) checks injectivity
+and computes the trace in the signed model. Its mass function sums over
+a supplied list of reference components. The stronger
+[physical normalization theorem](../proof-real/PrimitiveNorm.lean) sums
+over **every** full assignment and every basis label of a finite reference.
+For distinct allowed inputs and accumulators, it proves that each branch
+of the actual instruction list has squared norm 2⁻²¹³² times the input's
+squared norm. The sum over all histories is one on a normalized input.
+The [entrywise identity](../proof-real/PrimitiveOracle.lean) sums products
+of complex amplitudes with their conjugates, so it also covers off-diagonal
+density matrix entries. A record is a path label for this sum. The circuit
+only retains the last outcome in its one classical bit.
+
+[The six-bit theorems](../proof-real/SmallPhysical.lean) instantiate the
+same ordered physical semantics with both released tables. They include
+the real tolerance on the promised interval and the action on every
+accumulator. [Normalization](../proof-real/SmallNorm.lean) and coherent
+addition apply even outside the accuracy domain, using the stored table.
 
 The arithmetic uses 8,224 T gates and 70 measurements. The pruned lookup
 has 1,032 internal nodes. Its root uses the leading address bit directly,
 so each traversal adds 1,031 four-T temporary ANDs and 1,031 erasures.
 Adding the two traversals gives 16,472 T and 2,132 measurements. The
-independent expansion checker additionally counts 109,162 operations,
-4,264 dependent gates and depth 98,389.
+[primitive count theorem](../proof-real/PrimitiveSizes.lean) also proves
+109,162 operations and 4,264 conditional gates. The external schedule
+has depth 98,389 under the shared-bit serialization rule.
 
-The formal circuit is a closed Lean list of instructions. The
-[export check](../scripts/check_wide_lean.py) evaluates that list and compares
-every gate tag and wire index with the published circuit. It does not import the
-compiler. The evaluator, text conversion, association of local operands to
-physical wires in the output file, assembly syntax and scheduling remain
-translation assumptions. The external BDD and numerical replays provide
-separate checks on the artifact.
+[The first export check](../scripts/check_wide_lean.py) compares all
+59,600 macro tags and operands. Lean [lifts the complex column
+rules](../proof-real/PrimitiveLift.lean) through the numbered wire
+substitution and proves the ordered execution of the flattened list.
+[The second check](../scripts/check_primitive_lean.py) compares the
+primitive rendering for all three generated programs to the exact
+executable lines. It independently fixes the full file hashes and label
+sequence. The Lean evaluator, text conversion, restricted assembly syntax,
+standard gate conventions and schedule remain translation assumptions.
+The external decision diagrams and numerical replays provide separate
+checks on the files.
 
 The second grid evaluator uses sine and cosine inequalities, with directed
 integer slack, on both sides of each increment. Its optional replay ignores
@@ -266,15 +282,18 @@ queries the named declarations. The permitted reported axioms are
 the numerical and gate proofs against their imports. Both CI and this
 guide use the [same entry point](../scripts/replay_modules.py). Its
 `--list` option enumerates all protected proof modules, including the
-shared gate semantics. The pinned serializer runs separately. Cached
+shared gate semantics. The pinned serializers run separately. Cached
 Mathlib dependencies and the Lean toolchain remain trusted. The first
 command includes the two phase witnesses and checks for coordinated
 changes to the protected statements, guards and cost definitions.
 
-The [fresh replay record](../results/channel.json) contains the 39
-module names, 35 numerical and circuit theorem dependency reports, nine
-small-library reports, toolchain versions, evaluated instruction digest,
-peak resident sizes and wall times. It is specific to the recorded commit.
+The [physical replay record](../results/physical.json) lists 54 modules,
+60 numerical and circuit dependency reports, nine small-library reports
+and all three physical export hashes. Its [clean run](https://github.com/nazeeh111/QForge/actions/runs/49035221694)
+took 1 min 43 s to build the real library and 7 min 43 s for independent
+kernel replay, peaking at 4,492,772 KiB for the latter. Toolchain versions,
+the earlier [channel record](../results/channel.json) and all timings
+refer to the exact revisions shown.
 
 Fetch the separate discoveries project only to regenerate arcsine from
 upstream and replay its comparator. The bundled exports can be checked
@@ -318,3 +337,28 @@ Use the standard importer. An earlier export used a compact conditional
 syntax that an experimental importer rejected. The distributed exports
 use a one-bit register and explicit blocks. The Python verifier fails closed
 on directives and operations outside its restricted language.
+
+
+## Prepare and read out the imported circuits
+
+The five assembly files contain oracle bodies on newly declared registers.
+An experiment must prepare the desired inputs and observe the results.
+Use the same optional importer environment as above.
+
+```sh
+python -m pip install qiskit-aer==0.18.4
+python -m unittest discover -s tests -p test_backend_probe.py -v
+python scripts/backend_probe.py
+```
+
+The [probe](../scripts/backend_probe.py) prepares a nonzero half-scale input
+with an all-ones accumulator, then measures every wire including scratch.
+It also prepares the two signed endpoints with different accumulators
+and relative phase i. Applying the inverse preparation of the expected
+output should return the register to zero. An extra Z on the input sign
+bit in separate small-circuit runs must send the result to a distinct
+basis state. The last classical measurement outcome is read separately.
+These finite [Aer](https://qiskit.github.io/qiskit-aer/stubs/qiskit_aer.AerSimulator.html)
+matrix product state simulations use double precision, threshold 10⁻¹⁶
+and seed 37601. They test the import and execution conventions. They do
+not establish exact equality for all inputs or describe a device run.

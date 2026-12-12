@@ -85,22 +85,23 @@ directly from the checked instructions.
 | Target | Lean checks | External checks |
 |---|---|---|
 | Released 25-bit arcsin | Protected clean coherent map and cost bound, with locked dependencies and allowed axioms | Two independent exports, signed grid, guards, phases, measurement corrections and primitive costs |
-| Generated 25-bit arctan | [All 59,600 instructions for every accumulator](proof-real/WireSpec.lean), [coherent branches](proof-real/WireCoherent.lean) and a real bound for 16,777,217 valid inputs | All lookup addresses, decision diagrams for 36 arithmetic and reflection stages, exact local gate matrices and an independent full-grid replay |
-| Six-bit asin and atan | [Coherent maps](proofs/README.md), resource theorems and real tolerance | All 4,096 input–accumulator pairs per program and both measurement outcomes where applicable |
+| Generated 25-bit arctan | [109,162 primitive instructions](proof-real/PrimitiveOracle.lean) for every accumulator, [normalized branches](proof-real/PrimitiveNorm.lean) and a real bound for 16,777,217 valid inputs | All lookup addresses, decision diagrams for 36 arithmetic and reflection stages, exact local gate matrices and an independent full-grid replay |
+| Six-bit asin and atan | [Expanded programs](proof-real/SmallPhysical.lean), [normalization](proof-real/SmallNorm.lean), resource theorems and real tolerance | All 4,096 input–accumulator pairs per program and both measurement outcomes where applicable |
 
-The [arctangent gate proof](proof-real/WireSpec.lean) constructs the
-circuit from the checked coefficients. It covers each allowed input, every
-accumulator and every outcome record. Each record has the same amplitude
-factor 2⁻¹⁰⁶⁶. Lean checks the [channel after discarding the record](proof-real/WireChannel.lean)
-and [counts the T gates and measurements](proof-real/WireResources.lean).
-The [export check](scripts/check_wide_lean.py) matches every
-instruction against the published circuit. The [complex columns](proof-real/LocalGates.lean)
-and [projected measurement branches](proof-real/WireBranch.lean) are checked
-in Lean. The link from the evaluated lists to file bytes, OpenQASM parsing,
-released parity-path rewrites and primitive scheduling remain external.
-Qiskit imported all five distributed programs.
+The [arctangent proof](proof-real/WireSpec.lean) constructs the circuit
+from checked coefficients. Lean [expands the macros](proof-real/Expand.lean)
+onto numbered wires and proves the complex amplitudes for every measurement
+history. Each history has probability 2⁻²¹³² for any normalized input, even
+when entangled with a finite reference. Discarding the record yields the
+ideal channel. The [resource theorem](proof-real/PrimitiveSizes.lean) counts
+the very same list, including the 4,264 conditional operations.
 
-See the [verification guide](docs/verification.md), [clean kernel replay](results/channel.json),
+The [export checks](scripts/check_primitive_lean.py) compare every executable
+line of the three generated programs with Lean's output. Qiskit imported
+all five distributed programs. Translation still relies on the Lean evaluator,
+rendering, the standard gate conventions and external schedule checks.
+
+See the [verification guide](docs/verification.md), [clean kernel replay](results/physical.json),
 [benchmark and parser records](results/kernel.json), [implementation review](docs/review.md)
 and [manuscript review](paper/review.md).
 
