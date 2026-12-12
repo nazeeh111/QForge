@@ -87,89 +87,96 @@ theorem part78_ok : part78.all accept = true := by decide +kernel
 theorem part79_ok : part79.all accept = true := by decide +kernel
 theorem part80_ok : part80.all accept = true := by decide +kernel
 
+theorem accepted_append {a b : List Item} (ha : a.all accept = true)
+    (hb : b.all accept = true) : (a ++ b).all accept = true := by
+  rw [List.all_append,ha,hb]
+  rfl
+
+set_option maxHeartbeats 3000000
+
 theorem checked : changes.all accept = true := by
-  simp only [changes,List.all_append,Bool.and_true,
-    part0_ok,
-    part1_ok,
-    part2_ok,
-    part3_ok,
-    part4_ok,
-    part5_ok,
-    part6_ok,
-    part7_ok,
-    part8_ok,
-    part9_ok,
-    part10_ok,
-    part11_ok,
-    part12_ok,
-    part13_ok,
-    part14_ok,
-    part15_ok,
-    part16_ok,
-    part17_ok,
-    part18_ok,
-    part19_ok,
-    part20_ok,
-    part21_ok,
-    part22_ok,
-    part23_ok,
-    part24_ok,
-    part25_ok,
-    part26_ok,
-    part27_ok,
-    part28_ok,
-    part29_ok,
-    part30_ok,
-    part31_ok,
-    part32_ok,
-    part33_ok,
-    part34_ok,
-    part35_ok,
-    part36_ok,
-    part37_ok,
-    part38_ok,
-    part39_ok,
-    part40_ok,
-    part41_ok,
-    part42_ok,
-    part43_ok,
-    part44_ok,
-    part45_ok,
-    part46_ok,
-    part47_ok,
-    part48_ok,
-    part49_ok,
-    part50_ok,
-    part51_ok,
-    part52_ok,
-    part53_ok,
-    part54_ok,
-    part55_ok,
-    part56_ok,
-    part57_ok,
-    part58_ok,
-    part59_ok,
-    part60_ok,
-    part61_ok,
-    part62_ok,
-    part63_ok,
-    part64_ok,
-    part65_ok,
-    part66_ok,
-    part67_ok,
-    part68_ok,
-    part69_ok,
-    part70_ok,
-    part71_ok,
-    part72_ok,
-    part73_ok,
-    part74_ok,
-    part75_ok,
-    part76_ok,
-    part77_ok,
-    part78_ok,
-    part79_ok,
-    part80_ok]
+  have h :=
+    accepted_append part0_ok <|
+    accepted_append part1_ok <|
+    accepted_append part2_ok <|
+    accepted_append part3_ok <|
+    accepted_append part4_ok <|
+    accepted_append part5_ok <|
+    accepted_append part6_ok <|
+    accepted_append part7_ok <|
+    accepted_append part8_ok <|
+    accepted_append part9_ok <|
+    accepted_append part10_ok <|
+    accepted_append part11_ok <|
+    accepted_append part12_ok <|
+    accepted_append part13_ok <|
+    accepted_append part14_ok <|
+    accepted_append part15_ok <|
+    accepted_append part16_ok <|
+    accepted_append part17_ok <|
+    accepted_append part18_ok <|
+    accepted_append part19_ok <|
+    accepted_append part20_ok <|
+    accepted_append part21_ok <|
+    accepted_append part22_ok <|
+    accepted_append part23_ok <|
+    accepted_append part24_ok <|
+    accepted_append part25_ok <|
+    accepted_append part26_ok <|
+    accepted_append part27_ok <|
+    accepted_append part28_ok <|
+    accepted_append part29_ok <|
+    accepted_append part30_ok <|
+    accepted_append part31_ok <|
+    accepted_append part32_ok <|
+    accepted_append part33_ok <|
+    accepted_append part34_ok <|
+    accepted_append part35_ok <|
+    accepted_append part36_ok <|
+    accepted_append part37_ok <|
+    accepted_append part38_ok <|
+    accepted_append part39_ok <|
+    accepted_append part40_ok <|
+    accepted_append part41_ok <|
+    accepted_append part42_ok <|
+    accepted_append part43_ok <|
+    accepted_append part44_ok <|
+    accepted_append part45_ok <|
+    accepted_append part46_ok <|
+    accepted_append part47_ok <|
+    accepted_append part48_ok <|
+    accepted_append part49_ok <|
+    accepted_append part50_ok <|
+    accepted_append part51_ok <|
+    accepted_append part52_ok <|
+    accepted_append part53_ok <|
+    accepted_append part54_ok <|
+    accepted_append part55_ok <|
+    accepted_append part56_ok <|
+    accepted_append part57_ok <|
+    accepted_append part58_ok <|
+    accepted_append part59_ok <|
+    accepted_append part60_ok <|
+    accepted_append part61_ok <|
+    accepted_append part62_ok <|
+    accepted_append part63_ok <|
+    accepted_append part64_ok <|
+    accepted_append part65_ok <|
+    accepted_append part66_ok <|
+    accepted_append part67_ok <|
+    accepted_append part68_ok <|
+    accepted_append part69_ok <|
+    accepted_append part70_ok <|
+    accepted_append part71_ok <|
+    accepted_append part72_ok <|
+    accepted_append part73_ok <|
+    accepted_append part74_ok <|
+    accepted_append part75_ok <|
+    accepted_append part76_ok <|
+    accepted_append part77_ok <|
+    accepted_append part78_ok <|
+    accepted_append part79_ok part80_ok
+  exact h
 
 #print axioms checked
 end Parity

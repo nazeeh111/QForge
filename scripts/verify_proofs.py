@@ -66,7 +66,7 @@ PINNED = {
     "proof-real/ParityFaults.lean": "0c436e33d37bc3a4dc45278a077b41e3ab37838bc4612c1d45b1199ed0acc006",
     "proof-real/ParityCodes.lean": "e89dae250c79544c0aeb87f0fc7c027b01a7c0469a7a7416f672c004ae2d3cda",
     "proof-real/ParityData.lean": "46f724982b1e379a473c5eba363ba9b35be9e455f3c47b696b8152f6c35a3c51",
-    "proof-real/ParityKernel.lean": "d27b39d3356fb7afb1a2ac5ed9687586c8714918434b3b78a1ca0444ad90cd60",
+    "proof-real/ParityKernel.lean": "25baa5482107612a57214899f1c5dfce604853a75d9c00ca09fcf733d164c8e1",
     "proof-real/ParityCost.lean": "d230af1ad92138839d26b7f18121fea41ae9b44b1a1b4fd26ba7849fa28492bf",
     "proof-real/ParitySummary.lean": "36a410f81bb3a24ce99573a3acafa0fd6416c9e91e04aa2235c7330563c9d6e1",
     "proof-real/ParityAction.lean": "a5f1bd0f54e1090b75564d435df8e902fe09080c49d42c63aa4222fb3002e1ab",
