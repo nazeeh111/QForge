@@ -1,0 +1,76 @@
+name: Recheck generated certificates
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  kernel:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - part: circuits
+            directory: proofs
+            version: 4.36.0
+            sha: 2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb
+          - part: real
+            directory: proof-real
+            version: 4.33.1
+            sha: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+    runs-on: ubuntu-22.04
+    timeout-minutes: 150
+    env:
+      LEAN_NUM_THREADS: "2"
+      V: ${{ matrix.version }}
+      DIRECTORY: ${{ matrix.directory }}
+      PART: ${{ matrix.part }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Check original specs and theorem bindings
+        run: |
+          python3 -m unittest discover -s tests
+          python3 scripts/verify_proofs.py
+      - name: Install pinned toolchain
+        run: |
+          mkdir -p work
+          cd work
+          if ! command -v bwrap; then sudo apt-get update && sudo apt-get install -y bubblewrap; fi
+          curl -fLsS --retry 3 "https://github.com/leanprover/lean4/releases/download/v$V/lean-$V-linux.tar.zst" -o lean.tar.zst
+          echo "${{ matrix.sha }}  lean.tar.zst" | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          echo "$PWD/lean-$V-linux/bin" >> "$GITHUB_PATH"
+      - name: Build in a fresh checkout and audit named declarations
+        run: |
+          set -o pipefail
+          bash -ec '
+            cd "$DIRECTORY"
+            lean --version
+            if [ "$PART" = real ]; then lake exe cache get; fi
+            /usr/bin/time -v lake build
+            cd ..
+            python3 scripts/verify_proofs.py "$PART"
+          ' 2>&1 | tee work/build.log
+      - name: Independently replay the circuit library
+        if: matrix.part == 'circuits'
+        run: |
+          set -o pipefail
+          cd proofs
+          /usr/bin/time -v lake check 2>&1 | tee ../work/recheck.log
+      - name: Summarize evidence
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import sys
+          from pathlib import Path
+          sys.path.insert(0,'reference')
+          from status import annotate
+          for name in ('build','recheck'):
+              f=Path('work')/(name+'.log')
+              if not f.exists():
+                  continue
+              lines=f.read_text(errors='replace').splitlines()
+              keys=('DEPENDENCIES','Maximum resident','Elapsed (wall','Exit status','accepts the solution','error:')
+              selected=[s for s in lines if any(k in s for k in keys)]
+              annotate(name,'\n'.join(selected[-19:]+lines[-3:])[-3000:])
+          PY
