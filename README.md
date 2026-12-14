@@ -5,7 +5,7 @@ domain, word width, error tolerance and clean-qubit limit. It emits a reversible
 add-oracle, OpenQASM 3, a search trace and certificates you can check without
 rerunning the optimizer.
 
-[Compiler interface](docs/specification.md) · [Proofs and trust boundary](docs/verification.md) · [Tradeoff viewer](viewer/index.html) · [Technical paper](paper/paper.pdf) · [LaTeX source](paper/source.zip)
+[Check a small grid](#check-the-grid-before-search) · [Compiler interface](docs/specification.md) · [Proofs and trust boundary](docs/verification.md) · [Tradeoff viewer](viewer/index.html) · [Technical paper](paper/paper.pdf) · [LaTeX source](paper/source.zip)
 
 ## Compile arctangent
 
@@ -35,6 +35,29 @@ The accumulator can be arbitrary. The error bound applies to the signed
 increment before the modular addition. Wires 0 through k−1 hold b, the next
 k hold x, and higher wires start and finish clean. The logical synthesis
 error relative to the certified integer oracle is zero.
+
+## Check the grid before search
+
+For **3–10 bits**, `qforge resolution` checks the signed increments available
+at every requested input. No gate search or output directory is needed.
+
+```sh
+qforge resolution examples/half-step.json
+qforge compile examples/half-step.json -o build/half-step
+qforge-check examples/half-step.json build/half-step
+```
+
+The [decimal example](examples/half-step.json) lies just above half a grid
+step. The tolerance is exactly 1/16. Only the increment **+1/8** fits, even
+though rounding the coefficient to a binary float would allow zero.
+The complete check covers all **1,024 input–accumulator pairs**.
+
+Try `qforge resolution examples/asin-grid-limit.json` to see a blocked
+request. Exit 2 is expected. At input **−7/8**, every five-bit increment
+misses the target by more than **0.05956418** radians. Increasing the
+search budget cannot meet **0.001** on this grid. The report includes
+a checked tolerance for a separate request. It never changes the input.
+[Read the witness and distinguish search failure from impossibility](docs/specification.md#check-the-signed-grid).
 
 ## Two 25-bit results
 

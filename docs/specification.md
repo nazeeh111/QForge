@@ -37,6 +37,60 @@ x − x³/6 + x⁵/120 on a narrower domain. Its certificate bounds the
 specified polynomial itself. The [43-wire request](../examples/atan25-compact.json)
 reproduces the smaller split arctangent layout in the workspace sweep.
 
+## Check the signed grid
+
+Run `qforge resolution SPEC` before a small-grid search or after it
+exhausts its budget. The command emits a single JSON report on stdout.
+The `spec_sha256` field identifies the canonical request. It writes no
+files and uses no circuit proposal budget.
+
+| Status | Exit | How to proceed |
+|---|---:|---|
+| `fits` | 0 | The independent numerical checker accepted a scalar table at the requested tolerance. Run `compile` and check the emitted circuit. |
+| `blocked` | 2 | Every possible table violates the tolerance at the reported input. Reconsider width or tolerance in a separate specification. |
+| `unresolved` | 3 | The enclosure or a direct scalar proof was inconclusive. Keep the original request for full verification. |
+| Invalid request | 1 | Read stderr. This diagnostic covers 3–10 bits. Wider bundles have their own `--error-only` check. |
+
+The `compile` command keeps its original exit codes. Exit 2 there means
+the search exhausted its budget. For instance, the [five-bit arctangent
+stress case](../results/heldout.json) fits the grid. The joint search
+succeeded with one clean wire even though three other methods failed.
+The grid check alone makes no claim about available workspace, phases,
+gate counts or the existence of a circuit.
+
+### Read the witness
+
+For width *k*, the scale is *S* = 2^(k−2). Consider the smallest worst-case
+error over tables whose values are signed integers from −2S through 2S−1,
+divided by S. The report's `lower` and `upper` enclose that number as
+rational strings. They can be null if a function enclosure fails.
+
+1. At each valid input, the [independent scalar checker](../qforge/check.py)
+   verifies that the true target lies within `radius` of `center`.
+   Polynomial proposals keep the exact [rational coefficient values](https://docs.python.org/3/library/fractions.html).
+   For other functions the host proposes a center. The checker uses rational
+   inequalities, [trigonometric series](https://dlmf.nist.gov/4.19) and
+   the [principal branches](https://dlmf.nist.gov/4.23). A failed enclosure
+   cannot establish an obstruction.
+2. Round S times the center to the nearest signed word and clamp to the
+   signed range. Let *d* be the distance from its decoded increment to the
+   center. The triangle inequality places the distance from the true target
+   to the closest allowed increment between max(0, d − radius) and d + radius.
+3. Take the maximum of each bound over the input grid. The witness gives
+   an input attaining the lower bound. A direct scalar check can tighten
+   the upper bound. Only a **strict** excess over the requested tolerance
+   proves a grid obstruction.
+
+For the [published arcsine stress request](../examples/asin-grid-limit.json)
+the resulting bracket lies between 0.05956418 and 0.05956419 radians.
+The witness at −7/8 complements the independent
+[Lean endpoint theorem at +1](../proof-real/Resolution.lean). This diagnostic
+is a rational computation, with no new Lean theorem. The separate
+`checked_tolerance` of `7445523/125000000` is an outward-rounded value
+that passed scalar verification on all 17 inputs. When present, that
+field always identifies a directly checked tolerance. It does not grant
+permission to loosen the original request or predict circuit resources.
+
 ## Supported compilation routes
 
 * **3–10 bits.** All six functions. The default joint search varies a signed

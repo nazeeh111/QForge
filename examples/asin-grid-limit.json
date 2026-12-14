@@ -1,0 +1,10 @@
+{
+  "function": "asin",
+  "domain": ["-1", "1"],
+  "bits": 5,
+  "tolerance": "1/1000",
+  "workspace": 15,
+  "model": "adaptive",
+  "objective": "t",
+  "budget": 48
+}

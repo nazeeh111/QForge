@@ -1,0 +1,11 @@
+{
+  "function": "poly",
+  "domain": ["-1", "1"],
+  "bits": 5,
+  "coefficients": ["0.06250000000000000001"],
+  "tolerance": "1/16",
+  "workspace": 15,
+  "model": "adaptive",
+  "objective": "t",
+  "budget": 48
+}

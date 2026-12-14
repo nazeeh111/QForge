@@ -1,4 +1,4 @@
-"""Finite search. Host floats propose tables, only exact replays authorize output."""
+"""Finite search with exact polynomial windows. Only checked replays authorize output."""
 
 import math
 import random
@@ -25,7 +25,7 @@ def values(s):
         c = list(map(check.frac, s["coefficients"]))
 
         def evaluate(u):
-            return float(sum(a * Fraction(u, scale) ** j for j, a in enumerate(c)))
+            return sum(a * Fraction(u, scale) ** j for j, a in enumerate(c))
     else:
         fun = {
             "asin": math.asin,
@@ -48,8 +48,13 @@ def fit(s, targets, p, drop, slope, bias, polarity=0):
     signed range. A zero residual costs no lookup, even for a partial bin.
     """
     k = s["bits"]
-    radius = float(check.frac(s["tolerance"])) * (1 << (k - 2))
-    stride = 1 << p
+    radius = check.frac(s["tolerance"]) * (1 << (k - 2))
+    if s["function"] == "poly":
+        # Keep clipped integer endpoints rational too. A float conversion
+        # here can admit the wrong side of a half-step, even with no padding.
+        stride, padding = Fraction(1 << p), 0
+    else:
+        radius, stride, padding = float(radius), 1 << p, 1e-12
     half = 1 << (k - 1)
     bins = {}
     for x, y in targets.items():
@@ -66,7 +71,7 @@ def fit(s, targets, p, drop, slope, bias, polarity=0):
     modulus = 1 << (k - p)
     for i in sorted(bins, key=lambda key: key ^ polarity):
         l, r = bins[i]
-        a, b = math.ceil(l - 1e-12), math.floor(r + 1e-12)
+        a, b = math.ceil(l - padding), math.floor(r + padding)
         if a > b:
             raise ValueError("accuracy")
         v = min(b, max(a, round((l + r) / 2)))
@@ -180,7 +185,10 @@ def bound(s, targets, table):
         1 << (k - 2)
     )
     e = check.frac(s["tolerance"])
-    return str(min(e, Fraction(math.ceil(dev * 2**40) + 1, 2**40)))
+    result = str(min(e, Fraction(math.ceil(dev * 2**40) + 1, 2**40)))
+    # A valid short exponent such as 1e-99 expands past the checker’s
+    # 80-character limit. Preserve the original spelling in this case.
+    return result if len(result) <= 80 else str(s["tolerance"])
 
 
 def certify(s, ir, table, error, costs):
