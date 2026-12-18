@@ -7,6 +7,8 @@ rerunning the optimizer.
 
 [Check a small grid](#check-the-grid-before-search) · [Compiler interface](docs/specification.md) · [Proofs and trust boundary](docs/verification.md) · [Tradeoff viewer](viewer/index.html) · [Technical paper](paper/paper.pdf) · [LaTeX source](paper/source.zip)
 
+Preprint DOI: [10.6084/m9.figshare.35411197](https://doi.org/10.6084/m9.figshare.35411197) (CC BY 4.0, Dec 18, 2026).
+
 ## Compile arctangent
 
 Use Python 3.10 or newer. The compiler and the arctangent verifier have no
