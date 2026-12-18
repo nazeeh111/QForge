@@ -3,7 +3,9 @@ message: "Please cite the exact revision used in your experiment."
 title: "QForge"
 type: software
 authors:
-  - name: "QForge contributors"
+  - family-names: "Abdul-Hadi"
+    given-names: "Nazeeh"
+    orcid: "https://orcid.org/0009-0002-8713-2577"
 repository-code: "https://github.com/nazeeh111/QForge"
 version: 0.1.0
 license:
@@ -15,3 +17,14 @@ keywords:
   - reversible circuits
   - translation validation
   - Lean
+preferred-citation:
+  type: article
+  title: "Checked quantum add-oracles for fixed-point arcsine and arctangent"
+  authors:
+    - family-names: "Abdul-Hadi"
+      given-names: "Nazeeh"
+      orcid: "https://orcid.org/0009-0002-8713-2577"
+  doi: "10.5281/zenodo.25342827"
+  year: 2026
+  publisher:
+    name: "Zenodo"
