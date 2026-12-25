@@ -11,7 +11,7 @@ simulates all 64 inputs in one uniform-superposition run on Aer. Every basis sta
 is checked against certificate.json with clean ancillas.
 
 Requirements (tested with Python 3.13):
-    pip install qforge-arithmetic qiskit==2.6.3 qiskit-aer==0.18.4 qiskit-qasm3-import==0.6.0
+    pip install git+https://github.com/nazeeh111/QForge.git qiskit==2.6.3 qiskit-aer==0.18.4 qiskit-qasm3-import==0.6.0
 
 Run from anywhere:
     python qiskit_atan_asin_demo.py
