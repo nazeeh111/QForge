@@ -173,6 +173,29 @@ covers rebuilding the data, QLOOM cross-checks and the illustrative latency
 model. The [clean Linux experiment run](https://github.com/nazeeh111/QForge/actions/runs/48957012059)
 regenerated all non-timing results and exercised the viewer.
 
+## Load a compiled circuit in Qiskit or PennyLane
+
+Two standalone examples compile a circuit, load the OpenQASM 3 export, and check every basis state against its certificate.
+
+- [`examples/qiskit_atan_asin_demo.py`](examples/qiskit_atan_asin_demo.py) covers the 6-bit unitary arctangent and the adaptive arcsine, then simulates all 64 inputs on Aer.
+- [`examples/pennylane_atan_demo.py`](examples/pennylane_atan_demo.py) covers the 6-bit unitary arctangent and loads that export with PennyLane `from_qasm3`. PennyLane 0.45 imports unitary exports only.
+
+QForge is not published on PyPI. From a clone, install this checkout:
+
+```sh
+python3 -m pip install .
+python3 -m pip install qiskit==2.6.3 qiskit-aer==0.18.4 qiskit-qasm3-import==0.6.0
+python3 examples/qiskit_atan_asin_demo.py
+```
+
+For PennyLane 0.45:
+
+```sh
+python3 -m pip install .
+python3 -m pip install pennylane
+python3 examples/pennylane_atan_demo.py
+```
+
 ## Scope and reuse
 
 The general backend covers 3–10 bits for asin, atan, sine, cosine, square root
